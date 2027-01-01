@@ -4,13 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFDF8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/momcare_icon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>맘케어 (가칭) · MomCare Korea MVP</title>
 <style>
 :root{
   --bg:#FFFDF8; --card:#FFFFFF; --coral:#E87A72; --coral-dark:#C65B53; --coral-soft:#FBE7E2;
+  --coral-active:#B8433B; --coral-ink:#A8403A;
   --sage:#5C8D7B; --sage-dark:#3C6A59; --sage-soft:#E8F1EC;
   --ink:#2F2A27; --muted:#7C726B; --line:#F0E5DA;
-  --amber:#E9A33A; --amber-soft:#FFF4DD; --red:#D9483F; --red-soft:#FDECEA; --red-line:#F3BDB8;
+  --amber:#E9A33A; --amber-soft:#FFF4DD; --red:#C63B33; --red-soft:#FDECEA; --red-line:#F3BDB8;
   --radius:20px;
   --font:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans Lao','Noto Sans Thai','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -18,25 +23,28 @@
 html,body{margin:0;padding:0;background:#F3EEE6;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 button{font-family:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2.5px solid var(--sage-dark);outline-offset:2px}
+[hidden]{display:none !important}
 .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(47,42,39,.06);display:flex;flex-direction:column}
 
 /* ---------- Top area ---------- */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,253,248,.97);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.topbar{display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
-.lang-box{display:flex;align-items:center;gap:4px;background:#FFF4EE;border:1.5px solid #F4D6CE;border-radius:999px;padding:3px 6px 3px 9px;flex-shrink:0}
-.lang-cap{font-size:11px;font-weight:800;color:var(--coral-dark);white-space:nowrap;letter-spacing:.01em}
-#langSelect{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);padding:4px 16px 4px 2px;max-width:96px;outline:none;cursor:pointer;
+.topbar{display:flex;align-items:center;gap:6px;padding:8px 10px 6px}
+.lang-box{display:flex;align-items:center;gap:3px;background:#FFF4EE;border:1.5px solid #F4D6CE;border-radius:999px;padding:0 3px 0 7px;min-height:44px;flex-shrink:0}
+.lang-cap{font-size:10px;font-weight:800;color:var(--coral-ink);white-space:nowrap;letter-spacing:.01em}
+#langSelect{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink);height:44px;padding:0 14px 0 2px;max-width:80px;outline:none;cursor:pointer;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23C65B53' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>");
   background-repeat:no-repeat;background-position:right 2px center}
-.brand{display:flex;align-items:center;gap:7px;min-width:0}
-.brand-ico{width:30px;height:30px;flex-shrink:0;border-radius:9px;overflow:hidden;display:block}
+.brand{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.brand-ico{width:28px;height:28px;flex-shrink:0;border-radius:9px;overflow:hidden;display:block}
 .brand-ico svg,.brand-ico img{width:100%;height:100%;display:block;object-fit:cover}
-.brand-title{font-size:18px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
-.brand-title small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}
+.brand-title{font-size:15.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.25}
+.brand-title small{font-size:10px;font-weight:700;color:var(--muted);margin-left:1px}
+.hdr-119{display:inline-flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;min-height:44px;min-width:64px;padding:0 8px;border-radius:999px;background:var(--red);color:#fff;font-size:14px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 3px 8px rgba(198,59,51,.3)}
 .disclaimer-strip{background:#FFF6E4;border-top:1px solid #F6E3BE;border-bottom:1px solid #F6E3BE;padding:5px 14px;font-size:11px;font-weight:700;color:#8A5A17;text-align:center;line-height:1.35}
 .tabs{display:flex;padding:6px 8px 8px;gap:4px}
 .tab{flex:1;min-height:44px;border:0;background:transparent;border-radius:14px;padding:5px 4px;font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .15s,color .15s}
-.tab.active{background:var(--coral);color:#fff;box-shadow:0 4px 10px rgba(232,122,114,.28)}
+.tab.active{background:var(--coral-active);color:#fff;box-shadow:0 4px 10px rgba(184,67,59,.28)}
 .tab:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 
 /* ---------- Main ---------- */
@@ -47,25 +55,48 @@ main{flex:1;padding:12px 14px calc(36px + env(safe-area-inset-bottom))}
 /* ---------- Tab 1: week ---------- */
 .week-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .week-title{font-size:23px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
-.nav-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#FFF9F2;font-size:22px;font-weight:800;color:var(--coral-dark);line-height:1;display:flex;align-items:center;justify-content:center;padding-bottom:3px}
+.nav-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#FFF9F2;font-size:22px;font-weight:800;color:var(--coral-ink);line-height:1;display:flex;align-items:center;justify-content:center;padding-bottom:3px;flex-shrink:0}
 .nav-btn:disabled{opacity:.32}
-.week-slider{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:8px 0 2px;background:transparent;accent-color:var(--coral)}
+.week-slider{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:2px 0 0;background:transparent;accent-color:var(--coral);cursor:pointer}
 .week-slider::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,#F6C9C2,#E87A72)}
 .week-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--coral);box-shadow:0 2px 6px rgba(198,91,83,.35);margin-top:-9px}
 .week-slider::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,#F6C9C2,#E87A72)}
 .week-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--coral)}
-.milestone-row{display:flex;justify-content:space-between;gap:2px;margin-top:4px}
-.ms-dot{width:26px;height:26px;border-radius:50%;border:1.5px dashed #F0B8AE;background:#FFFDF8;font-size:10px;font-weight:800;color:var(--coral-dark);padding:0;display:flex;align-items:center;justify-content:center}
+.milestone-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.ms-dot{width:100%;min-width:44px;height:44px;border-radius:12px;border:1.5px dashed #E9A79C;background:#FFFDF8;font-size:12.5px;font-weight:800;color:var(--coral-ink);padding:0;display:flex;align-items:center;justify-content:center}
 .ms-dot.passed{background:#FCEBE7;border-style:solid}
-.ms-dot.active{background:var(--coral);border:1.5px solid var(--coral);color:#fff;transform:scale(1.12);box-shadow:0 2px 6px rgba(232,122,114,.4)}
+.ms-dot.active{background:var(--coral-active);border:1.5px solid var(--coral-active);color:#fff;box-shadow:0 2px 6px rgba(184,67,59,.4)}
 .milestone-note{font-size:10.5px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* ---------- Due date / week calculator (RAM only, no storage) ---------- */
+.calc-card{background:#fff;border:1.5px solid #F3D9C9;border-radius:18px;padding:8px;margin-bottom:10px;box-shadow:0 2px 10px rgba(90,70,50,.04)}
+.calc-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;background:var(--coral-soft);color:var(--coral-ink);border-radius:13px;padding:6px 10px;font-size:14px;font-weight:900;text-align:left;line-height:1.3}
+.calc-ico{font-size:18px;line-height:1}
+.calc-label{flex:1;min-width:0}
+.calc-caret{font-size:15px;transition:transform .15s}
+.calc-toggle[aria-expanded="true"] .calc-caret{transform:rotate(180deg)}
+.calc-panel{padding:10px 4px 2px}
+.calc-hint{margin:0 0 8px;font-size:12px;font-weight:700;color:#5F5751;line-height:1.45}
+.calc-modes{display:flex;gap:6px;margin-bottom:6px}
+.calc-mode{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:800;color:var(--ink);padding:4px 6px;line-height:1.25}
+.calc-mode[aria-pressed="true"]{background:var(--coral-active);border-color:var(--coral-active);color:#fff}
+.calc-date-label{display:block;font-size:12.5px;font-weight:800;color:var(--ink);margin:6px 0 4px}
+.calc-date{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #E3CDBE;padding:8px 10px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#FFFDF8}
+.calc-actions{display:flex;gap:8px;margin-top:8px}
+.calc-run{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--sage-dark);color:#fff;font-size:14.5px;font-weight:900;padding:6px 10px}
+.calc-clear{min-width:88px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13.5px;font-weight:800;color:var(--ink);padding:6px 10px}
+.calc-err{margin:8px 2px 0;font-size:12.5px;font-weight:800;color:#B02F27;line-height:1.4}
+.calc-privacy{margin:8px 2px 0;font-size:11px;font-weight:700;color:#6A625C;line-height:1.45}
+.calc-summary{margin-top:8px;background:var(--sage-soft);border:1px solid #CFE0D6;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:800;color:var(--sage-dark);line-height:1.45}
+.calc-summary small{display:block;font-size:10.5px;font-weight:700;color:var(--sage-dark);margin-top:2px}
 
 .hero{display:flex;align-items:center;gap:12px;background:linear-gradient(140deg,#FFF8EF 0%,#FFFDF8 70%);padding:12px 14px}
 .hero-art{width:118px;height:118px;flex-shrink:0;border-radius:22px;background:#FFF7EE;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .hero-art svg,.hero-art img{width:100%;height:100%;display:block;object-fit:cover}
 .hero-text{min-width:0}
-.size-pill{display:inline-block;background:var(--coral-soft);color:var(--coral-dark);font-size:13.5px;font-weight:900;padding:4px 10px;border-radius:999px;margin-bottom:6px;line-height:1.35}
+.size-pill{display:inline-block;background:var(--coral-soft);color:var(--coral-ink);font-size:13.5px;font-weight:900;padding:4px 10px;border-radius:999px;margin-bottom:6px;line-height:1.35}
 .size-pill.muted-pill{background:var(--sage-soft);color:var(--sage-dark)}
+.size-pill.example-pill{background:#FFF4DD;color:#7E5212;border:1px dashed #E9C98A}
 .week-focus{margin:0;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
 
 .level{border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:1px}
@@ -91,7 +122,7 @@ main{flex:1;padding:12px 14px calc(36px + env(safe-area-inset-bottom))}
 
 .sources h3{font-size:12px;font-weight:800;color:var(--muted);margin:2px 2px 7px}
 .src-links{display:flex;flex-wrap:wrap;gap:6px}
-.src-links a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:700;color:var(--sage-dark);line-height:1.3}
+.src-links a{display:inline-flex;align-items:center;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--sage-dark);line-height:1.3}
 .foot-note{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin:12px 6px 0}
 /* reserved affiliate/ad slot — Tab 1 bottom only, deliberately unlike medical cards */
 .partner-slot{margin:18px 0 0;padding:11px 12px 10px;border:1.5px dashed #D6CBBB;border-radius:14px;background:#FAF6EF;box-shadow:none}
@@ -99,26 +130,59 @@ main{flex:1;padding:12px 14px calc(36px + env(safe-area-inset-bottom))}
 .partner-topic{margin-top:6px;font-size:12.5px;font-weight:800;line-height:1.45;color:#5C5249;word-break:keep-all}
 .partner-note{margin:5px 0 0;font-size:10.5px;font-weight:600;line-height:1.5;color:#6F655C;word-break:keep-all}
 
+/* ---------- Birth & childcare benefits (Tab 1 collapsible; static info, RAM state only) ---------- */
+.ben-card{background:#fff;border:1.5px solid #CFE0D6;border-radius:18px;padding:8px;margin-bottom:12px;box-shadow:0 2px 10px rgba(90,70,50,.04)}
+.ben-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border:0;background:#E8F1EC;color:#2F5949;border-radius:13px;padding:6px 10px;font-size:14px;font-weight:900;text-align:left;line-height:1.3}
+.ben-ico{font-size:18px;line-height:1}
+.ben-label{flex:1;min-width:0}
+.ben-caret{font-size:15px;transition:transform .15s}
+.ben-toggle[aria-expanded="true"] .ben-caret{transform:rotate(180deg)}
+.ben-panel{padding:10px 4px 4px}
+.ben-meta{margin:0 0 8px;font-size:11px;font-weight:700;color:#5F5751;line-height:1.5}
+.ben-disc{margin:0 0 10px;padding:9px 11px;background:#FFF4DD;border:1.5px solid #F3D191;border-radius:12px;font-size:12.5px;font-weight:800;color:#6B4A12;line-height:1.5}
+.ben-new{margin:0 0 12px;padding:10px 11px;background:#EAF2FB;border:1.5px solid #C3D8F0;border-radius:12px}
+.ben-new-title{margin:0 0 6px;font-size:13px;font-weight:900;color:#1D4E89;line-height:1.4}
+.ben-new ul{margin:0;padding:0;list-style:none}
+.ben-new li{position:relative;padding-left:13px;font-size:12px;font-weight:700;color:#1F3A5C;line-height:1.55;margin-bottom:4px}
+.ben-new li::before{content:"";position:absolute;left:1px;top:7px;width:5px;height:5px;border-radius:50%;background:#2F6CB0}
+.ben-sec-title{margin:12px 0 6px;font-size:13.5px;font-weight:900;color:#2F5949;line-height:1.4}
+.ben-item{border:1px solid #F0E5DA;border-radius:14px;padding:10px 11px;margin-bottom:8px;background:#FFFDF8}
+.ben-name{margin:0;font-size:14px;font-weight:900;color:#2F2A27;line-height:1.4}
+.ben-amt{margin:5px 0 0;font-size:15px;font-weight:900;color:#A8403A;line-height:1.4}
+.ben-amt-note{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#6A625C;line-height:1.45}
+.ben-facts{margin:6px 0 0;padding:0;list-style:none}
+.ben-facts li{position:relative;padding-left:12px;font-size:12.5px;font-weight:600;color:#3A3431;line-height:1.55;margin-bottom:3px}
+.ben-facts li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:#8FB7A6}
+.ben-src{margin:6px 0 0;font-size:10.5px;font-weight:700;color:#5F5751;line-height:1.45}
+.ben-intro{margin:0 0 6px;font-size:12.5px;font-weight:700;color:#3A3431;line-height:1.55}
+.ben-list{margin:0 0 4px;padding:0;list-style:none}
+.ben-list li{position:relative;padding-left:13px;font-size:12.5px;font-weight:600;color:#3A3431;line-height:1.55;margin-bottom:5px}
+.ben-list li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:#5C8D7B}
+.ben-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ben-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 12px;border-radius:999px;border:1.5px solid #CFE0D6;background:#fff;font-size:12px;font-weight:800;color:#2F5949;line-height:1.3;text-align:center}
+.ben-link.tel{background:#FFF4EE;border-color:#F4D6CE;color:#A8403A}
+.ben-foot{margin:10px 2px 2px;font-size:11px;font-weight:700;color:#5F5751;line-height:1.5}
+
 /* ---------- Tab 2: hospital ---------- */
-.emergency-hero{background:linear-gradient(160deg,#E98078,#D9554C);border-radius:24px;padding:16px 14px 14px;color:#fff;text-align:center;margin-bottom:12px;box-shadow:0 8px 20px rgba(217,85,76,.28)}
+.emergency-hero{background:linear-gradient(160deg,#B8433B,#962A24);border-radius:24px;padding:16px 14px 14px;color:#fff;text-align:center;margin-bottom:12px;box-shadow:0 8px 20px rgba(184,67,59,.28)}
 .eh-title{font-size:16px;font-weight:900;margin-bottom:10px;letter-spacing:-.01em}
 .btn-119{display:flex;align-items:center;justify-content:center;gap:8px;height:64px;border-radius:18px;background:#fff;color:#C03931;font-size:20px;font-weight:900;box-shadow:0 4px 12px rgba(120,30,25,.22);letter-spacing:-.01em}
 .btn-119-ico{font-size:24px}
 .eh-note{font-size:11.5px;font-weight:700;margin-top:9px;opacity:.96;line-height:1.4}
 .danuri-card{display:block;text-align:center;padding:12px;background:#F3F7FF;border-color:#D9E4F7}
 .danuri-main{font-size:16px;font-weight:900;color:#2F5A9E}
-.danuri-note{font-size:12px;font-weight:700;color:#5B77A6;margin-top:2px}
+.danuri-note{font-size:12px;font-weight:700;color:#3F5A88;margin-top:2px}
 .map-head{font-size:15px;font-weight:900;margin:0 0 2px}
 .map-note{font-size:11.5px;color:var(--muted);margin:0 0 10px;line-height:1.45}
 .map-row{padding:9px 0;border-top:1px dashed var(--line)}
 .map-label{font-size:14px;font-weight:800;margin-bottom:6px}
 .map-btns{display:flex;gap:7px}
-.map-btn{flex:1;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.map-btn{flex:1;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
 .map-btn.kakao{background:#FEE500;color:#3B1E1E}
-.map-btn.naver{background:#03C75A;color:#fff}
+.map-btn.naver{background:#03C75A;color:#0E2D1B}
 .caution-banner{background:var(--amber-soft);border:1.5px solid #F3D191;border-radius:16px;padding:11px 12px;font-size:13px;font-weight:800;color:#7E5212;line-height:1.5;margin-bottom:12px}
 .api-card{border:1.5px dashed #D8CDBF;background:#FBF8F2;box-shadow:none}
-.api-title{font-size:12.5px;font-weight:900;color:var(--muted);margin-bottom:8px}
+.api-title{font-size:12.5px;font-weight:900;color:#5F5751;margin-bottom:8px}
 .api-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
 .api-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);margin-top:5px;flex-shrink:0}
 .api-row b{display:block;font-size:13px;font-weight:800}
@@ -130,10 +194,10 @@ main{flex:1;padding:12px 14px calc(36px + env(safe-area-inset-bottom))}
 .panel-title{font-size:19px;font-weight:900;margin:2px 0 2px;letter-spacing:-.02em}
 .panel-sub{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
-.pill{height:34px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
-.pill.active{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 3px 8px rgba(232,122,114,.28)}
+.pill{height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.pill.active{background:var(--coral-active);border-color:var(--coral-active);color:#fff;box-shadow:0 3px 8px rgba(184,67,59,.28)}
 .emergency-banner{display:flex;align-items:center;gap:8px;background:var(--red-soft);border:1.5px solid var(--red-line);border-radius:14px;padding:9px 11px;font-size:12px;font-weight:800;color:#8E2E28;line-height:1.4;margin-bottom:10px}
-.emergency-banner a{flex-shrink:0;background:var(--red);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:900}
+.emergency-banner a{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:var(--red);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:900}
 .card-item{display:block;width:100%;text-align:left;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 30px 11px 12px;margin-bottom:8px;box-shadow:0 1px 5px rgba(90,70,50,.04);color:var(--ink)}
 .card-item:active{background:#FFF7F1}
 .ci-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px}
@@ -152,10 +216,14 @@ body.modal-open{overflow:hidden}
 .modal[hidden]{display:none}
 .modal-card{width:100%;max-width:480px;height:100%;background:#FFFEFB;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);animation:flipIn .28s ease-out}
 @keyframes flipIn{from{transform:perspective(900px) rotateY(-12deg) scale(.97);opacity:.4}to{transform:none;opacity:1}}
-.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
-.modal-top{font-size:16px;font-weight:900;color:var(--coral-dark)}
+.modal-card:focus{outline:none}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+.modal-top{font-size:16px;font-weight:900;color:var(--coral-ink)}
 .modal-hint{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
-.modal-x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:17px;font-weight:900;color:var(--ink);flex-shrink:0}
+.modal-x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:17px;font-weight:900;color:var(--ink);flex-shrink:0}
+.modal-langs{display:flex;gap:4px;padding:6px 12px 8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.m-lang{flex:1 0 auto;min-height:44px;min-width:44px;padding:0 8px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.m-lang[aria-pressed="true"]{background:var(--coral-active);border-color:var(--coral-active);color:#fff}
 .modal-body{flex:1;overflow-y:auto;padding:16px 20px 8px;display:flex;flex-direction:column;justify-content:flex-start;gap:6px}
 .modal-body > :first-child{margin-top:auto}
 .modal-body > :last-child{margin-bottom:auto}
@@ -165,8 +233,9 @@ body.modal-open{overflow:hidden}
 .m-tr{font-size:clamp(21px,6.2vw,27px);font-weight:800;line-height:1.42;color:#1F5445;word-break:break-word}
 .m-note{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.45}
 .modal-mc25{font-size:11.5px;font-weight:800;color:#8A5A17;background:#FFF1D6;border-radius:10px;padding:6px 9px;line-height:1.4}
-.btn-listen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:8px 12px;border:0;border-radius:18px;background:var(--coral);color:#fff;font-size:clamp(15px,4.4vw,18px);font-weight:900;line-height:1.25;text-align:center;margin-top:10px;box-shadow:0 5px 14px rgba(232,122,114,.35)}
-.btn-listen:active{transform:scale(.99);background:var(--coral-dark)}
+.tts-notice{font-size:12px;font-weight:800;color:#7E5212;background:#FFF4DD;border:1.5px solid #F3D191;border-radius:12px;padding:8px 10px;line-height:1.45;margin:8px 0 0}
+.btn-listen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:8px 12px;border:0;border-radius:18px;background:var(--coral-active);color:#fff;font-size:clamp(15px,4.4vw,18px);font-weight:900;line-height:1.25;text-align:center;margin-top:10px;box-shadow:0 5px 14px rgba(184,67,59,.35)}
+.btn-listen:active{transform:scale(.99);background:#8F2E29}
 .btn-listen-sub{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;padding:6px 12px;border:1.5px solid #BFD8CF;border-radius:14px;background:#fff;color:var(--sage-dark);font-size:15px;font-weight:800;line-height:1.25;text-align:center;margin-top:8px}
 .btn-listen-sub:active{background:var(--sage-soft);transform:scale(.99)}
 .btn-mini119{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;background:var(--red);color:#fff;font-size:14.5px;font-weight:900;margin-top:8px}
@@ -197,6 +266,7 @@ body.modal-open{overflow:hidden}
         <span class="brand-ico" id="brandIco"></span>
         <h1 class="brand-title" id="brandTitle">맘케어 <small>(가칭)</small></h1>
       </div>
+      <a class="hdr-119" id="hdr119" href="tel:119" aria-label="119">📞 119</a>
     </header>
     <div class="disclaimer-strip" id="disclaimerStrip" role="note"></div>
     <nav class="tabs" role="tablist">
@@ -214,7 +284,7 @@ body.modal-open{overflow:hidden}
 <div class="modal" id="modal" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script type="application/json" id="cardsJson">{"meta": {"project": "맘케어 코리아 (가칭)", "deliverable": "DIV-71 진료 소통 번역 카드 30문장 초안", "version": "draft-0.1", "created_at": "2027-01-01", "author": "제미나이 (DIV-71)", "languages": ["ko", "en", "lo", "th", "vi"], "language_names": {"ko": "한국어", "en": "English", "lo": "ລາວ (Lao)", "th": "ไทย (Thai)", "vi": "Tiếng Việt"}, "total_cards": 30, "review_status": "draft_unreviewed", "disclaimer": "AI 번역 초안 — 최종 출시 전 꼼꼼이(DIV-70) 및 원어민 검수 필수"}, "categories": [{"key": "emergency", "ko": "응급·이상 증상", "en": "Emergency & warning signs", "count": 8, "ids": ["MC-01", "MC-02", "MC-03", "MC-04", "MC-05", "MC-06", "MC-07", "MC-08"]}, {"key": "basic", "ko": "기본 정보·검진", "en": "Basic information & checkups", "count": 8, "ids": ["MC-09", "MC-10", "MC-11", "MC-12", "MC-13", "MC-14", "MC-15", "MC-16"]}, {"key": "pain_meds", "ko": "통증·약·알레르기", "en": "Pain, medicine & allergies", "count": 7, "ids": ["MC-17", "MC-18", "MC-19", "MC-20", "MC-21", "MC-22", "MC-23"]}, {"key": "labor", "ko": "분만·입원", "en": "Delivery & hospital stay", "count": 7, "ids": ["MC-24", "MC-25", "MC-26", "MC-27", "MC-28", "MC-29", "MC-30"]}], "cards": [{"id": "MC-01", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "지금 질에서 피가 나고 있어요.", "en": "I'm bleeding from my vagina right now.", "lo": "ຕອນນີ້ຂ້ອຍມີເລືອດອອກຈາກຊ່ອງຄອດ.", "th": "ตอนนี้มีเลือดออกจากช่องคลอดค่ะ", "vi": "Hiện tại tôi đang bị chảy máu âm đạo ạ.", "note_ko": "출혈량·색·언제 시작됐는지 함께 말하면 좋아요.", "needs_native_review": true}, {"id": "MC-02", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "배가 심하게 아파요. 참을 수 없을 정도예요.", "en": "My belly hurts badly. I can't bear the pain.", "lo": "ຂ້ອຍເຈັບທ້ອງແຮງຫຼາຍ ຈົນທົນບໍ່ໄຫວແລ້ວ.", "th": "ปวดท้องมากค่ะ ปวดจนทนไม่ไหวแล้ว", "vi": "Tôi bị đau bụng rất nhiều, đau đến mức không chịu nổi ạ.", "note_ko": "통증 위치를 손으로 가리키며 보여 주세요.", "needs_native_review": true}, {"id": "MC-03", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "물 같은 게 흘러내려요. 양수인 것 같아요.", "en": "Water is leaking out. I think it's amniotic fluid.", "lo": "ມີນ້ຳໄຫຼອອກມາ. ຂ້ອຍຄິດວ່າແມ່ນນ້ຳຄ່ຳ.", "th": "มีน้ำไหลออกมาค่ะ คิดว่าน่าจะเป็นน้ำคร่ำ", "vi": "Có chất lỏng giống nước chảy ra ạ. Tôi nghĩ đó là nước ối.", "note_ko": "앉거나 누워 있을 때도 흐르는지 메모.", "needs_native_review": true}, {"id": "MC-04", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "아기 움직임이 평소보다 줄었어요.", "en": "My baby is moving less than usual.", "lo": "ລູກດິ້ນໜ້ອຍລົງກວ່າປົກກະຕິ.", "th": "ลูกดิ้นน้อยลงกว่าปกติค่ะ", "vi": "Bé cử động ít hơn bình thường ạ.", "note_ko": "언제부터 줄었는지 함께 말해요.", "needs_native_review": true}, {"id": "MC-05", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "갑자기 얼굴과 손이 많이 붓고, 머리가 심하게 아파요. 눈도 잘 안 보여요.", "en": "My face and hands suddenly swelled up a lot, my head hurts badly, and my vision is blurry.", "lo": "ໜ້າ ແລະ ມືຂອງຂ້ອຍໃຄ່ຂຶ້ນຫຼາຍກະທັນຫັນ, ເຈັບຫົວແຮງ ແລະ ຕາມົວເບິ່ງບໍ່ແຈ້ງ.", "th": "หน้าและมือบวมขึ้นมากกะทันหัน ปวดหัวมาก และตามัวมองไม่ชัดค่ะ", "vi": "Mặt và tay tôi đột nhiên sưng phù rất nhiều, đầu đau dữ dội và mắt nhìn bị mờ ạ.", "note_ko": "임신중독증 경고 증상 — 진단이 아니라 증상 전달용.", "needs_native_review": true}, {"id": "MC-06", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "열이 나고 오한이 있어요.", "en": "I have a fever and chills.", "lo": "ຂ້ອຍເປັນໄຂ້ ແລະ ໜາວສັ່ນ.", "th": "มีไข้และหนาวสั่นค่ะ", "vi": "Tôi bị sốt và ớn lạnh ạ.", "note_ko": "체온을 잰 적이 있으면 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-07", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "가슴이 답답하고 숨쉬기가 힘들어요.", "en": "My chest feels tight and it's hard to breathe.", "lo": "ຂ້ອຍແໜ້ນໜ້າເອິກ ແລະ ຫາຍໃຈຍາກ.", "th": "แน่นหน้าอกและหายใจลำบากค่ะ", "vi": "Tôi bị tức ngực và khó thở ạ.", "note_ko": "숨이 차서 말하기 힘들면 화면을 보여 주세요.", "needs_native_review": true}, {"id": "MC-08", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "토를 계속 해서 물도 마시지 못해요.", "en": "I keep vomiting and can't even drink water.", "lo": "ຂ້ອຍຮາກບໍ່ຢຸດ ຈົນກິນນ້ຳກໍບໍ່ໄດ້.", "th": "อาเจียนไม่หยุดเลยค่ะ ดื่มน้ำก็ไม่ได้", "vi": "Tôi nôn ói liên tục, không thể uống được cả nước ạ.", "note_ko": "탈수 위험 — 물도 못 마시면 바로 보여 주세요.", "needs_native_review": true}, {"id": "MC-09", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "임신 ___주차이고, 출산 예정일은 ___이에요.", "en": "I am ___ weeks pregnant, and my due date is ___.", "lo": "ຂ້ອຍຖືພາໄດ້ ___ ອາທິດແລ້ວ, ແລະ ກຳນົດຄອດແມ່ນວັນທີ ___.", "th": "ตั้งครรภ์ได้ ___ สัปดาห์แล้วค่ะ และกำหนดคลอดคือวันที่ ___", "vi": "Tôi đang mang thai được ___ tuần, và ngày dự sinh của tôi là ___ ạ.", "note_ko": "빈칸은 앱에서 환자가 채워요.", "needs_native_review": true}, {"id": "MC-10", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "저는 외국인이에요. 한국어를 잘 못해요. 천천히 말해 주세요.", "en": "I'm a foreigner and I don't speak Korean well. Please speak slowly.", "lo": "ຂ້ອຍເປັນຄົນຕ່າງປະເທດ. ຂ້ອຍເວົ້າພາສາເກົາຫຼີບໍ່ຄ່ອງ. ກະລຸນາເວົ້າຊ້າໆແດ່.", "th": "ฉันเป็นชาวต่างชาติ พูดภาษาเกาหลีไม่ค่อยได้ค่ะ ช่วยพูดช้า ๆ หน่อยนะคะ", "vi": "Tôi là người nước ngoài. Tôi nói tiếng Hàn không giỏi. Xin hãy nói chậm giúp tôi ạ.", "note_ko": "대화 첫머리에 보여 주기.", "needs_native_review": true}, {"id": "MC-11", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "통역 앱으로 대화해도 될까요?", "en": "Can we talk using a translation app?", "lo": "ພວກເຮົາສາມາດລົມກັນຜ່ານແອັບແປພາສາໄດ້ບໍ່?", "th": "เราคุยกันผ่านแอปแปลภาษาได้ไหมคะ?", "vi": "Chúng ta có thể nói chuyện bằng ứng dụng dịch thuật được không ạ?", "note_ko": "앱 화면을 함께 보며 대화 요청.", "needs_native_review": true}, {"id": "MC-12", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "이 화면에 제가 하고 싶은 말이 있어요. 읽어 주세요.", "en": "This screen shows what I want to say. Could you read it, please?", "lo": "ໃນໜ້າຈໍນີ້ມີສິ່ງທີ່ຂ້ອຍຢາກບອກ. ກະລຸນາອ່ານໃຫ້ແດ່.", "th": "ในหน้าจอนี้มีสิ่งที่ฉันอยากบอกค่ะ รบกวนช่วยอ่านหน่อยนะคะ", "vi": "Trên màn hình này có điều tôi muốn nói. Xin hãy đọc giúp tôi ạ.", "note_ko": "카드를 보여 주기 전에 읽혀요.", "needs_native_review": true}, {"id": "MC-13", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "이번이 첫 임신이에요.", "en": "This is my first pregnancy.", "lo": "ນີ້ແມ່ນການຖືພາຄັ້ງທຳອິດຂອງຂ້ອຍ.", "th": "นี่เป็นการตั้งครรภ์ครั้งแรกของฉันค่ะ", "vi": "Đây là lần đầu tiên tôi mang thai ạ.", "note_ko": "문진 시작에 함께 말해요.", "needs_native_review": true}, {"id": "MC-14", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "전에 유산한 적이 있어요.", "en": "I have had a miscarriage before.", "lo": "ຂ້ອຍເຄີຍຫຼຸລູກມາກ່ອນ.", "th": "ฉันเคยแท้งลูกมาก่อนค่ะ", "vi": "Trước đây tôi từng bị sảy thai ạ.", "note_ko": "몇 주에 있었는지 함께 말하면 좋아요.", "needs_native_review": true}, {"id": "MC-15", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "다음 예약은 언제예요? 예약을 바꾸고 싶어요.", "en": "When is my next appointment? I want to change the date.", "lo": "ນັດກວດຄັ້ງຕໍ່ໄປແມ່ນມື້ໃດ? ຂ້ອຍຢາກປ່ຽນມື້ນັດ.", "th": "นัดตรวจครั้งต่อไปเมื่อไหร่คะ? ฉันอยากขอเลื่อนนัดค่ะ", "vi": "Lịch hẹn khám tiếp theo của tôi là khi nào ạ? Tôi muốn đổi lịch hẹn.", "note_ko": "예약을 바꿀 때도 이 카드.", "needs_native_review": true}, {"id": "MC-16", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "진료비가 얼마예요? 건강보험이 적용되나요?", "en": "How much does the visit cost? Is it covered by health insurance?", "lo": "ຄ່າກວດປິ່ນປົວເທົ່າໃດ? ສາມາດໃຊ້ປະກັນສຸຂະພາບໄດ້ບໍ່?", "th": "ค่ารักษาพยาบาลเท่าไหร่คะ? ใช้สิทธิ์ประกันสุขภาพได้ไหมคะ?", "vi": "Chi phí khám bệnh là bao nhiêu ạ? Có được bảo hiểm y tế chi trả không ạ?", "note_ko": "접수처·원무과에서 보여 주기.", "needs_native_review": true}, {"id": "MC-17", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "여기가 아파요.", "en": "It hurts here.", "lo": "ຂ້ອຍເຈັບບ່ອນນີ້.", "th": "เจ็บตรงนี้ค่ะ", "vi": "Tôi bị đau ở chỗ này ạ.", "note_ko": "아픈 부위를 손으로 가리키며 보여 주세요.", "needs_native_review": true}, {"id": "MC-18", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "이 통증은 며칠 전부터 시작됐어요.", "en": "This pain started a few days ago.", "lo": "ອາການເຈັບນີ້ເລີ່ມເປັນມາໄດ້ຫຼາຍມື້ແລ້ວ.", "th": "อาการปวดนี้เริ่มเป็นมาหลายวันแล้วค่ะ", "vi": "Cơn đau này bắt đầu từ vài ngày trước ạ.", "note_ko": "며칠 전인지 숫자로 바꿔 말해요.", "needs_native_review": true}, {"id": "MC-19", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "임신 중인데 이 약을 먹어도 되나요?", "en": "I'm pregnant. Is it okay to take this medicine?", "lo": "ຂ້ອຍກຳລັງຖືພາຢູ່. ກິນຢານີ້ໄດ້ບໍ່?", "th": "ฉันตั้งครรภ์อยู่ กินยานี้ได้ไหมคะ?", "vi": "Tôi đang mang thai. Tôi có thể uống thuốc này được không ạ?", "note_ko": "약 봉투·사진을 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-20", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "지금 먹고 있는 약이 있어요.", "en": "I am taking these medicines right now.", "lo": "ຕອນນີ້ຂ້ອຍມີຢາທີ່ກຳລັງກິນຢູ່.", "th": "ตอนนี้ฉันมียาที่กำลังกินอยู่ค่ะ", "vi": "Hiện tại tôi đang uống thuốc này ạ.", "note_ko": "약 봉투·사진을 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-21", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "약 알레르기가 있어요.", "en": "I have an allergy to medicine.", "lo": "ຂ້ອຍແພ້ຢາ.", "th": "ฉันแพ้ยาค่ะ", "vi": "Tôi bị dị ứng thuốc ạ.", "note_ko": "어떤 약인지, 어떤 증상이었는지 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-22", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "철분제와 엽산은 어떻게 먹어야 하나요?", "en": "How should I take iron and folic acid?", "lo": "ທາດເຫຼັກ ແລະ ໂຟລິກ ຄວນກິນແນວໃດ?", "th": "ธาตุเหล็กและกรดโฟลิกควรกินอย่างไรคะ?", "vi": "Tôi nên uống thuốc sắt và axit folic như thế nào ạ?", "note_ko": "영양제 봉투를 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-23", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "약을 먹고 나서 두드러기와 설사가 생겼어요.", "en": "After taking the medicine, I got hives and diarrhea.", "lo": "ຫຼັງຈາກກິນຢາແລ້ວ, ຂ້ອຍເປັນຜື່ນຄັນ ແລະ ຖອກທ້ອງ.", "th": "หลังจากกินยาแล้ว มีผื่นลมพิษและท้องเสียค่ะ", "vi": "Sau khi uống thuốc, tôi bị nổi mề đay và tiêu chảy ạ.", "note_ko": "언제부터 생겼는지 함께 말해요.", "needs_native_review": true}, {"id": "MC-24", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "여기서 분만할 수 있나요?", "en": "Can I give birth at this hospital?", "lo": "ຂ້ອຍສາມາດມາຄອດລູກຢູ່ໂຮງໝໍນີ້ໄດ້ບໍ່?", "th": "สามารถคลอดลูกที่โรงพยาบาลนี้ได้ไหมคะ?", "vi": "Tôi có thể sinh con ở bệnh viện này được không ạ?", "note_ko": "분만 가능 병원 여부 질문.", "needs_native_review": true}, {"id": "MC-25", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "무통 분만(경막외 마취)을 받을 수 있나요?", "en": "Can I have an epidural for pain relief during delivery?", "lo": "ຂ້ອຍສາມາດສັກຢາລະງັບຄວາມເຈັບປວດຕອນຄອດ (epidural) ໄດ້ບໍ່?", "th": "สามารถฉีดยาชาเข้าช่องไขสันหลัง (epidural) เพื่อลดอาการปวดตอนคลอดได้ไหมคะ?", "vi": "Tôi có thể tiêm thuốc giảm đau khi sinh (gây tê ngoài màng cứng / epidural) được không ạ?", "note_ko": "분만 예정 병원을 정할 때 질문. [원어민 확인 필요: 라오어 무통분만 일상 표현 확인]", "needs_native_review": true}, {"id": "MC-26", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "분만할 때 남편(보호자)이 함께 들어갈 수 있나요?", "en": "Can my husband (my support person) stay with me during delivery?", "lo": "ຕອນຄອດລູກ ຜົວ (ຫຼື ຜູ້ປົກຄອງ) ສາມາດເຂົ້າໄປຢູ່ເປັນໝູ່ໄດ້ບໍ່?", "th": "ตอนคลอด สามี (หรือญาติผู้ดูแล) สามารถเข้าไปอยู่ด้วยได้ไหมคะ?", "vi": "Khi sinh con, chồng tôi (hoặc người thân) có thể vào cùng được không ạ?", "note_ko": "출산 동반 입장 가능 여부.", "needs_native_review": true}, {"id": "MC-27", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "진통이 시작되면 언제 병원에 와야 하나요?", "en": "When should I come to the hospital when labor starts?", "lo": "ຖ້າເລີ່ມເຈັບທ້ອງຄອດ ຄວນມາໂຮງໝໍຕອນໃດ?", "th": "ถ้าเริ่มเจ็บท้องคลอด ควรมาโรงพยาบาลเมื่อไหร่คะ?", "vi": "Khi bắt đầu chuyển dạ thì khi nào tôi nên đến bệnh viện ạ?", "note_ko": "병원별 기준이 달라 확인 질문.", "needs_native_review": true}, {"id": "MC-28", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "입원할 때 무엇을 준비해야 하나요?", "en": "What should I bring when I am admitted to the hospital?", "lo": "ຕອນເຂົ້ານອນໂຮງໝໍ ຂ້ອຍຕ້ອງກຽມຫຍັງແດ່?", "th": "ตอนเข้ามานอนโรงพยาบาล ต้องเตรียมอะไรมาบ้างคะ?", "vi": "Khi nhập viện tôi cần chuẩn bị những gì ạ?", "note_ko": "준비물 목록을 받을 수 있어요.", "needs_native_review": true}, {"id": "MC-29", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "제왕절개 수술 날짜를 정할 수 있나요?", "en": "Can we schedule the date of the cesarean section?", "lo": "ພວກເຮົາສາມາດນັດມື້ຜ່າຕັດຄອດໄດ້ບໍ່?", "th": "สามารถนัดวันผ่าคลอดได้ไหมคะ?", "vi": "Chúng ta có thể hẹn ngày mổ lấy thai được không ạ?", "note_ko": "수술 예정 시 질문.", "needs_native_review": true}, {"id": "MC-30", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "퇴원 후 어떤 점을 조심해야 하나요?", "en": "What should I be careful about after I leave the hospital?", "lo": "ຫຼັງຈາກອອກໂຮງໝໍແລ້ວ ຂ້ອຍຄວນລະວັງເລື່ອງໃດແດ່?", "th": "หลังจากออกจากโรงพยาบาลแล้ว ควรระวังเรื่องอะไรบ้างคะ?", "vi": "Sau khi xuất viện tôi cần lưu ý những điều gì ạ?", "note_ko": "퇴원 전 질문.", "needs_native_review": true}]}</script>
+<script type="application/json" id="cardsJson">{"meta": {"project": "맘케어 코리아 (가칭)", "deliverable": "DIV-71 진료 소통 번역 카드 30문장 초안", "version": "draft-0.2", "created_at": "2027-01-01", "author": "제미나이 (DIV-71)", "languages": ["ko", "en", "lo", "th", "vi"], "language_names": {"ko": "한국어", "en": "English", "lo": "ລາວ (Lao)", "th": "ไทย (Thai)", "vi": "Tiếng Việt"}, "total_cards": 30, "review_status": "draft_unreviewed", "disclaimer": "AI 번역 초안 — 최종 출시 전 꼼꼼이(DIV-70) 및 원어민 검수 필수", "p0_patch": "DIV-73·74 P0 patch 2027-01-01 (MC-09 blank fix, MC-11 clarity, DIV-72 9-cell audit)"}, "categories": [{"key": "emergency", "ko": "응급·이상 증상", "en": "Emergency & warning signs", "count": 8, "ids": ["MC-01", "MC-02", "MC-03", "MC-04", "MC-05", "MC-06", "MC-07", "MC-08"]}, {"key": "basic", "ko": "기본 정보·검진", "en": "Basic information & checkups", "count": 8, "ids": ["MC-09", "MC-10", "MC-11", "MC-12", "MC-13", "MC-14", "MC-15", "MC-16"]}, {"key": "pain_meds", "ko": "통증·약·알레르기", "en": "Pain, medicine & allergies", "count": 7, "ids": ["MC-17", "MC-18", "MC-19", "MC-20", "MC-21", "MC-22", "MC-23"]}, {"key": "labor", "ko": "분만·입원", "en": "Delivery & hospital stay", "count": 7, "ids": ["MC-24", "MC-25", "MC-26", "MC-27", "MC-28", "MC-29", "MC-30"]}], "cards": [{"id": "MC-01", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "지금 질에서 피가 나고 있어요.", "en": "I'm bleeding from my vagina right now.", "lo": "ຕອນນີ້ຂ້ອຍມີເລືອດອອກຈາກຊ່ອງຄອດ.", "th": "ตอนนี้มีเลือดออกจากช่องคลอดค่ะ", "vi": "Hiện tại tôi đang bị chảy máu âm đạo ạ.", "note_ko": "출혈량·색·언제 시작됐는지 함께 말하면 좋아요.", "needs_native_review": true}, {"id": "MC-02", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "배가 심하게 아파요. 참을 수 없을 정도예요.", "en": "My belly hurts badly. I can't bear the pain.", "lo": "ຂ້ອຍເຈັບທ້ອງແຮງຫຼາຍ ຈົນທົນບໍ່ໄຫວແລ້ວ.", "th": "ปวดท้องมากค่ะ ปวดจนทนไม่ไหวแล้ว", "vi": "Tôi bị đau bụng rất nhiều, đau đến mức không chịu nổi ạ.", "note_ko": "통증 위치를 손으로 가리키며 보여 주세요.", "needs_native_review": true}, {"id": "MC-03", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "물 같은 게 흘러내려요. 양수인 것 같아요.", "en": "Water is leaking out. I think it's amniotic fluid.", "lo": "ມີນ້ຳໄຫຼອອກມາ. ຂ້ອຍຄິດວ່າແມ່ນນ້ຳຄ່ຳ.", "th": "มีน้ำไหลออกมาค่ะ คิดว่าน่าจะเป็นน้ำคร่ำ", "vi": "Có chất lỏng giống nước chảy ra ạ. Tôi nghĩ đó là nước ối.", "note_ko": "앉거나 누워 있을 때도 흐르는지 메모.", "needs_native_review": true}, {"id": "MC-04", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "아기 움직임이 평소보다 줄었어요.", "en": "My baby is moving less than usual.", "lo": "ລູກດິ້ນໜ້ອຍລົງກວ່າປົກກະຕິ.", "th": "ลูกดิ้นน้อยลงกว่าปกติค่ะ", "vi": "Bé cử động ít hơn bình thường ạ.", "note_ko": "언제부터 줄었는지 함께 말해요.", "needs_native_review": true}, {"id": "MC-05", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "갑자기 얼굴과 손이 많이 붓고, 머리가 심하게 아파요. 눈도 잘 안 보여요.", "en": "My face and hands suddenly swelled up a lot, my head hurts badly, and my vision is blurry.", "lo": "ໜ້າ ແລະ ມືຂອງຂ້ອຍໃຄ່ຂຶ້ນຫຼາຍກະທັນຫັນ, ເຈັບຫົວແຮງ ແລະ ຕາມົວເບິ່ງບໍ່ແຈ້ງ.", "th": "หน้าและมือบวมขึ้นมากกะทันหัน ปวดหัวมาก และตามัวมองไม่ชัดค่ะ", "vi": "Mặt và tay tôi đột nhiên sưng phù rất nhiều, đầu đau dữ dội và mắt nhìn bị mờ ạ.", "note_ko": "임신중독증 경고 증상 — 진단이 아니라 증상 전달용.", "needs_native_review": true}, {"id": "MC-06", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "열이 나고 오한이 있어요.", "en": "I have a fever and chills.", "lo": "ຂ້ອຍເປັນໄຂ້ ແລະ ໜາວສັ່ນ.", "th": "มีไข้และหนาวสั่นค่ะ", "vi": "Tôi bị sốt và ớn lạnh ạ.", "note_ko": "체온을 잰 적이 있으면 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-07", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "가슴이 답답하고 숨쉬기가 힘들어요.", "en": "My chest feels tight and it's hard to breathe.", "lo": "ຂ້ອຍແໜ້ນໜ້າເອິກ ແລະ ຫາຍໃຈຍາກ.", "th": "แน่นหน้าอกและหายใจลำบากค่ะ", "vi": "Tôi bị tức ngực và khó thở ạ.", "note_ko": "숨이 차서 말하기 힘들면 화면을 보여 주세요.", "needs_native_review": true}, {"id": "MC-08", "category": "emergency", "category_ko": "응급·이상 증상", "urgency": "emergency", "ko": "토를 계속 해서 물도 마시지 못해요.", "en": "I keep vomiting and can't even drink water.", "lo": "ຂ້ອຍຮາກບໍ່ຢຸດ ຈົນກິນນ້ຳກໍບໍ່ໄດ້.", "th": "อาเจียนไม่หยุดเลยค่ะ ดื่มน้ำก็ไม่ได้", "vi": "Tôi nôn ói liên tục, không thể uống được cả nước ạ.", "note_ko": "탈수 위험 — 물도 못 마시면 바로 보여 주세요.", "needs_native_review": true}, {"id": "MC-09", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "제 임신 주차와 출산 예정일을 함께 확인해 주세요.", "en": "Please check my pregnancy week and my due date.", "lo": "ກະລຸນາກວດເບິ່ງອາທິດທີ່ຂ້ອຍຖືພາ ແລະ ກຳນົດຄອດຂອງຂ້ອຍແດ່.", "th": "ช่วยตรวจสอบสัปดาห์ที่ตั้งครรภ์และกำหนดคลอดของฉันด้วยค่ะ", "vi": "Xin hãy kiểm tra tuần thai và ngày dự sinh của tôi ạ.", "note_ko": "계산기에서 주차·출산예정일을 계산하면 이 카드 문장에 자동으로 채워져요. (입력값은 기기에 저장되지 않음)", "needs_native_review": true}, {"id": "MC-10", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "저는 외국인이에요. 한국어를 잘 못해요. 천천히 말해 주세요.", "en": "I'm a foreigner and I don't speak Korean well. Please speak slowly.", "lo": "ຂ້ອຍເປັນຄົນຕ່າງປະເທດ. ຂ້ອຍເວົ້າພາສາເກົາຫຼີບໍ່ຄ່ອງ. ກະລຸນາເວົ້າຊ້າໆແດ່.", "th": "ฉันเป็นชาวต่างชาติ พูดภาษาเกาหลีไม่ค่อยได้ค่ะ ช่วยพูดช้า ๆ หน่อยนะคะ", "vi": "Tôi là người nước ngoài. Tôi nói tiếng Hàn không giỏi. Xin hãy nói chậm giúp tôi ạ.", "note_ko": "대화 첫머리에 보여 주기.", "needs_native_review": true}, {"id": "MC-11", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "통역 앱으로 대화해도 될까요? 제 말을 번역해서 이 화면에 보여 드릴게요.", "en": "Can we talk using a translation app? I will show you what I want to say translated on this screen.", "lo": "ພວກເຮົາສາມາດລົມກັນຜ່ານແອັບແປພາສາໄດ້ບໍ່? ຂ້ອຍຈະແປສິ່ງທີ່ຂ້ອຍຢາກເວົ້າໃຫ້ເບິ່ງໃນໜ້າຈໍນີ້.", "th": "เราคุยกันผ่านแอปแปลภาษาได้ไหมคะ? ฉันจะแปลสิ่งที่อยากพูดให้ดูบนหน้าจอนี้ค่ะ", "vi": "Chúng ta có thể nói chuyện bằng ứng dụng dịch thuật được không ạ? Tôi sẽ dịch điều mình muốn nói và hiển thị trên màn hình này ạ.", "note_ko": "앱 화면을 함께 보며 대화 요청. (통역사가 아닌 번역 앱 사용을 묻는 문장)", "needs_native_review": true}, {"id": "MC-12", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "이 화면에 제가 하고 싶은 말이 있어요. 읽어 주세요.", "en": "This screen shows what I want to say. Could you read it, please?", "lo": "ໃນໜ້າຈໍນີ້ມີສິ່ງທີ່ຂ້ອຍຢາກບອກ. ກະລຸນາອ່ານໃຫ້ແດ່.", "th": "ในหน้าจอนี้มีสิ่งที่ฉันอยากบอกค่ะ รบกวนช่วยอ่านหน่อยนะคะ", "vi": "Trên màn hình này có điều tôi muốn nói. Xin hãy đọc giúp tôi ạ.", "note_ko": "카드를 보여 주기 전에 읽혀요.", "needs_native_review": true}, {"id": "MC-13", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "이번이 첫 임신이에요.", "en": "This is my first pregnancy.", "lo": "ນີ້ແມ່ນການຖືພາຄັ້ງທຳອິດຂອງຂ້ອຍ.", "th": "นี่เป็นการตั้งครรภ์ครั้งแรกของฉันค่ะ", "vi": "Đây là lần đầu tiên tôi mang thai ạ.", "note_ko": "문진 시작에 함께 말해요.", "needs_native_review": true}, {"id": "MC-14", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "전에 유산한 적이 있어요.", "en": "I have had a miscarriage before.", "lo": "ຂ້ອຍເຄີຍຫຼຸລູກມາກ່ອນ.", "th": "ฉันเคยแท้งลูกมาก่อนค่ะ", "vi": "Trước đây tôi từng bị sảy thai ạ.", "note_ko": "몇 주에 있었는지 함께 말하면 좋아요.", "needs_native_review": true}, {"id": "MC-15", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "다음 예약은 언제예요? 예약을 바꾸고 싶어요.", "en": "When is my next appointment? I want to change the date.", "lo": "ນັດກວດຄັ້ງຕໍ່ໄປແມ່ນມື້ໃດ? ຂ້ອຍຢາກປ່ຽນມື້ນັດ.", "th": "นัดตรวจครั้งต่อไปเมื่อไหร่คะ? ฉันอยากเปลี่ยนวันนัดค่ะ", "vi": "Lịch hẹn khám tiếp theo của tôi là khi nào ạ? Tôi muốn đổi lịch hẹn.", "note_ko": "예약을 바꿀 때도 이 카드.", "needs_native_review": true}, {"id": "MC-16", "category": "basic", "category_ko": "기본 정보·검진", "urgency": "normal", "ko": "진료비가 얼마예요? 건강보험이 적용되나요?", "en": "How much does the visit cost? Is it covered by health insurance?", "lo": "ຄ່າກວດປິ່ນປົວເທົ່າໃດ? ສາມາດໃຊ້ປະກັນສຸຂະພາບໄດ້ບໍ່?", "th": "ค่ารักษาพยาบาลเท่าไหร่คะ? ใช้สิทธิ์ประกันสุขภาพได้ไหมคะ?", "vi": "Chi phí khám bệnh là bao nhiêu ạ? Có được bảo hiểm y tế chi trả không ạ?", "note_ko": "접수처·원무과에서 보여 주기.", "needs_native_review": true}, {"id": "MC-17", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "여기가 아파요.", "en": "It hurts here.", "lo": "ຂ້ອຍເຈັບບ່ອນນີ້.", "th": "เจ็บตรงนี้ค่ะ", "vi": "Tôi bị đau ở chỗ này ạ.", "note_ko": "아픈 부위를 손으로 가리키며 보여 주세요.", "needs_native_review": true}, {"id": "MC-18", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "이 통증은 며칠 전부터 시작됐어요.", "en": "This pain started a few days ago.", "lo": "ອາການເຈັບນີ້ເລີ່ມເປັນມາສອງສາມມື້ແລ້ວ.", "th": "อาการปวดนี้เริ่มเป็นมาหลายวันแล้วค่ะ", "vi": "Cơn đau này bắt đầu từ vài ngày trước ạ.", "note_ko": "며칠 전인지 숫자로 바꿔 말해요.", "needs_native_review": true}, {"id": "MC-19", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "임신 중인데 이 약을 먹어도 되나요?", "en": "I'm pregnant. Is it okay to take this medicine?", "lo": "ຂ້ອຍກຳລັງຖືພາຢູ່. ກິນຢານີ້ໄດ້ບໍ່?", "th": "ฉันตั้งครรภ์อยู่ กินยานี้ได้ไหมคะ?", "vi": "Tôi đang mang thai. Tôi có thể uống thuốc này được không ạ?", "note_ko": "약 봉투·사진을 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-20", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "지금 먹고 있는 약이 있어요.", "en": "I am taking these medicines right now.", "lo": "ຕອນນີ້ຂ້ອຍມີຢາທີ່ກຳລັງກິນຢູ່.", "th": "ตอนนี้ฉันมียาที่กำลังกินอยู่ค่ะ", "vi": "Hiện tại tôi đang dùng các loại thuốc này ạ.", "note_ko": "약 봉투·사진을 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-21", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "약 알레르기가 있어요.", "en": "I have an allergy to medicine.", "lo": "ຂ້ອຍແພ້ຢາ.", "th": "ฉันแพ้ยาค่ะ", "vi": "Tôi bị dị ứng thuốc ạ.", "note_ko": "어떤 약인지, 어떤 증상이었는지 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-22", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "철분제와 엽산은 어떻게 먹어야 하나요?", "en": "How should I take iron and folic acid?", "lo": "ຢາເສີມທາດເຫຼັກ ແລະ ອາຊິດໂຟລິກ ຄວນກິນແນວໃດ?", "th": "ธาตุเหล็กและกรดโฟลิกควรกินอย่างไรคะ?", "vi": "Tôi nên uống thuốc sắt và axit folic như thế nào ạ?", "note_ko": "영양제 봉투를 함께 보여 주세요.", "needs_native_review": true}, {"id": "MC-23", "category": "pain_meds", "category_ko": "통증·약·알레르기", "urgency": "normal", "ko": "약을 먹고 나서 두드러기와 설사가 생겼어요.", "en": "After taking the medicine, I got hives and diarrhea.", "lo": "ຫຼັງຈາກກິນຢາແລ້ວ, ຂ້ອຍເປັນຜື່ນຄັນ ແລະ ຖອກທ້ອງ.", "th": "หลังจากกินยาแล้ว มีผื่นลมพิษและท้องเสียค่ะ", "vi": "Sau khi uống thuốc, tôi bị nổi mề đay và tiêu chảy ạ.", "note_ko": "언제부터 생겼는지 함께 말해요. [원어민 확인 필요: 라오어 두드러기(urticaria/hives) 표현]", "needs_native_review": true}, {"id": "MC-24", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "여기서 분만할 수 있나요?", "en": "Can I give birth at this hospital?", "lo": "ຂ້ອຍສາມາດມາຄອດລູກຢູ່ໂຮງໝໍນີ້ໄດ້ບໍ່?", "th": "สามารถคลอดลูกที่โรงพยาบาลนี้ได้ไหมคะ?", "vi": "Tôi có thể sinh con ở bệnh viện này được không ạ?", "note_ko": "분만 가능 병원 여부 질문.", "needs_native_review": true}, {"id": "MC-25", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "무통 분만(경막외 마취)을 받을 수 있나요?", "en": "Can I have an epidural for pain relief during delivery?", "lo": "ຂ້ອຍສາມາດສັກຢາລະງັບຄວາມເຈັບປວດຕອນຄອດ (epidural) ໄດ້ບໍ່?", "th": "สามารถฉีดยาชาแบบอิพิดัล (epidural ทางช่องเหนือเยื่อดูรา) เพื่อลดอาการปวดตอนคลอดได้ไหมคะ?", "vi": "Tôi có thể tiêm thuốc giảm đau khi sinh (gây tê ngoài màng cứng / epidural) được không ạ?", "note_ko": "분만 예정 병원을 정할 때 질문. [P0 수정: 태국어 척추마취(เข้าช่องไขสันหลัง)와 구분해 경막외(อิพิดัล/epidural)로 명확화 · 원어민 확인 필요: 라오어 무통분만 일상 표현]", "needs_native_review": true}, {"id": "MC-26", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "분만할 때 남편(보호자)이 함께 들어갈 수 있나요?", "en": "Can my husband (my support person) stay with me during delivery?", "lo": "ຕອນຄອດລູກ ຜົວ (ຫຼື ຄົນທີ່ມາຢູ່ນຳ) ສາມາດເຂົ້າໄປຢູ່ນຳໄດ້ບໍ່?", "th": "ตอนคลอด สามี (หรือญาติผู้ดูแล) สามารถเข้าไปอยู่ด้วยได้ไหมคะ?", "vi": "Khi sinh con, chồng tôi (hoặc người thân) có thể vào cùng được không ạ?", "note_ko": "출산 동반 입장 가능 여부.", "needs_native_review": true}, {"id": "MC-27", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "진통이 시작되면 언제 병원에 와야 하나요?", "en": "When should I come to the hospital when labor starts?", "lo": "ຖ້າເລີ່ມເຈັບທ້ອງຄອດ ຄວນມາໂຮງໝໍຕອນໃດ?", "th": "ถ้าเริ่มเจ็บท้องคลอด ควรมาโรงพยาบาลเมื่อไหร่คะ?", "vi": "Khi bắt đầu chuyển dạ thì khi nào tôi nên đến bệnh viện ạ?", "note_ko": "병원별 기준이 달라 확인 질문.", "needs_native_review": true}, {"id": "MC-28", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "입원할 때 무엇을 준비해야 하나요?", "en": "What should I bring when I am admitted to the hospital?", "lo": "ຕອນເຂົ້ານອນໂຮງໝໍ ຂ້ອຍຕ້ອງກຽມຫຍັງແດ່?", "th": "ตอนเข้ารับการรักษาในโรงพยาบาล ต้องเตรียมอะไรมาบ้างคะ?", "vi": "Khi nhập viện tôi cần chuẩn bị những gì ạ?", "note_ko": "준비물 목록을 받을 수 있어요.", "needs_native_review": true}, {"id": "MC-29", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "제왕절개 수술 날짜를 정할 수 있나요?", "en": "Can we schedule the date of the cesarean section?", "lo": "ພວກເຮົາສາມາດນັດມື້ຜ່າຕັດຄອດໄດ້ບໍ່?", "th": "สามารถนัดวันผ่าคลอดได้ไหมคะ?", "vi": "Chúng ta có thể hẹn ngày mổ lấy thai được không ạ?", "note_ko": "수술 예정 시 질문.", "needs_native_review": true}, {"id": "MC-30", "category": "labor", "category_ko": "분만·입원", "urgency": "normal", "ko": "퇴원 후 어떤 점을 조심해야 하나요?", "en": "What should I be careful about after I leave the hospital?", "lo": "ຫຼັງຈາກອອກໂຮງໝໍແລ້ວ ຂ້ອຍຄວນລະວັງເລື່ອງໃດແດ່?", "th": "หลังจากออกจากโรงพยาบาลแล้ว ควรระวังเรื่องอะไรบ้างคะ?", "vi": "Sau khi xuất viện tôi cần lưu ý những điều gì ạ?", "note_ko": "퇴원 전 질문.", "needs_native_review": true}]}</script>
 <script type="application/json" id="weekJson">{"stages": [{"from": 1, "to": 4, "title": {"ko": "아주 이른 시기", "en": "Very early stage", "lo": "ໄລຍະເບື້ອງຕົ້ນຫຼາຍ", "th": "ระยะเริ่มต้นมาก", "vi": "Giai đoạn rất sớm"}, "bullets": {"ko": ["임신 주차는 마지막 생리가 시작된 날을 기준으로 세요.", "이 시기에는 몸의 변화를 거의 느끼지 못하는 분들이 많아요.", "엽산을 챙겨 먹는 것이 일반적으로 권장되는 시기예요."], "en": ["Pregnancy weeks are counted from the first day of your last period.", "Many people notice almost no change in their body at this stage.", "This is the stage when taking folic acid is commonly recommended."], "lo": ["ນັບອາທິດຖືພາຈາກມື້ທຳອິດຂອງປະຈຳເດືອນຄັ້ງສຸດທ້າຍ.", "ໃນໄລຍະນີ້ ຫຼາຍຄົນບໍ່ຄ່ອຍຮູ້ສຶກເຖິງການປ່ຽນແປງຂອງຮ່າງກາຍ.", "ນີ້ແມ່ນໄລຍະທີ່ມີການແນະນຳໃຫ້ກິນກົດໂຟລິກ."], "th": ["นับสัปดาห์ตั้งครรภ์จากวันแรกของประจำเดือนครั้งล่าสุด", "ในช่วงนี้หลายคนแทบไม่รู้สึกถึงการเปลี่ยนแปลงของร่างกาย", "เป็นช่วงที่มักแนะนำให้รับประทานกรดโฟลิก"], "vi": ["Tuổi thai được tính từ ngày đầu tiên của kỳ kinh cuối.", "Ở giai đoạn này nhiều người gần như không thấy cơ thể thay đổi.", "Đây là giai đoạn thường được khuyên bổ sung axit folic."]}, "consult": {"ko": "임신 테스트 시기나 첫 진료 시점이 궁금하면 산부인과에 문의해 보세요.", "en": "If you are unsure when to take a test or book your first visit, ask an OB/GYN clinic.", "lo": "ຖ້າບໍ່ແນ່ໃຈວ່າຈະກວດທ້ອງ ຫຼື ນັດໝໍຄັ້ງທຳອິດເມື່ອໃດ, ສາມາດຖາມຄລີນິກສູຕິ-ນາລີໄດ້.", "th": "หากไม่แน่ใจว่าจะตรวจการตั้งครรภ์หรือนัดแพทย์ครั้งแรกเมื่อไหร่ สามารถถามคลินิกสูติ-นรีเวชได้", "vi": "Nếu chưa rõ khi nào nên thử thai hoặc khám lần đầu, hãy hỏi phòng khám sản phụ khoa."}}, {"from": 5, "to": 8, "title": {"ko": "이른 임신 · 입덧이 시작될 수 있는 시기", "en": "Early pregnancy · when nausea may begin", "lo": "ການຖືພາໄລຍະເບື້ອງຕົ້ນ · ໄລຍະທີ່ອາດເລີ່ມຮູ້ສຶກຄືນໄສ້", "th": "ตั้งครรภ์ระยะแรก · ช่วงที่อาจเริ่มแพ้ท้อง", "vi": "Thai kỳ sớm · giai đoạn có thể bắt đầu ố nghén"}, "bullets": {"ko": ["임신을 확인하고 첫 진료를 예약하는 분들이 많아요.", "입덧, 피로감, 졸음이 나타나는 분들이 있어요.", "아기는 아주 작지만 심장이 뛰기 시작하는 시기예요."], "en": ["Many people confirm the pregnancy and book their first visit.", "Some people experience nausea, tiredness and sleepiness.", "The baby is still tiny, but the heartbeat begins around this stage."], "lo": ["ຫຼາຍຄົນກວດພົບການຖືພາ ແລະ ນັດໝໍຄັ້ງທຳອິດ.", "ບາງຄົນມີອາການຄືນໄສ້, ເໜື່ອຍລ້າ ແລະ ງ່ວງນອນ.", "ລູກໃນທ້ອງຍັງນ້ອຍຫຼາຍ ແຕ່ຫົວໃຈເລີ່ມເຕັ້ນໃນໄລຍະນີ້."], "th": ["หลายคนตรวจพบการตั้งครรภ์และนัดพบแพทย์ครั้งแรก", "บางคนมีอาการแพ้ท้อง อ่อนเพลีย และง่วงนอน", "ทารกยังตัวเล็กมาก แต่หัวใจเริ่มเต้นในช่วงนี้"], "vi": ["Nhiều người xác nhận có thai và đặt lịch khám lần đầu.", "Một số người bị ố nghén, mệt mỏi và buồn ngủ.", "Thai nhi vẫn còn rất nhỏ nhưng tim bắt đầu đập vào giai đoạn này."]}, "consult": {"ko": "입덧이 심해 물도 잘 못 마시거나 소변량이 크게 줄면 진료 상담을 받아 보세요.", "en": "If nausea is so severe that you can hardly drink or urinate much less, please see a doctor.", "lo": "ຖ້າຄືນໄສ້ໜັກຈົນກິນນ້ຳບໍ່ໄດ້ ຫຼື ປັດສະວະໜ້ອຍລົງຫຼາຍ, ຄວນໄປປຶກສາໝໍ.", "th": "หากแพ้ท้องหนักจนดื่มน้ำแทบไม่ได้หรือปัสสาวะน้อยลงมาก ควรไปปรึกษาแพทย์", "vi": "Nếu ố nghén nặng đến mức hầu như không uống được nước hoặc đi tiểu rất ít, hãy đi khám."}}, {"from": 9, "to": 12, "title": {"ko": "초기 마무리 · 첫 정기 검진", "en": "End of early pregnancy · first routine checkup", "lo": "ທ້າຍໄລຍະເບື້ອງຕົ້ນ · ການກວດປົກກະຕິຄັ້ງທຳອິດ", "th": "ช่วงท้ายไตรมาสแรก · การตรวจปกติครั้งแรก", "vi": "Cuối giai đoạn sớm · lần khám định kỳ đầu tiên"}, "bullets": {"ko": ["11~13주 무렵에 첫 정기 검진과 초음파를 보는 경우가 많아요.", "피로감과 입덧이 조금씩 가라앉는 분들이 있어요.", "12주를 지나면 주변에 임신 사실을 알리는 분들이 많아요."], "en": ["The first routine checkup and ultrasound are often around 11–13 weeks.", "Tiredness and nausea often ease a little.", "Many people share the news after 12 weeks."], "lo": ["ການກວດປົກກະຕິຄັ້ງທຳອິດ ແລະ ການອັລຕຣາຊາວມັກຢູ່ຊ່ວງ 11–13 ອາທິດ.", "ອາການເມື່ອຍລ້າ ແລະ ຄືນໄສ້ຄ່ອຍໆຫຼຸດລົງ.", "ຫຼາຍຄົນເລີ່ມບອກຄົນອ້ອມຂ້າງຫຼັງຜ່ານ 12 ອາທິດ."], "th": ["มักตรวจครรภ์ปกติและอัลตราซาวด์ครั้งแรกช่วงราว 11–13 สัปดาห์", "อาการอ่อนเพลียและแพ้ท้องค่อย ๆ ทุเลาลง", "หลายคนเริ่มบอกข่าวให้คนรอบตัวรู้หลังผ่าน 12 สัปดาห์"], "vi": ["Lần khám định kỳ và siêu âm đầu thường vào khoảng 11–13 tuần.", "Mệt mỏi và ố nghén thường dịu dần.", "Nhiều người chia sẻ tin vui sau 12 tuần."]}, "consult": {"ko": "검진 결과에 대해 궁금한 점은 다음 진료 때 의사에게 물어보세요.", "en": "Ask your doctor about any checkup results you are unsure about at your next visit.", "lo": "ຖ້າມີຄຳຖາມກ່ຽວກັບຜົນກວດ, ຖາມໝໍໃນການກວດຄັ້ງຕໍ່ໄປ.", "th": "หากมีข้อสงสัยเกี่ยวกับผลตรวจ ควรถามแพทย์ในการตรวจครั้งต่อไป", "vi": "Nếu thắc mắc về kết quả khám, hãy hỏi bác sĩ ở lần khám tới."}}, {"from": 13, "to": 16, "title": {"ko": "안정기에 접어드는 시기", "en": "Moving into the steadier middle stage", "lo": "ໄລຍະທີ່ເຂົ້າສູ່ຊ່ວງປອດໄພຂຶ້ນ", "th": "ช่วงที่เข้าสู่ระยะมั่นคงขึ้น", "vi": "Giai đoạn ổn định hơn"}, "bullets": {"ko": ["입덧이 줄고 식욕이 돌아오는 분들이 많아요.", "배가 조금씩 나오기 시작해요.", "15~18주 사이에 기형아 검사(쿼드 검사 등)를 하는 경우가 있어요."], "en": ["Nausea often decreases and appetite returns.", "The belly starts to show a little.", "Some screening tests (such as the quad test) are done between 15 and 18 weeks."], "lo": ["ຄືນໄສ້ຫຼຸດລົງ ແລະ ຄວາມຢາກອາຫານກັບມາ.", "ທ້ອງເລີ່ມໃຫຍ່ຂຶ້ນເລັກນ້ອຍ.", "ການກວດຄວາມຜິດປົກກະຕິຂອງລູກ (ເຊັ່ນ quad test) ມັກເຮັດຊ່ວງ 15–18 ອາທິດ."], "th": ["อาการแพ้ท้องลดลงและความอยากอาหารกลับมา", "ท้องเริ่มยื่นออกมาเล็กน้อย", "การตรวจคัดกรองความผิดปกติของทารก (เช่น quad test) มักทำช่วง 15–18 สัปดาห์"], "vi": ["Ố nghén giảm và ăn ngon miệng trở lại.", "Bụng bắt đầu hơi nhô ra.", "Một số xét nghiệm sàng lọc (như quad test) được làm trong khoảng 15–18 tuần."]}, "consult": {"ko": "검사 종류가 여러 가지라면 의사·병원과 상의해 결정하세요.", "en": "If there are several test options, decide together with your doctor or clinic.", "lo": "ຖ້າມີທາງເລືອກການກວດຫຼາຍຢ່າງ, ຄວນປຶກສາກັບໝໍ ຫຼື ໂຮງໝໍເພື່ອຕັດສິນໃຈ.", "th": "หากมีทางเลือกการตรวจหลายอย่าง ควรปรึกษาแพทย์หรือโรงพยาบาลเพื่อตัดสินใจ", "vi": "Nếu có nhiều lựa chọn xét nghiệm, hãy bàn với bác sĩ hoặc bệnh viện để quyết định."}}, {"from": 17, "to": 20, "title": {"ko": "태동을 느낄 수 있는 시기", "en": "When you may feel the baby move", "lo": "ໄລຍະທີ່ອາດຮູ້ສຶກລູກດິ້ນ", "th": "ช่วงที่อาจรู้สึกถึงลูกดิ้น", "vi": "Giai đoạn có thể cảm nhận thai máy"}, "bullets": {"ko": ["처음으로 태동을 느끼는 분들이 있어요. (첫 임신은 조금 늦을 수 있어요)", "20주 무렵 정기 검진과 정밀 초음파를 보는 경우가 많아요.", "허리나 다리가 뻐근해지는 분들이 있어요."], "en": ["Some people feel the baby move for the first time. (It can be a little later in a first pregnancy.)", "A routine checkup and detailed ultrasound are often around 20 weeks.", "Some people feel stiffness in the back or legs."], "lo": ["ບາງຄົນເລີ່ມຮູ້ສຶກລູກດິ້ນເປັນເທື່ອທຳອິດ. (ຖ້າຖືພາຄັ້ງທຳອິດອາດຮູ້ສຶກຊ້າກວ່າໜ້ອຍໜຶ່ງ.)", "ການກວດປົກກະຕິ ແລະ ອັລຕຣາຊາວລະອຽດມັກຢູ່ຊ່ວງ 20 ອາທິດ.", "ບາງຄົນຮູ້ສຶກຕຶງແອວ ຫຼື ຂາຢືດ."], "th": ["บางคนเริ่มรู้สึกถึงลูกดิ้นเป็นครั้งแรก (ท้องแรกอาจรู้สึกช้ากว่าเล็กน้อย)", "มักตรวจครรภ์ปกติและอัลตราซาวด์ละเอียดช่วงราว 20 สัปดาห์", "บางคนรู้สึกตึงเอวหรือขา"], "vi": ["Một số người lần đầu cảm nhận thai máy. (Mang thai lần đầu có thể muộn hơn một chút.)", "Khám định kỳ và siêu âm chi tiết thường vào khoảng 20 tuần.", "Một số người thấy mỏi lưng hoặc chân."]}, "consult": {"ko": "허리 통증이나 다리 경련이 심하면 다음 검진 때 의사에게 문의해 보세요.", "en": "If back pain or leg cramps are troublesome, ask your doctor at your next checkup.", "lo": "ຖ້າເຈັບຫຼັງ ຫຼື ເປັນຕະຄິວຂາໜັກ, ຖາມໝໍໃນການກວດຄັ້ງຕໍ່ໄປ.", "th": "หากปวดหลังหรือเป็นตะคริวขาอย่างหนัก ควรถามแพทย์ในการตรวจครั้งต่อไป", "vi": "Nếu đau lưng hoặc chuột rút chân nhiều, hãy hỏi bác sĩ ở lần khám tới."}}, {"from": 21, "to": 24, "title": {"ko": "성장이 빨라지는 시기", "en": "A stage of fast growth", "lo": "ໄລຍະທີ່ລູກເຕີບໂຕໄວ", "th": "ช่วงที่ทารกเติบโตเร็ว", "vi": "Giai đoạn thai phát triển nhanh"}, "bullets": {"ko": ["배가 부르고 피부가 당기는 느낌이 들 수 있어요.", "24~28주 사이에 임신성 당뇨 검사를 하는 경우가 많아요.", "아기가 소리를 들을 수 있는 시기로 알려져 있어요."], "en": ["You may feel your belly tight and the skin stretched.", "A gestational diabetes test is often done between 24 and 28 weeks.", "The baby can hear sounds around this stage."], "lo": ["ອາດຮູ້ສຶກທ້ອງຕຶງ ແລະ ຜິວໜັງຍືດ.", "ການກວດເບົາຫວານລະຫວ່າງຖືພາ ມັກເຮັດຊ່ວງ 24–28 ອາທິດ.", "ໃນໄລຍະນີ້ ລູກໃນທ້ອງສາມາດໄດ້ຍິນສຽງ."], "th": ["อาจรู้สึกท้องตึงและผิวหนังถูกยืด", "มักตรวจเบาหวานขณะตั้งครรภ์ช่วง 24–28 สัปดาห์", "ในช่วงนี้ทารกสามารถได้ยินเสียงได้"], "vi": ["Bạn có thể thấy bụng căng và da bị kéo giãn.", "Xét nghiệm tiểu đường thai kỳ thường làm trong khoảng 24–28 tuần.", "Ở giai đoạn này thai nhi có thể nghe được âm thanh."]}, "consult": {"ko": "당뇨 검사 결과나 체중 증가가 궁금하면 진료 때 의사에게 물어보세요.", "en": "Ask your doctor at your visit about diabetes test results or weight gain.", "lo": "ຖ້າຢາກຮູ້ກ່ຽວກັບຜົນກວດເບົາຫວານ ຫຼື ນ້ຳໜັກທີ່ເພີ່ມຂຶ້ນ, ຖາມໝໍເວລາໄປກວດ.", "th": "หากอยากทราบผลตรวจเบาหวานหรือเรื่องน้ำหนักที่เพิ่มขึ้น ควรถามแพทย์ตอนไปตรวจ", "vi": "Nếu muốn biết về kết quả xét nghiệm tiểu đường hoặc việc tăng cân, hãy hỏi bác sĩ khi đi khám."}}, {"from": 25, "to": 28, "title": {"ko": "검진 항목이 늘어나는 시기", "en": "More tests in this stage", "lo": "ໄລຍະທີ່ມີການກວດເພີ່ມຂຶ້ນ", "th": "ช่วงที่มีการตรวจเพิ่มขึ้น", "vi": "Giai đoạn có thêm nhiều xét nghiệm"}, "bullets": {"ko": ["임신성 당뇨 검사와 빈혈 검사를 받는 경우가 많아요.", "다리가 붓거나 쥐가 나는 분들이 있어요.", "28주부터는 태동을 세어 보는 분들이 많아요."], "en": ["Gestational diabetes and anemia tests are often done.", "Some people have swollen legs or leg cramps.", "From 28 weeks, many people start counting the baby's movements."], "lo": ["ມັກມີການກວດເບົາຫວານລະຫວ່າງຖືພາ ແລະ ກວດເລືອດຈາງ.", "ບາງຄົນຂາບວມ ຫຼື ເປັນຕະຄິວ.", "ຫຼັງ 28 ອາທິດ ຫຼາຍຄົນເລີ່ມນັບການດິ້ນຂອງລູກ."], "th": ["มักมีการตรวจเบาหวานขณะตั้งครรภ์และตรวจภาวะโลหิตจาง", "บางคนขาบวมหรือเป็นตะคริว", "หลัง 28 สัปดาห์ หลายคนเริ่มนับการดิ้นของลูก"], "vi": ["Thường làm xét nghiệm tiểu đường thai kỳ và thiếu máu.", "Một số người bị phù chân hoặc chuột rút.", "Từ 28 tuần, nhiều người bắt đầu đếm cử động của thai nhi."]}, "consult": {"ko": "붓기나 체중 증가가 갑자기 늘었다고 느끼면 다음 검진 때 의사에게 알려 주세요.", "en": "If swelling or weight gain seems to jump suddenly, tell your doctor at your next checkup.", "lo": "ຖ້າຮູ້ສຶກວ່າອາການບວມ ຫຼື ນ້ຳໜັກເພີ່ມຂຶ້ນກະທັນຫັນ, ບອກໝໍໃນການກວດຄັ້ງຕໍ່ໄປ.", "th": "หากรู้สึกว่าอาการบวมหรือน้ำหนักเพิ่มขึ้นกะทันหัน ควรบอกแพทย์ในการตรวจครั้งต่อไป", "vi": "Nếu thấy phù hoặc tăng cân đột ngột, hãy báo bác sĩ ở lần khám tới."}}, {"from": 29, "to": 32, "title": {"ko": "후기로 들어가는 시기", "en": "Entering the later stage", "lo": "ໄລຍະເຂົ້າສູ່ຊ່ວງທ້າຍ", "th": "เข้าสู่ระยะท้ายของการตั้งครรภ์", "vi": "Bước vào giai đoạn cuối thai kỳ"}, "bullets": {"ko": ["아기 움직임이 더 강하고 잦아져요.", "한 번에 많은 양의 식사를 하기 어려워져요.", "숨이 조금 차고 허리 부담이 커질 수 있어요."], "en": ["The baby's movements become stronger and more frequent.", "Eating a large meal at once becomes harder.", "You may feel a little short of breath and more strain on your back."], "lo": ["ລູກດິ້ນແຮງຂຶ້ນ ແລະ ເລື້ອຍຂຶ້ນ.", "ກິນອາຫານຄາວດຽວຫຼາຍໆເລີ່ມຍາກຂຶ້ນ.", "ອາດຫາຍໃຈຕື້ດຽວ ແລະ ແອວຮັບນ້ຳໜັກໜັກຂຶ້ນ."], "th": ["ลูกดิ้นแรงขึ้นและบ่อยขึ้น", "กินอาหารทีละมาก ๆ เริ่มยากขึ้น", "อาจรู้สึกหายใจตื้นขึ้นเล็กน้อยและหลังรับน้ำหนักมากขึ้น"], "vi": ["Thai máy mạnh và thường xuyên hơn.", "Ăn một bữa nhiều trở nên khó hơn.", "Bạn có thể hơi hụt hơi và lưng chịu áp lực nhiều hơn."]}, "consult": {"ko": "잦은 속쓰림이나 불면이 힘들면 진료 때 방법을 물어보세요.", "en": "If heartburn or poor sleep is hard to bear, ask your doctor for ways to manage it.", "lo": "ຖ້າອາການແສບກະເພາະ ຫຼື ນອນບໍ່ຫຼັບລົບກວນຫຼາຍ, ຖາມໝໍເຖິງວິທີຊ່ວຍເຫຼືອ.", "th": "หากมีกรดไหลย้อนหรือนอนไม่หลับบ่อยจนลำบาก ควรถามแพทย์ถึงวิธีดูแล", "vi": "Nếu ợ nóng hoặc khó ngủ nhiều gây khó chịu, hãy hỏi bác sĩ cách cải thiện."}}, {"from": 33, "to": 36, "title": {"ko": "분만 준비를 시작하는 시기", "en": "Starting birth preparations", "lo": "ໄລຍະເລີ່ມກຽມຄອດ", "th": "เริ่มเตรียมตัวคลอด", "vi": "Bắt đầu chuẩn bị sinh"}, "bullets": {"ko": ["35~37주 사이에 B형 간염·성병 검사 등을 하는 경우가 있어요.", "가진통(브랙스턴 힉스)이 느껴지는 분들이 있어요.", "분만할 병원과 준비물을 미리 확인하는 시기예요."], "en": ["Tests such as hepatitis B and sexually transmitted infections are sometimes done between 35 and 37 weeks.", "Some people feel practice contractions (Braxton Hicks).", "It is a good time to check your delivery hospital and what to prepare."], "lo": ["ການກວດຕົວຢ່າງເຊັ່ນຕັບອັກເສບບີ ແລະ ພະຍາດທາງເພດສຳພັນ ອາດເຮັດຊ່ວງ 35–37 ອາທິດ.", "ບາງຄົນຮູ້ສຶກທ້ອງແຂງເປັນຄາວໆ (Braxton Hicks).", "ເປັນໄລຍະທີ່ຄວນກວດເບິ່ງໂຮງໝໍທີ່ຈະຄອດ ແລະ ສິ່ງທີ່ຕ້ອງກຽມ."], "th": ["การตรวจเช่น ไวรัสตับอักเสบบี และโรคติดต่อทางเพศสัมพันธ์ บางครั้งทำช่วง 35–37 สัปดาห์", "บางคนรู้สึกเจ็บท้องหลอก (Braxton Hicks)", "เป็นช่วงที่ควรตรวจสอบโรงพยาบาลที่จะคลอดและสิ่งที่ต้องเตรียม"], "vi": ["Một số xét nghiệm như viêm gan B và bệnh lây qua đường tình dục được làm trong khoảng 35–37 tuần.", "Một số người thấy cơn co thắt giả (Braxton Hicks).", "Đây là lúc nên kiểm tra bệnh viện sinh và những thứ cần chuẩn bị."]}, "consult": {"ko": "가진통과 진짜 진통 구분이 어려우면 병원에 전화해 상담하세요.", "en": "If it is hard to tell practice contractions from real labor, call your hospital for advice.", "lo": "ຖ້າແຍກລະຫວ່າງທ້ອງແຂງເລັກນ້ອຍກັບເຈັບທ້ອງຄອດຈິງບໍ່ໄດ້, ໂທປຶກສາໂຮງໝໍ.", "th": "หากแยกอาการเจ็บท้องหลอกกับเจ็บท้องคลอดจริงไม่ออก ควรโทรปรึกษาโรงพยาบาล", "vi": "Nếu khó phân biệt cơn co giả với chuyển dạ thật, hãy gọi bệnh viện để được tư vấn."}}, {"from": 37, "to": 40, "title": {"ko": "출산 임박 · 만삭", "en": "Near birth · full term", "lo": "ໃກ້ຄອດ · ຄົບກຳນົດ", "th": "ใกล้คลอด · ครบกำหนด", "vi": "Gần sinh · đủ tháng"}, "bullets": {"ko": ["37주 이후 출산은 만삭 출산으로 불러요.", "이슬, 가진통, 양수 파수 같은 출산 신호가 나타날 수 있어요.", "40주가 지나면 의사와 추가 검진 일정을 잡아요."], "en": ["Birth after 37 weeks is called full-term birth.", "Signs such as a show, practice contractions or water breaking may appear.", "After 40 weeks, you plan extra checkups with your doctor."], "lo": ["ການຄອດຫຼັງ 37 ອາທິດ ເອີ້ນວ່າການຄອດຄົບກຳນົດ.", "ອາດມີສັນຍານຄອດເຊັ່ນ: ມີຂີ້ຄາວອອກ, ທ້ອງແຂງເປັນຄາວໆ, ຫຼື ນ້ຳຄ່ຳແຕກ.", "ຫຼັງ 40 ອາທິດ ຈະນັດກວດເພີ່ມກັບໝໍ."], "th": ["การคลอดหลัง 37 สัปดาห์เรียกว่าคลอดครบกำหนด", "อาจมีสัญญาณคลอด เช่น มูกเลือด เจ็บท้องหลอก หรือน้ำเดิน", "หลัง 40 สัปดาห์ จะนัดตรวจเพิ่มเติมกับแพทย์"], "vi": ["Sinh sau 37 tuần được gọi là sinh đủ tháng.", "Có thể xuất hiện dấu hiệu sinh như ra nhớt hồng, cơn co giả hoặc vỡ ối.", "Sau 40 tuần, bạn sẽ hẹn khám thêm với bác sĩ."]}, "consult": {"ko": "출산 신호인지 헷갈리면 병원에 전화로 먼저 문의하세요.", "en": "If you are unsure whether it is a sign of labor, call your hospital first.", "lo": "ຖ້າບໍ່ແນ່ໃຈວ່າເປັນສັນຍານຄອດ ຫຼື ບໍ່, ໂທຫາໂຮງໝໍກ່ອນ.", "th": "หากไม่แน่ใจว่าเป็นสัญญาณคลอดหรือไม่ ควรโทรถามโรงพยาบาลก่อน", "vi": "Nếu không chắc đó có phải dấu hiệu chuyển dạ không, hãy gọi bệnh viện trước."}}], "weeks": {"1": {"ko": "마지막 생리 기간으로 주차를 세기 시작해요.", "en": "Week counting starts with the first day of your last period.", "lo": "ເລີ່ມນັບອາທິດຈາກມື້ທຳອິດຂອງປະຈຳເດືອນຄັ້ງສຸດທ້າຍ.", "th": "เริ่มนับสัปดาห์จากวันแรกของประจำเดือนครั้งล่าสุด", "vi": "Bắt đầu tính tuần từ ngày đầu kỳ kinh cuối."}, "2": {"ko": "배란이 일어나는 때로 알려져 있어요.", "en": "Ovulation is thought to happen around this time.", "lo": "ມັກເປັນຊ່ວງທີ່ໄຂ່ຕົກ.", "th": "ช่วงนี้มักเป็นการตกไข่", "vi": "Đây thường là thời điểm rụng trứng."}, "3": {"ko": "수정이 일어나는 때로 알려져 있어요.", "en": "Fertilization is thought to happen around this time.", "lo": "ມັກເປັນຊ່ວງທີ່ການປະສົມເກີດຂຶ້ນ.", "th": "ช่วงนี้มักเกิดการปฏิสนธิ", "vi": "Đây thường là lúc sự thụ tinh diễn ra."}, "4": {"ko": "양귀비 씨앗만 한 아주 작은 크기로 알려져 있어요.", "en": "It is thought to be about the size of a poppy seed.", "lo": "ຂະໜາດປະມານແກ່ນຝິ່ນດອກໄມ້ນ້ອຍໆ.", "th": "ขนาดประมาณเมล็ดป๊อปปี้เล็ก ๆ", "vi": "Kích thước cỡ hạt anh túc nhỏ xíu."}, "5": {"ko": "임신 테스트에서 양성이 보이기 시작하는 때예요.", "en": "A home pregnancy test can start to show positive around now.", "lo": "ການກວດທ້ອງເບິ່ງວ່າຖືພາ ອາດຂຶ້ນສອງຂີດໃນຊ່ວງນີ້.", "th": "ชุดตรวจการตั้งครรภ์อาจเริ่มขึ้นสองขีดในช่วงนี้", "vi": "Que thử thai có thể bắt đầu hiện hai vạch vào lúc này."}, "6": {"ko": "블루베리 한 알만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of a blueberry.", "lo": "ຂະໜາດປະມານໝາກບລູເບີຣີໜຶ່ງເມັດ.", "th": "ขนาดประมาณบลูเบอร์รี่หนึ่งลูก", "vi": "Kích thước cỡ một quả việt quất."}, "7": {"ko": "입덧이 시작되는 분들이 늘어나는 시기예요.", "en": "More people start to feel nausea around this week.", "lo": "ຫຼາຍຄົນເລີ່ມມີອາການຄືນໄສ້ໃນອາທິດນີ້.", "th": "หลายคนเริ่มมีอาการแพ้ท้องในสัปดาห์นี้", "vi": "Nhiều người bắt đầu thấy ố nghén vào tuần này."}, "8": {"ko": "라즈베리 한 알만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of a raspberry.", "lo": "ຂະໜາດປະມານໝາກຣາສະເບີຣີໜຶ່ງເມັດ.", "th": "ขนาดประมาณราสเบอร์รี่หนึ่งลูก", "vi": "Kích thước cỡ một quả mâm xôi."}, "9": {"ko": "아직 배가 눈에 띄게 나오지는 않는 시기예요.", "en": "The belly usually does not show yet.", "lo": "ທ້ອງຍັງບໍ່ທັນໃຫຍ່ໃຫ້ເຫັນເດັ່ນຊັດ.", "th": "ท้องยังไม่ยื่นให้เห็นชัด", "vi": "Bụng vẫn chưa lộ rõ."}, "10": {"ko": "손과 발이 붓거나 피부가 가려운 분들이 있어요.", "en": "Some people have swollen hands or feet, or itchy skin.", "lo": "ບາງຄົນມື ແລະ ຕີນບວມ ຫຼື ຜິວໜັງຄັນ.", "th": "บางคนมือและเท้าบวมหรือผิวหนังคัน", "vi": "Một số người bị phù tay chân hoặc ngứa da."}, "11": {"ko": "첫 정기 검진을 예약하는 분들이 많은 때예요.", "en": "Many people book their first routine checkup around now.", "lo": "ຫຼາຍຄົນນັດກວດປົກກະຕິຄັ້ງທຳອິດໃນຊ່ວງນີ້.", "th": "หลายคนนัดตรวจครรภ์ครั้งแรกช่วงนี้", "vi": "Nhiều người đặt lịch khám định kỳ lần đầu vào lúc này."}, "12": {"ko": "라임 한 알만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of a lime.", "lo": "ຂະໜາດປະມານໝາກນາວຂຽວໜຶ່ງໜ່ວຍ.", "th": "ขนาดประมาณมะนาวหนึ่งลูก", "vi": "Kích thước cỡ một quả chanh xanh."}, "13": {"ko": "입덧이 눈에 띄게 줄어드는 분들이 많아요.", "en": "Many people find nausea noticeably eases.", "lo": "ຫຼາຍຄົນອາການຄືນໄສ້ຫຼຸດລົງຢ່າງເຫັນໄດ້ຊັດ.", "th": "หลายคนอาการแพ้ท้องลดลงอย่างเห็นได้ชัด", "vi": "Nhiều người thấy ố nghén giảm rõ rệt."}, "14": {"ko": "배가 살짝 나오기 시작하는 분들이 있어요.", "en": "Some people start to show a small bump.", "lo": "ບາງຄົນເລີ່ມມີທ້ອງນ້ອຍໆ.", "th": "บางคนเริ่มมีท้องเล็กน้อย", "vi": "Một số người bắt đầu lộ bụng nhẹ."}, "15": {"ko": "기형아 검사 일정을 안내받는 분들이 있어요.", "en": "Some people are given a schedule for screening tests.", "lo": "ບາງຄົນໄດ້ຮັບການແຈ້ງກຳນົດກວດຄວາມຜິດປົກກະຕິຂອງລູກ.", "th": "บางคนได้รับแจ้งกำหนดการตรวจคัดกรองความผิดปกติของทารก", "vi": "Một số người được hẹn lịch xét nghiệm sàng lọc."}, "16": {"ko": "아보카도 한 개만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of an avocado.", "lo": "ຂະໜາດປະມານໝາກອາໂວຄາໂດໜຶ່ງໜ່ວຍ.", "th": "ขนาดประมาณอาโวคาโดหนึ่งลูก", "vi": "Kích thước cỡ một quả bơ."}, "17": {"ko": "배가 또렷하게 나오기 시작하는 시기예요.", "en": "The bump starts to look clear.", "lo": "ທ້ອງເລີ່ມໃຫຍ່ຂຶ້ນຢ່າງເຫັນໄດ້ຊັດ.", "th": "ท้องเริ่มยื่นชัดขึ้น", "vi": "Bụng bắt đầu lộ rõ."}, "18": {"ko": "처음 태동을 느끼는 분들이 있는 때예요.", "en": "Some people feel the baby move for the first time.", "lo": "ບາງຄົນເລີ່ມຮູ້ສຶກລູກດິ້ນເປັນເທື່ອທຳອິດ.", "th": "บางคนเริ่มรู้สึกถึงลูกดิ้นเป็นครั้งแรก", "vi": "Một số người lần đầu cảm nhận thai máy."}, "19": {"ko": "다리 경련이나 허리 뻐근함을 느끼는 분들이 있어요.", "en": "Some people get leg cramps or a stiff back.", "lo": "ບາງຄົນເປັນຕະຄິວຂາ ຫຼື ແອວຕຶງ.", "th": "บางคนเป็นตะคริวขาหรือเอวตึง", "vi": "Một số người bị chuột rút chân hoặc mỏi lưng."}, "20": {"ko": "바나나 한 개만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of a banana.", "lo": "ຂະໜາດປະມານໝາກກ້ວຍໜຶ່ງໜ່ວຍ.", "th": "ขนาดประมาณกล้วยหนึ่งผล", "vi": "Kích thước cỡ một quả chuối."}, "21": {"ko": "태동이 점점 더 또렷해지는 시기예요.", "en": "The baby's movements become clearer and clearer.", "lo": "ການດິ້ນຂອງລູກຄ່ອຍໆຊັດເຈນຂຶ້ນ.", "th": "การดิ้นของลูกชัดเจนขึ้นเรื่อย ๆ", "vi": "Cử động của thai nhi ngày càng rõ hơn."}, "22": {"ko": "배가 커지며 허리가 뻐근해지는 분들이 있어요.", "en": "As the belly grows, some people feel back strain.", "lo": "ເມື່ອທ້ອງໃຫຍ່ຂຶ້ນ ບາງຄົນຮູ້ສຶກແອວຕຶງ.", "th": "เมื่อท้องใหญ่ขึ้น บางคนรู้สึกตึงเอว", "vi": "Khi bụng lớn hơn, một số người thấy mỏi lưng."}, "23": {"ko": "땀이 늘고 얼굴이 붉어지는 분들이 있어요.", "en": "Some people sweat more and their face looks flushed.", "lo": "ບາງຄົນເຫື່ອອອກຫຼາຍຂຶ້ນ ແລະ ໜ້າແດງ.", "th": "บางคนเหงื่อออกมากขึ้นและหน้าแดง", "vi": "Một số người đổ mồ hôi nhiều hơn và mặt đỏ hồng."}, "24": {"ko": "옥수수 한 개만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of an ear of corn.", "lo": "ຂະໜາດປະມານສາລີໜຶ່ງຝັກ.", "th": "ขนาดประมาณข้าวโพดหนึ่งฝัก", "vi": "Kích thước cỡ một bắp ngô."}, "25": {"ko": "손목이 저리고 아픈 분들이 있는 시기예요.", "en": "Some people feel tingling or pain in the wrists.", "lo": "ບາງຄົນມີອາການຊາມື ຫຼື ເຈັບຂໍ້ມື.", "th": "บางคนมีอาการชาหรือปวดข้อมือ", "vi": "Một số người bị tê hoặc đau cổ tay."}, "26": {"ko": "배가 커져 잠들기 어려워하는 분들이 있어요.", "en": "With a bigger belly, some people find it harder to fall asleep.", "lo": "ທ້ອງໃຫຍ່ຂຶ້ນ ບາງຄົນນອນຫຼັບຍາກຂຶ້ນ.", "th": "เมื่อท้องใหญ่ขึ้น บางคนนอนหลับยากขึ้น", "vi": "Bụng lớn hơn khiến một số người khó ngủ hơn."}, "27": {"ko": "빈혈 검사나 철분제 안내를 받는 분들이 있어요.", "en": "Some people have an anemia test or are advised about iron supplements.", "lo": "ບາງຄົນໄດ້ຮັບການກວດເລືອດຈາງ ຫຼື ຄຳແນະນຳເລື່ອງຢາເຫຼັກ.", "th": "บางคนได้รับการตรวจโลหิตจางหรือคำแนะนำเรื่องยาเสริมธาตุเหล็ก", "vi": "Một số người được xét nghiệm thiếu máu hoặc được tư vấn về thuốc sắt."}, "28": {"ko": "가지 한 개만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of an eggplant.", "lo": "ຂະໜາດປະມານໝາກເຂືອຫຼຽງໜຶ່ງໜ່ວຍ.", "th": "ขนาดประมาณมะเขือยาวหนึ่งลูก", "vi": "Kích thước cỡ một quả cà tím."}, "29": {"ko": "배가 많이 커져 몸이 무겁게 느껴지는 시기예요.", "en": "The belly is much bigger and your body may feel heavy.", "lo": "ທ້ອງໃຫຍ່ຂຶ້ນຫຼາຍ ແລະ ຮູ້ສຶກຕົວໜັກ.", "th": "ท้องใหญ่ขึ้นมากและรู้สึกตัวหนักขึ้น", "vi": "Bụng lớn hơn nhiều và cơ thể có thể thấy nặng nề."}, "30": {"ko": "숨이 조금 차는 분들이 있는 시기예요.", "en": "Some people feel a little short of breath.", "lo": "ບາງຄົນຮູ້ສຶກຫາຍໃຈບໍ່ສະບາຍເລັກນ້ອຍ.", "th": "บางคนรู้สึกหายใจไม่ค่อยสะดวกเล็กน้อย", "vi": "Một số người thấy hơi hụt hơi."}, "31": {"ko": "아기 움직임이 더 힘차게 느껴지는 때예요.", "en": "The baby's kicks may feel stronger.", "lo": "ການດິ້ນຂອງລູກອາດຮູ້ສຶກແຮງຂຶ້ນ.", "th": "การดิ้นของลูกอาจรู้สึกแรงขึ้น", "vi": "Thai máy có thể cảm thấy mạnh hơn."}, "32": {"ko": "스쿼시(단호박) 한 개만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of a squash.", "lo": "ຂະໜາດປະມານໝາກຟັກທອງໜຶ່ງໜ່ວຍ.", "th": "ขนาดประมาณฟักทองหนึ่งลูก", "vi": "Kích thước cỡ một quả bí."}, "33": {"ko": "태동 세는 방법을 안내받는 분들이 있어요.", "en": "Some people are taught how to count the baby's movements.", "lo": "ບາງຄົນໄດ້ຮັບຄຳແນະນຳວິທີນັບການດິ້ນຂອງລູກ.", "th": "บางคนได้รับคำแนะนำวิธีนับการดิ้นของลูก", "vi": "Một số người được hướng dẫn cách đếm cử động thai."}, "34": {"ko": "아기가 골반 쪽으로 내려가는 느낌이 들 수 있어요.", "en": "You may feel the baby moving lower toward the pelvis.", "lo": "ອາດຮູ້ສຶກວ່າລູກເຄື່ອນລົງມາທາງອຸ້ງເຊີງການ.", "th": "อาจรู้สึกว่าลูกเคลื่อนต่ำลงมาทางเชิงกราน", "vi": "Bạn có thể thấy thai nhi tụt xuống thấp hơn về phía khung chậu."}, "35": {"ko": "분만 가방을 싸는 분들이 늘어나는 시기예요.", "en": "More people start packing their hospital bag.", "lo": "ຫຼາຍຄົນເລີ່ມກຽມກະເປົ໋າສຳລັບໄປຄອດ.", "th": "หลายคนเริ่มจัดกระเป๋าไปคลอด", "vi": "Nhiều người bắt đầu chuẩn bị túi đi sinh."}, "36": {"ko": "분만 병원과 출산 방법을 미리 상담하는 시기예요.", "en": "It is a good time to talk with your hospital about birth options.", "lo": "ເປັນໄລຍະທີ່ຄວນປຶກສາໂຮງໝໍຄອດ ແລະ ວິທີຄອດລ່ວງໜ້າ.", "th": "เป็นช่วงที่ควรปรึกษาโรงพยาบาลที่จะคลอดและวิธีคลอดล่วงหน้า", "vi": "Đây là lúc nên trao đổi trước với bệnh viện về nơi sinh và cách sinh."}, "37": {"ko": "만삭에 들어서며 언제든 출산 준비가 된 시기예요.", "en": "Full term begins — birth could happen any time.", "lo": "ເຂົ້າສູ່ກຳນົດຄົບ ພ້ອມຄອດໄດ້ທຸກເວລາ.", "th": "เข้าสู่กำหนดครบ พร้อมคลอดได้ทุกเมื่อ", "vi": "Bắt đầu đủ tháng — có thể sinh bất cứ lúc nào."}, "38": {"ko": "수박 한 통만 한 크기로 알려져 있어요.", "en": "It is thought to be about the size of a watermelon.", "lo": "ຂະໜາດປະມານໝາກໂມໜຶ່ງໜ່ວຍ.", "th": "ขนาดประมาณแตงโมหนึ่งลูก", "vi": "Kích thước cỡ một quả dưa hấu."}, "39": {"ko": "출산 신호를 살피며 기다리는 시기예요.", "en": "A time of waiting and watching for signs of labor.", "lo": "ໄລຍະລໍຖ້າ ແລະ ສັງເກດສັນຍານຄອດ.", "th": "ช่วงรอและสังเกตสัญญาณคลอด", "vi": "Giai đoạn chờ đợi và theo dõi dấu hiệu chuyển dạ."}, "40": {"ko": "출산 예정일을 맞는 시기예요. 조금 늦어지는 경우도 많아요.", "en": "Your due date arrives. Going a little past it is common.", "lo": "ຮອດມື້ກຳນົດຄອດ. ຫຼາຍຄົນອາດຄອດຊ້າກວ່າໜ້ອຍໜຶ່ງ.", "th": "ถึงวันกำหนดคลอด บางคนอาจคลอดช้ากว่ากำหนดเล็กน้อย", "vi": "Đến ngày dự sinh. Nhiều người sinh muộn hơn một chút."}}, "milestones": {"4": {"file": "week04_seed.png", "label": {"ko": "4주 · 양귀비 씨앗만 한 크기", "en": "Week 4 · about the size of a poppy seed", "lo": "ອາທິດທີ 4 · ປະມານແກ່ນຝິ່ນດອກໄມ້", "th": "สัปดาห์ที่ 4 · ประมาณเมล็ดป๊อปปี้", "vi": "Tuần 4 · cỡ hạt anh túc"}}, "6": {"file": "week06_blueberry.png", "label": {"ko": "6주 · 블루베리만 한 크기", "en": "Week 6 · about the size of a blueberry", "lo": "ອາທິດທີ 6 · ປະມານໝາກບລູເບີຣີ", "th": "สัปดาห์ที่ 6 · ประมาณบลูเบอร์รี่", "vi": "Tuần 6 · cỡ quả việt quất"}}, "8": {"file": "week08_raspberry.png", "label": {"ko": "8주 · 라즈베리만 한 크기", "en": "Week 8 · about the size of a raspberry", "lo": "ອາທິດທີ 8 · ປະມານໝາກຣາສະເບີຣີ", "th": "สัปดาห์ที่ 8 · ประมาณราสเบอร์รี่", "vi": "Tuần 8 · cỡ quả mâm xôi"}}, "12": {"file": "week12_lime.png", "label": {"ko": "12주 · 라임만 한 크기", "en": "Week 12 · about the size of a lime", "lo": "ອາທິດທີ 12 · ປະມານໝາກນາວຂຽວ", "th": "สัปดาห์ที่ 12 · ประมาณมะนาว", "vi": "Tuần 12 · cỡ quả chanh xanh"}}, "16": {"file": "week16_avocado.png", "label": {"ko": "16주 · 아보카도만 한 크기", "en": "Week 16 · about the size of an avocado", "lo": "ອາທິດທີ 16 · ປະມານໝາກອາໂວຄາໂດ", "th": "สัปดาห์ที่ 16 · ประมาณอาโวคาโด", "vi": "Tuần 16 · cỡ quả bơ"}}, "20": {"file": "week20_banana.png", "label": {"ko": "20주 · 바나나만 한 크기", "en": "Week 20 · about the size of a banana", "lo": "ອາທິດທີ 20 · ປະມານໝາກກ້ວຍ", "th": "สัปดาห์ที่ 20 · ประมาณกล้วย", "vi": "Tuần 20 · cỡ quả chuối"}}, "24": {"file": "week24_corn.png", "label": {"ko": "24주 · 옥수수 한 개만 한 크기", "en": "Week 24 · about the size of an ear of corn", "lo": "ອາທິດທີ 24 · ປະມານສາລີໜຶ່ງຝັກ", "th": "สัปดาห์ที่ 24 · ประมาณข้าวโพดหนึ่งฝัก", "vi": "Tuần 24 · cỡ một bắp ngô"}}, "28": {"file": "week28_eggplant.png", "label": {"ko": "28주 · 가지 한 개만 한 크기", "en": "Week 28 · about the size of an eggplant", "lo": "ອາທິດທີ 28 · ປະມານໝາກເຂືອຫຼຽງໜຶ່ງໜ່ວຍ", "th": "สัปดาห์ที่ 28 · ประมาณมะเขือยาวหนึ่งลูก", "vi": "Tuần 28 · cỡ một quả cà tím"}}, "32": {"file": "week32_squash.png", "label": {"ko": "32주 · 스쿼시(단호박)만 한 크기", "en": "Week 32 · about the size of a squash", "lo": "ອາທິດທີ 32 · ປະມານໝາກຟັກທອງ", "th": "สัปดาห์ที่ 32 · ประมาณฟักทอง", "vi": "Tuần 32 · cỡ quả bí"}}, "38": {"file": "week38_watermelon.png", "label": {"ko": "38주 · 수박만 한 크기", "en": "Week 38 · about the size of a watermelon", "lo": "ອາທິດທີ 38 · ປະມານໝາກໂມ", "th": "สัปดาห์ที่ 38 · ประมาณแตงโม", "vi": "Tuần 38 · cỡ quả dưa hấu"}}}}</script>
 <script>
 (function(){
@@ -235,9 +305,17 @@ var LANG_LABEL = {
 var MILESTONE_WEEKS = [4,6,8,12,16,20,24,28,32,38];
 var MAP_QUERIES = [
   {key:'q1', q:'산부인과'},
-  {key:'q2', q:'야간 소아과 산부인과'},
-  {key:'q3', q:'응급실'}
+  {key:'q2', q:'야간 소아과'},
+  {key:'q3', q:'야간 산부인과'},
+  {key:'q4', q:'응급실'}
 ];
+var MC09_TEMPLATES = {
+  ko:'임신 {week}주차이고, 출산 예정일은 {date}이에요.',
+  en:'I am {week} weeks pregnant, and my due date is {date}.',
+  lo:'ຂ້ອຍຖືພາໄດ້ {week} ອາທິດແລ້ວ, ແລະ ກຳນົດຄອດແມ່ນວັນທີ {date}.',
+  th:'ตั้งครรภ์ได้ {week} สัปดาห์แล้วค่ะ และกำหนดคลอดคือวันที่ {date}',
+  vi:'Tôi đang mang thai được {week} tuần, và ngày dự sinh của tôi là {date} ạ.'
+};
 var SOURCES = [
   {key:'srcKdca', url:'https://health.kdca.go.kr/'},
   {key:'srcNhs', url:'https://www.nhs.uk/pregnancy/'},
@@ -252,7 +330,8 @@ var FILTERS = [
   {key:'pain_meds', label:'filterPain'},
   {key:'labor', label:'filterLabor'}
 ];
-var state = {lang:'ko', tab:'week', week:20, filter:'all', card:null};
+var state = {lang:'ko', tab:'week', week:20, weekSource:'example', filter:'all', card:null, openerId:null,
+  calc:{open:false, mode:'lmp', lmp:'', edd:'', result:null, error:''}, benefits:{open:false}};
 
 var I18N = {
 ko: {
@@ -274,8 +353,8 @@ ko: {
   hospHeroTitle:'응급 상황이면 바로 119',
   hospCall119:'119 응급 신고', hosp119Note:'통화 시 외국어 통역 서비스를 지원합니다 (119)',
   hospDanuri:'📞 다누리콜 1577-1366', hospDanuriNote:'15개 언어 · 24시간',
-  mapHeading:'지도에서 주변 병원 찾기', mapNote:'위치를 저장하지 않습니다 · 버튼을 누르면 외부 지도 앱으로 바로 이동합니다',
-  q1:'산부인과', q2:'야간 소아과 / 산부인과', q3:'응급실',
+  mapHeading:'지도에서 주변 병원 찾기 (산부인과·소아과·응급실)', mapNote:'위치를 저장하지 않습니다 · 버튼을 누르면 외부 지도 앱에서 주변 산부인과·야간 소아과·야간 산부인과·응급실을 검색합니다',
+  q1:'산부인과', q2:'야간 소아과', q3:'야간 산부인과', q4:'응급실',
   mapKakao:'카카오맵', mapNaver:'네이버지도',
   caution:'진료 가능 여부·운영 시간은 방문 전 병원에 전화로 확인하세요.',
   apiTitle:'향후 연동 자리 (프로토타입)',
@@ -289,7 +368,18 @@ ko: {
   modalTop:'의사 선생님께 보여 주기', modalHint:'화면을 의사·간호사에게 보여 주세요', modalKoLabel:'한국어', modalListenKo:'🔊 한국어로 들려주기', modalListenNative:'🔊 한국어로 듣기', modalClose:'닫기', modalNote:'상황 메모',
   modalBadge:'AI 번역 초안 · 출시 전 원어민/의료통역 검수 필요',
   toastNoVoice:'이 기기에는 {lang} 음성 엔진이 없어요. 화면을 보여 주세요.', toastUnsupported:'이 브라우저에서는 듣기를 지원하지 않아요.',
-  catEmergency:'응급·이상 증상', catBasic:'기본 정보·검진', catPain:'통증·약·알레르기', catLabor:'분만·입원'
+  catEmergency:'응급·이상 증상', catBasic:'기본 정보·검진', catPain:'통증·약·알레르기', catLabor:'분만·입원',
+  hdr119Aria:'119 응급 신고 전화',
+  examplePill:'예시 20주 (내 주차 선택)',
+  calcToggle:'내 주차·출산예정일 계산기', calcHint:'마지막 생리 시작일 또는 출산예정일을 넣으면 오늘 주차와 D-day를 계산해 요약해 드려요.',
+  calcModeGroup:'계산 기준', calcModeLmp:'마지막 생리 시작일', calcModeEdd:'출산예정일',
+  calcDateLmp:'마지막 생리 시작일 선택', calcDateEdd:'출산예정일 선택',
+  calcRun:'주차 계산하기', calcClear:'지우기',
+  calcPrivacy:'🔒 입력한 날짜는 기기에 저장되지 않아요 · 앱을 닫으면 사라져요', calcNotSaved:'기기에 저장되지 않아요',
+  calcErrEmpty:'날짜를 먼저 선택해 주세요.', calcErrFuture:'시작일이 오늘보다 미래예요. 날짜를 확인해 주세요.', calcErrRange:'날짜가 너무 멀어요. 다시 확인해 주세요.',
+  calcResult:'📅 오늘 {week}주차 · {dday} · 예정일 {edd}', calcJumpToast:'{week}주차로 이동했어요 · 기기에 저장되지 않아요',
+  modalLangLabel:'번역 언어 바꾸기',
+  loTtsNotice:'⚠ 라오어 음성 안내: 많은 기기에 라오어(lo-LA) 음성 엔진이 없어 🔊 듣기가 재생되지 않을 수 있어요. 그때는 화면의 라오어 문장을 그대로 보여 주세요.'
 },
 en: {
   title:'맘케어', titleSub:'(가칭)',
@@ -310,8 +400,8 @@ en: {
   hospHeroTitle:'In an emergency, call 119 right away',
   hospCall119:'119 Emergency call', hosp119Note:'Foreign-language interpretation is available when you call (119)',
   hospDanuri:'📞 Danuri Call 1577-1366', hospDanuriNote:'15 languages · 24 hours',
-  mapHeading:'Find nearby hospitals on the map', mapNote:'No location is stored · Opens your map app directly',
-  q1:'OB/GYN', q2:'Night pediatrics / OB-GYN', q3:'Emergency room',
+  mapHeading:'Find nearby hospitals on the map (OB/GYN · pediatrics · ER)', mapNote:'No location is stored · Opens your map app and searches nearby OB/GYN, night pediatrics, night OB/GYN and ER',
+  q1:'OB/GYN', q2:'Night pediatrics', q3:'Night OB/GYN', q4:'Emergency room',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'Please call the hospital before you visit to confirm whether they can see you and their opening hours.',
   apiTitle:'Planned integration (prototype)',
@@ -325,7 +415,18 @@ en: {
   modalTop:'Show to your doctor', modalHint:'Please show this screen to the doctor or nurse', modalKoLabel:'Korean', modalListenKo:'🔊 Play in Korean (for doctor)', modalListenNative:'🔊 Listen in English', modalClose:'Close', modalNote:'Situation note',
   modalBadge:'AI draft translation · Native/medical interpreter review required before release',
   toastNoVoice:'This device has no {lang} voice. Please show the screen instead.', toastUnsupported:'Listening is not supported in this browser.',
-  catEmergency:'Emergency', catBasic:'Basics & checkups', catPain:'Pain, medicine & allergies', catLabor:'Delivery & stay'
+  catEmergency:'Emergency', catBasic:'Basics & checkups', catPain:'Pain, medicine & allergies', catLabor:'Delivery & stay',
+  hdr119Aria:'Call 119 emergency',
+  examplePill:'Example week 20 (choose your week)',
+  calcToggle:'My week & due date calculator', calcHint:'Enter the first day of your last period or your due date to see today’s week and D-day.',
+  calcModeGroup:'Calculate from', calcModeLmp:'First day of last period', calcModeEdd:'Due date',
+  calcDateLmp:'Choose the first day of your last period', calcDateEdd:'Choose your due date',
+  calcRun:'Calculate my week', calcClear:'Clear',
+  calcPrivacy:'🔒 Dates you enter are not saved on this device · they disappear when you close the app', calcNotSaved:'Not saved on this device',
+  calcErrEmpty:'Please choose a date first.', calcErrFuture:'The start date is in the future. Please check the date.', calcErrRange:'That date is too far away. Please check it again.',
+  calcResult:'📅 Today: week {week} · {dday} · Due date {edd}', calcJumpToast:'Jumped to week {week} · not saved on this device',
+  modalLangLabel:'Change translation language',
+  loTtsNotice:'⚠ Lao voice notice: many devices do not have a Lao (lo-LA) voice, so 🔊 playback may not work. In that case, show the Lao sentence on screen as it is.'
 },
 lo: {
   title:'맘케어', titleSub:'(ຊື່ສະເໜີ)',
@@ -346,8 +447,8 @@ lo: {
   hospHeroTitle:'ຖ້າສຸກເສີນ ໂທ 119 ທັນທີ',
   hospCall119:'ໂທ 119 ສຸກເສີນ', hosp119Note:'ມີບໍລິການແປພາສາຕ່າງປະເທດທາງໂທລະສັບ (119)',
   hospDanuri:'📞 ດານຸຣີໂຄລ 1577-1366', hospDanuriNote:'15 ພາສາ · 24 ຊົ່ວໂມງ',
-  mapHeading:'ຊອກຫາໂຮງໝໍໃກ້ຄຽງໃນແຜນທີ່', mapNote:'ບໍ່ມີການບັນທຶກຕຳແໜ່ງ · ເປີດແອັບແຜນທີ່ພາຍນອກໂດຍກົງ',
-  q1:'ສູຕິ-ນາລີ', q2:'ກາງຄືນ: ເດັກ / ສູຕິ-ນາລີ', q3:'ຫ້ອງສຸກເສີນ',
+  mapHeading:'ຊອກຫາໂຮງໝໍໃກ້ຄຽງໃນແຜນທີ່ (ສູຕິ-ນາລີ · ເດັກ · ສຸກເສີນ)', mapNote:'ບໍ່ມີການບັນທຶກຕຳແໜ່ງ · ເປີດແອັບແຜນທີ່ ແລະ ຄົ້ນຫາສູຕິ-ນາລີ, ກາງຄືນ: ເດັກ, ກາງຄືນ: ສູຕິ-ນາລີ, ຫ້ອງສຸກເສີນ ຢູ່ໃກ້ຄຽງ',
+  q1:'ສູຕິ-ນາລີ', q2:'ກາງຄືນ: ເດັກ', q3:'ກາງຄືນ: ສູຕິ-ນາລີ', q4:'ຫ້ອງສຸກເສີນ',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'ກະລຸນາໂທຖາມໂຮງໝໍກ່ອນໄປ ເພື່ອຢືນຢັນວ່າສາມາດຮັບຕົວ ແລະ ເວລາເປີດບໍລິການ.',
   apiTitle:'ຈຸດເຊື່ອມຕໍ່ໃນອະນາຄົດ (ຕົວຢ່າງ)',
@@ -361,7 +462,18 @@ lo: {
   modalTop:'ສະແດງໃຫ້ໝໍເບິ່ງ', modalHint:'ກະລຸນາສະແດງໜ້າຈໍນີ້ໃຫ້ໝໍ ຫຼື ພະຍາບານເບິ່ງ', modalKoLabel:'ພາສາເກົາຫຼີ', modalListenKo:'🔊 ອ່ານເປັນພາສາເກົາຫຼີ', modalListenNative:'🔊 ຟັງເປັນພາສາລາວ', modalClose:'ປິດ', modalNote:'ບັນທຶກສະຖານະການ',
   modalBadge:'ສະບັບແປ AI · ຕ້ອງໃຫ້ຄົນທ້ອງຖິ່ນ/ລ່າມການແພດກວດກ່ອນເຜີຍແຜ່',
   toastNoVoice:'ອຸປະກອນນີ້ບໍ່ມີສຽງພາສາ {lang}. ກະລຸນາສະແດງໜ້າຈໍແທນ.', toastUnsupported:'ບຣາວເຊີນີ້ບໍ່ຮອງຮັບການອ່ານສຽງ.',
-  catEmergency:'ສຸກເສີນ·ອາການຜິດປົກກະຕິ', catBasic:'ຂໍ້ມູນພື້ນຖານ·ກວດ', catPain:'ເຈັບ·ຢາ·ແພ້ຢາ', catLabor:'ຄອດ·ນອນໂຮງໝໍ'
+  catEmergency:'ສຸກເສີນ·ອາການຜິດປົກກະຕິ', catBasic:'ຂໍ້ມູນພື້ນຖານ·ກວດ', catPain:'ເຈັບ·ຢາ·ແພ້ຢາ', catLabor:'ຄອດ·ນອນໂຮງໝໍ',
+  hdr119Aria:'ໂທ 119 ສຸກເສີນ',
+  examplePill:'ຕົວຢ່າງອາທິດທີ 20 (ເລືອກອາທິດຂອງທ່ານ)',
+  calcToggle:'ເຄື່ອງຄິດເລກອາທິດ ແລະ ກຳນົດຄອດ', calcHint:'ໃສ່ມື້ທຳອິດຂອງປະຈຳເດືອນ ຫຼື ກຳນົດຄອດ ເພື່ອຄິດໄລ່ອາທິດມື້ນີ້ ແລະ D-day.',
+  calcModeGroup:'ຄິດໄລ່ຈາກ', calcModeLmp:'ມື້ທຳອິດຂອງປະຈຳເດືອນຄັ້ງສຸດທ້າຍ', calcModeEdd:'ກຳນົດຄອດ',
+  calcDateLmp:'ເລືອກມື້ທຳອິດຂອງປະຈຳເດືອນຄັ້ງສຸດທ້າຍ', calcDateEdd:'ເລືອກກຳນົດຄອດ',
+  calcRun:'ຄິດໄລ່ອາທິດ', calcClear:'ລຶບ',
+  calcPrivacy:'🔒 ວັນທີທີ່ທ່ານໃສ່ຈະບໍ່ຖືກບັນທຶກໃນອຸປະກອນນີ້ · ປິດແອັບແລ້ວຈະຫາຍໄປ', calcNotSaved:'ບໍ່ບັນທຶກໃນອຸປະກອນນີ້',
+  calcErrEmpty:'ກະລຸນາເລືອກວັນທີກ່ອນ.', calcErrFuture:'ວັນທີເລີ່ມຢູ່ຫຼັງວັນນີ້. ກະລຸນາກວດວັນທີຄືນ.', calcErrRange:'ວັນທີຫ່າງໄກເກີນໄປ. ກະລຸນາກວດຄືນ.',
+  calcResult:'📅 ມື້ນີ້ອາທິດທີ {week} · {dday} · ກຳນົດຄອດ {edd}', calcJumpToast:'ຍ້າຍໄປອາທິດທີ {week} · ບໍ່ບັນທຶກໃນອຸປະກອນ',
+  modalLangLabel:'ປ່ຽນພາສາແປ',
+  loTtsNotice:'⚠ ໝາຍເຫດ: ອຸປະກອນຫຼາຍຊະນິດບໍ່ມີສຽງອ່ານພາສາລາວ (lo-LA). ຖ້າກົດປຸ່ມຟັງແລ້ວບໍ່ມີສຽງ, ກະລຸນາສະແດງຂໍ້ຄວາມພາສາລາວໃນໜ້າຈໍນີ້ໃຫ້ໝໍເບິ່ງ.'
 },
 th: {
   title:'맘케어', titleSub:'(ชื่อชั่วคราว)',
@@ -382,8 +494,8 @@ th: {
   hospHeroTitle:'ฉุกเฉินโทร 119 ทันที',
   hospCall119:'โทร 119 ฉุกเฉิน', hosp119Note:'มีบริการล่ามภาษาต่างประเทศเมื่อโทร (119)',
   hospDanuri:'📞 ดานูรีคอล 1577-1366', hospDanuriNote:'15 ภาษา · 24 ชั่วโมง',
-  mapHeading:'ค้นหาโรงพยาบาลใกล้เคียงในแผนที่', mapNote:'ไม่บันทึกตำแหน่ง · เปิดแอปแผนที่ภายนอกโดยตรง',
-  q1:'สูติ-นรีเวช', q2:'กลางคืน: กุมารเวช / สูติ-นรีเวช', q3:'ห้องฉุกเฉิน',
+  mapHeading:'ค้นหาโรงพยาบาลใกล้เคียงในแผนที่ (สูติ-นรีเวช · กุมารเวช · ฉุกเฉิน)', mapNote:'ไม่บันทึกตำแหน่ง · เปิดแอปแผนที่และค้นหา สูติ-นรีเวช, กลางคืน: กุมารเวช, กลางคืน: สูติ-นรีเวช, ห้องฉุกเฉิน ในบริเวณใกล้เคียง',
+  q1:'สูติ-นรีเวช', q2:'กลางคืน: กุมารเวช', q3:'กลางคืน: สูติ-นรีเวช', q4:'ห้องฉุกเฉิน',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'โปรดโทรสอบถามโรงพยาบาลก่อนไป เพื่อยืนยันว่าสามารถเข้ารับบริการได้และเวลาเปิดทำการ',
   apiTitle:'จุดเชื่อมต่อในอนาคต (ต้นแบบ)',
@@ -397,7 +509,18 @@ th: {
   modalTop:'แสดงให้แพทย์ดู', modalHint:'โปรดแสดงหน้านี้ให้แพทย์หรือพยาบาลดู', modalKoLabel:'ภาษาเกาหลี', modalListenKo:'🔊 เปิดเสียงภาษาเกาหลี (ให้หมอฟัง)', modalListenNative:'🔊 ฟังเสียงภาษาไทย', modalClose:'ปิด', modalNote:'บันทึกสถานการณ์',
   modalBadge:'ฉบับแปล AI · ต้องให้เจ้าของภาษา/ล่ามการแพทย์ตรวจก่อนเผยแพร่',
   toastNoVoice:'อุปกรณ์นี้ไม่มีเสียงภาษา {lang} โปรดแสดงหน้าจอแทน', toastUnsupported:'เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง',
-  catEmergency:'ฉุกเฉิน·อาการผิดปกติ', catBasic:'ข้อมูลพื้นฐาน·ตรวจ', catPain:'ปวด·ยา·แพ้ยา', catLabor:'คลอด·นอนโรงพยาบาล'
+  catEmergency:'ฉุกเฉิน·อาการผิดปกติ', catBasic:'ข้อมูลพื้นฐาน·ตรวจ', catPain:'ปวด·ยา·แพ้ยา', catLabor:'คลอด·นอนโรงพยาบาล',
+  hdr119Aria:'โทร 119 ฉุกเฉิน',
+  examplePill:'ตัวอย่างสัปดาห์ที่ 20 (เลือกสัปดาห์ของคุณ)',
+  calcToggle:'เครื่องคำนวณสัปดาห์และกำหนดคลอด', calcHint:'ใส่วันแรกของประจำเดือนหรือกำหนดคลอด เพื่อคำนวณสัปดาห์วันนี้และ D-day',
+  calcModeGroup:'คำนวณจาก', calcModeLmp:'วันแรกของประจำเดือนครั้งล่าสุด', calcModeEdd:'กำหนดคลอด',
+  calcDateLmp:'เลือกวันแรกของประจำเดือนครั้งล่าสุด', calcDateEdd:'เลือกกำหนดคลอด',
+  calcRun:'คำนวณสัปดาห์', calcClear:'ล้าง',
+  calcPrivacy:'🔒 วันที่ที่คุณกรอกจะไม่ถูกบันทึกในอุปกรณ์นี้ · จะหายไปเมื่อปิดแอป', calcNotSaved:'ไม่บันทึกในอุปกรณ์นี้',
+  calcErrEmpty:'กรุณาเลือกวันที่ก่อน', calcErrFuture:'วันเริ่มอยู่ในอนาคต กรุณาตรวจสอบวันที่อีกครั้ง', calcErrRange:'วันที่ห่างเกินไป กรุณาตรวจสอบอีกครั้ง',
+  calcResult:'📅 วันนี้สัปดาห์ที่ {week} · {dday} · กำหนดคลอด {edd}', calcJumpToast:'ไปที่สัปดาห์ที่ {week} · ไม่บันทึกในอุปกรณ์',
+  modalLangLabel:'เปลี่ยนภาษาที่แปล',
+  loTtsNotice:'⚠ หมายเหตุเสียงภาษาลาว: อุปกรณ์หลายรุ่นไม่มีเสียงภาษาลาว (lo-LA) จึงอาจเล่น 🔊 ไม่ได้ ในกรณีนั้นให้แสดงข้อความภาษาลาวบนหน้าจอแทน'
 },
 vi: {
   title:'맘케어', titleSub:'(tên tạm)',
@@ -418,8 +541,8 @@ vi: {
   hospHeroTitle:'Khi cấp cứu, hãy gọi 119 ngay',
   hospCall119:'Gọi cấp cứu 119', hosp119Note:'Có hỗ trợ phiên dịch tiếng nước ngoài qua điện thoại (119)',
   hospDanuri:'📞 Danuri Call 1577-1366', hospDanuriNote:'15 ngôn ngữ · 24 giờ',
-  mapHeading:'Tìm bệnh viện gần đây trên bản đồ', mapNote:'Không lưu vị trí · Mở thẳng ứng dụng bản đồ bên ngoài',
-  q1:'Sản phụ khoa', q2:'Ban đêm: Nhi / Sản phụ khoa', q3:'Phòng cấp cứu',
+  mapHeading:'Tìm bệnh viện gần đây trên bản đồ (Sản phụ khoa · Nhi · Cấp cứu)', mapNote:'Không lưu vị trí · Mở ứng dụng bản đồ và tìm Sản phụ khoa, Ban đêm: Nhi, Ban đêm: Sản phụ khoa, Phòng cấp cứu ở gần đây',
+  q1:'Sản phụ khoa', q2:'Ban đêm: Nhi', q3:'Ban đêm: Sản phụ khoa', q4:'Phòng cấp cứu',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'Vui lòng gọi điện cho bệnh viện trước khi đến để xác nhận có thể tiếp nhận khám và giờ mở cửa.',
   apiTitle:'Vị trí tích hợp sau này (bản thử nghiệm)',
@@ -433,10 +556,22 @@ vi: {
   modalTop:'Đưa bác sĩ xem', modalHint:'Hãy đưa màn hình này cho bác sĩ hoặc y tá xem', modalKoLabel:'Tiếng Hàn', modalListenKo:'🔊 Phát tiếng Hàn (cho bác sĩ nghe)', modalListenNative:'🔊 Nghe tiếng Việt', modalClose:'Đóng', modalNote:'Ghi chú tình huống',
   modalBadge:'Bản dịch nháp AI · Cần người bản ngữ/phiên dịch y tế kiểm duyệt trước khi phát hành',
   toastNoVoice:'Thiết bị này không có giọng {lang}. Hãy đưa màn hình cho bác sĩ xem.', toastUnsupported:'Trình duyệt này không hỗ trợ đọc to.',
-  catEmergency:'Cấp cứu·dấu hiệu bất thường', catBasic:'Thông tin cơ bản·khám', catPain:'Đau·thuốc·dị ứng', catLabor:'Sinh·nằm viện'
+  catEmergency:'Cấp cứu·dấu hiệu bất thường', catBasic:'Thông tin cơ bản·khám', catPain:'Đau·thuốc·dị ứng', catLabor:'Sinh·nằm viện',
+  hdr119Aria:'Gọi 119 cấp cứu',
+  examplePill:'Ví dụ tuần 20 (chọn tuần của bạn)',
+  calcToggle:'Máy tính tuần thai & ngày dự sinh', calcHint:'Nhập ngày đầu kỳ kinh cuối hoặc ngày dự sinh để tính tuần thai hôm nay và D-day.',
+  calcModeGroup:'Tính từ', calcModeLmp:'Ngày đầu kỳ kinh cuối', calcModeEdd:'Ngày dự sinh',
+  calcDateLmp:'Chọn ngày đầu kỳ kinh cuối', calcDateEdd:'Chọn ngày dự sinh',
+  calcRun:'Tính tuần thai', calcClear:'Xóa',
+  calcPrivacy:'🔒 Ngày bạn nhập không được lưu trên thiết bị này · sẽ mất khi đóng ứng dụng', calcNotSaved:'Không lưu trên thiết bị này',
+  calcErrEmpty:'Vui lòng chọn ngày trước.', calcErrFuture:'Ngày bắt đầu nằm trong tương lai. Vui lòng kiểm tra lại ngày.', calcErrRange:'Ngày quá xa. Vui lòng kiểm tra lại.',
+  calcResult:'📅 Hôm nay tuần {week} · {dday} · Dự sinh {edd}', calcJumpToast:'Đã chuyển đến tuần {week} · không lưu trên thiết bị',
+  modalLangLabel:'Đổi ngôn ngữ dịch',
+  loTtsNotice:'⚠ Lưu ý giọng tiếng Lào: nhiều thiết bị không có giọng tiếng Lào (lo-LA) nên 🔊 có thể không phát được. Khi đó hãy đưa câu tiếng Lào trên màn hình cho bác sĩ xem.'
 }
 };
 
+var BEN = {"ko": {"label": "출산·육아 혜택 안내 (국가·지자체)", "checked": "확인 기준일 2027-01-01 · 출처: 보건복지부 「2026 나에게 힘이 되는 복지서비스」 · 정부24 보조금24 · 복지로 · 국민건강보험공단", "disclaimer": "금액·대상·체류자격 조건은 연도·지자체별로 달라질 수 있으니 신청 전 복지로·관할 주민센터에서 꼭 확인하세요.", "newTitle": "📌 2027년 개편 예정 (2027-01-01 확인 기준)", "newLines": ["2027년 1월 1일 이후 출생아부터 아동수당·부모급여·첫만남이용권이 아동기본수당·아이맞이지원금으로 통합 개편될 예정이에요. (2026.12.2. 국회 예산 확정 · 2027.7. 시행 목표)", "아동기본수당: 13세 미만, 기본지역 월 20만 원(현금 10만 원 + 지역사랑상품권 10만 원), 우대지역 월 30만 원. 0~1세 가정양육 가산금은 월 30만 원을 더해요.", "아이맞이지원금: 기본지역 첫째 1,000만 원 · 둘째 1,200만 원 · 셋째 이상 1,500만 원. 우대지역은 500만 원을 더해요. 출생 후 1년 동안 분기별 4회 현금으로 지급해요.", "2027년 1~6월 출생아: 출생 월부터 기존 아동수당·부모급여·첫만남이용권을 우선 지급하고, 7월 이후 차액을 정산해 일괄 지급할 예정이에요.", "근거법(아동수당법 개정안)은 2027-01-01 기준 국회 본회의에 계류 중이에요. 법 통과와 시행령에 따라 세부 기준이 달라질 수 있어요."], "natTitle": "국가 공통 혜택 (현행 · 확인 연도 표시)", "items": [{"ico": "💳", "name": "임신·출산 진료비 (국민행복카드)", "amt": "임신 1회당 100만 원", "amtNote": "다태아는 태아 당 100만 원(쌍둥이 200만 원) · 분만취약지 거주 시 +20만 원", "facts": ["대상: 임신·출산이 확인된 건강보험 가입자 또는 피부양자 (외국인도 건강보험 가입자·피부양자면 신청 가능)", "사용: 이용권 발급일부터 분만예정일·출산일 이후 2년까지 (남은 금액은 소멸)", "신청: 산부인과에서 임신 확인 후 국민건강보험공단 지사·국민행복카드 발급 금융기관, 정부24 맘편한임신"], "src": "확인: 2026 복지서비스 안내 · 정부24 보조금24(2026.11.6.) · 국민건강보험공단"}, {"ico": "👶", "name": "첫만남이용권", "amt": "첫째 200만 원 · 둘째 이상 300만 원", "amtNote": "국민행복카드 바우처(포인트) · 2024.1.1. 이후 출생아 중 2026.12.31. 이전 출생아 기준", "facts": ["대상: 출생신고 후 주민등록번호를 받은 아동 (부모가 외국인이어도 아동이 한국 국적이면 가능)", "사용: 출생일(주민등록일)부터 2년", "신청: 주민센터 방문, 복지로·정부24 온라인"], "src": "확인: 2026 복지서비스 안내 · 정부24 보조금24(2025.11.28.)"}, {"ico": "🍼", "name": "부모급여", "amt": "0세 월 100만 원 · 1세 월 50만 원", "amtNote": "가정양육 시 현금(매월 25일) · 어린이집 이용 시 차액", "facts": ["대상: 0~1세(0~23개월) 대한민국 국적 아동 (주민등록번호를 받은 아동)", "어린이집 이용(2026년): 0세 보육료 58.4만 원 + 현금 41.6만 원 · 1세 보육료 51.5만 원(1세반)은 차액 없음", "신청: 출생 후 60일 이내 신청하면 출생월부터 소급 · 주민센터, 복지로, 정부24"], "src": "확인: 2026 복지서비스 안내(2026년 기준)"}, {"ico": "🧒", "name": "아동수당", "amt": "2026년 만 9세 미만 · 월 10만~13만 원", "amtNote": "2027년부터 만 10세 미만으로 확대 (매년 1세씩, 2030년 만 13세 미만)", "facts": ["지역별: 수도권 10만 원 · 비수도권 10.5만 원 · 인구감소지역 우대 11만 원 · 특별 12만 원 (지역사랑상품권으로 받으면 각 +1만 원)", "지급: 매월 25일 · 출생 후 60일 이내 신청 시 출생월부터 소급 · 90일 이상 국외 체류 시 정지", "대상: 대한민국 국적 아동 (부모가 외국인이어도 아동이 한국 국적이면 가능 · 복수국적·난민인정·특별기여자 포함)"], "src": "확인: 보건복지부(2026.3.31.) · 2026 복지서비스 안내 · 정부24 보조금24"}], "localTitle": "지자체(시·군·구)별 혜택 찾는 법", "localIntro": "출산장려금·출산축하금은 시·군·구마다 대상·금액·신청 방법이 달라요. 사는 지역 이름으로 아래에서 확인하세요.", "localBullets": ["정부24 행복출산 원스톱: 출생신고 때 첫만남이용권·부모급여·아동수당과 지자체 서비스를 한 번에 신청 (지자체 서비스는 지자체별로 달라요)", "복지로: 사는 시·군·구의 출산·육아 복지서비스 검색", "관할 주민센터·보건소: 지자체 출산장려금·출산축하금 신청과 확인", "아이사랑: 어린이집·보육료·가정양육수당 확인 (헬프데스크 1566-3232)"], "multiTitle": "다문화·외국인 가정 체크리스트", "multiIntro": "기준은 부모의 국적이 아니라 아이의 국적과 주민등록이에요.", "multiBullets": ["아이가 대한민국 국적이고 주민등록번호가 있으면 부모가 외국인이어도 아동수당·부모급여·첫만남이용권 대상이 될 수 있어요. 복수국적자도 포함돼요.", "아이가 외국 국적인 경우: 아동수당·부모급여는 원칙적으로 대상이 아니에요. 난민인정자·특별기여자는 포함돼요. 부모의 체류자격(F-5 등)만으로는 대상이 되지 않아요.", "임신·출산 진료비: 건강보험 가입자 또는 피부양자면 외국인도 신청할 수 있어요. 분만취약지 추가지급은 외국인등록사실증명을 제출해요.", "산모·신생아 건강관리 서비스: 국내 주민등록 또는 외국인등록을 둔 출산가정. 부부 모두 외국인이면 F-2(거주)·F-5(영주)·F-6(결혼이민)인 경우 가능해요. 출산 예정일 40일 전~출산일부터 60일 이내, 보건소·복지로 신청.", "서류: 외국인등록증·가족관계증명서 등 추가 서류가 필요할 수 있으니 주민센터에 미리 확인하세요.", "상담: 다누리콜 1577-1366(15개 언어·24시간) · 보건복지상담센터 129 · 외국인종합안내센터 1345"], "linksTitle": "신청·확인 링크", "linkGov24": "정부24 행복출산 원스톱 ↗", "linkBokjiro": "복지로 ↗", "linkChildcare": "아이사랑 ↗", "link129": "📞 129 보건복지상담", "linkDanuri": "📞 1577-1366 다누리", "linkNhis": "📞 1577-1000 국민건강보험공단", "foot": "확인 기준일 현재 공식 자료를 정리한 참고 정보예요. 최종 대상·금액은 신청 기관의 결정을 확인하세요. 위치·개인정보를 저장하지 않아요."}, "en": {"label": "Birth & childcare benefits (national · local)", "checked": "Checked 2027-01-01 · Sources: Ministry of Health and Welfare «2026 Welfare Services Guide» · Gov24 · Bokjiro · National Health Insurance Service", "disclaimer": "Amounts, eligibility and residence-status conditions can vary by year and by city, county or district. Before applying, check on Bokjiro or with your local community centre.", "newTitle": "📌 Planned 2027 changes (as of 2027-01-01)", "newLines": ["For children born on or after 1 January 2027, the child allowance, parental benefit and First Meeting Voucher are planned to be merged into the Child Basic Allowance and the Child Welcome Grant. (Budget passed by the National Assembly on 2 Dec 2026 · target start July 2027)", "Child Basic Allowance: under 13, 200,000 won a month in basic areas (100,000 won cash + 100,000 won local gift voucher) and 300,000 won in priority areas. A home-care supplement of 300,000 won a month is added for ages 0-1.", "Child Welcome Grant: 10 million won for a first child, 12 million won for a second, 15 million won for a third or later in basic areas, plus 5 million won in priority areas. Paid in cash in four quarterly instalments during the first year after birth.", "Children born January-June 2027: the current child allowance, parental benefit and First Meeting Voucher are paid first from the month of birth, and the difference is planned to be settled and paid in a lump sum after July.", "The enabling law (amendment to the Child Allowance Act) was still pending at the plenary session of the National Assembly as of 2027-01-01. Details may change with the final law and its enforcement decree."], "natTitle": "National benefits (current · year checked)", "items": [{"ico": "💳", "name": "Pregnancy & childbirth medical expenses (National Happiness Card)", "amt": "1,000,000 won per pregnancy", "amtNote": "Twins or more: 1,000,000 won per fetus (twins 2,000,000 won) · +200,000 won if living in a maternity care shortage area", "facts": ["Who: National Health Insurance subscribers or dependants with confirmed pregnancy or birth (foreigners can apply if they are subscribers or dependants)", "Use: from voucher issue until 2 years after the due date or birth date (unused balance expires)", "Apply: confirm pregnancy at an OB/GYN, then NHIS branch or a National Happiness Card issuing bank or card company, or Gov24 «Mom-friendly Pregnancy»"], "src": "Checked: 2026 Welfare Services Guide · Gov24 (6 Nov 2026) · NHIS"}, {"ico": "👶", "name": "First Meeting Voucher", "amt": "First child 2,000,000 won · Second or later 3,000,000 won", "amtNote": "National Happiness Card voucher (points) · for children born from 1 Jan 2024 to 31 Dec 2026", "facts": ["Who: children given a resident registration number after birth registration (applies if the child has Korean nationality, even when the parents are foreign)", "Use: within 2 years from birth (resident registration) date", "Apply: community centre in person, or Bokjiro / Gov24 online"], "src": "Checked: 2026 Welfare Services Guide · Gov24 (28 Nov 2025)"}, {"ico": "🍼", "name": "Parental Benefit", "amt": "Age 0: 1,000,000 won a month · Age 1: 500,000 won a month", "amtNote": "Cash when cared for at home (paid on the 25th) · balance only when using a daycare", "facts": ["Who: children aged 0-1 (0-23 months) with Korean nationality and a resident registration number", "Daycare (2026): age 0 childcare fee 584,000 won + cash 416,000 won · age 1 fee 515,000 won (age-1 class), no balance", "Apply: apply within 60 days of birth for payment from the birth month · community centre, Bokjiro, Gov24"], "src": "Checked: 2026 Welfare Services Guide (2026 figures)"}, {"ico": "🧒", "name": "Child Allowance", "amt": "2026: under age 9 · 100,000-130,000 won a month", "amtNote": "From 2027: under age 10, rising by one year each year to under 13 in 2030", "facts": ["By area: capital area 100,000 · non-capital 105,000 · population-decline priority area 110,000 · special area 120,000 won (each +10,000 won if taken as a local gift voucher)", "Payment: on the 25th each month · apply within 60 days of birth for payment from the birth month · stops after staying abroad 90 days or more", "Who: children with Korean nationality (even if parents are foreign; multiple nationality, recognised refugees and special contributors included)"], "src": "Checked: Ministry of Health and Welfare (31 Mar 2026) · 2026 Welfare Services Guide · Gov24"}], "localTitle": "How to find local (city / county / district) benefits", "localIntro": "Birth encouragement grants and congratulation grants differ by city, county and district in who qualifies, how much and how to apply. Check below with the name of your area.", "localBullets": ["Gov24 «Happy Birth One-stop»: at birth registration, apply in one go for the First Meeting Voucher, parental benefit, child allowance and local services (local services differ by local government)", "Bokjiro: search birth and childcare welfare services in your city, county or district", "Local community centre / public health centre: apply for and check local birth grants", "Childcare (I-sarang): daycare, childcare fees and home-care allowance (helpline 1566-3232)"], "multiTitle": "Checklist for multicultural and foreign families", "multiIntro": "The test is the nationality and resident registration of the child, not of the parents.", "multiBullets": ["If the child has Korean nationality and a resident registration number, the child can qualify for the child allowance, parental benefit and First Meeting Voucher even when the parents are foreign. Multiple nationality is included.", "If the child has a foreign nationality: in principle not eligible for the child allowance or parental benefit. Recognised refugees and special contributors are included. The residence status of the parents alone (such as F-5) does not qualify the child.", "Pregnancy & childbirth medical expenses: foreigners can apply if they are National Health Insurance subscribers or dependants. For the shortage-area extra payment, submit a certificate of foreigner registration.", "Postpartum & newborn health care service: birth families with Korean residence registration or foreigner registration. If both parents are foreign, each must hold F-2 (residence), F-5 (permanent residence) or F-6 (marriage immigrant). Apply from 40 days before the due date to 60 days after birth, at the public health centre or Bokjiro.", "Documents: an alien registration card, family relationship certificate and other extra documents may be needed; ask your community centre in advance.", "Help: Danuri call 1577-1366 (15 languages, 24 hours) · Health and Welfare call centre 129 · Foreigner information centre 1345"], "linksTitle": "Apply / check links", "linkGov24": "Gov24 Happy Birth one-stop ↗", "linkBokjiro": "Bokjiro ↗", "linkChildcare": "I-sarang childcare ↗", "link129": "📞 129 Health & Welfare", "linkDanuri": "📞 1577-1366 Danuri", "linkNhis": "📞 1577-1000 NHIS", "foot": "This is reference information compiled from official sources as of the checked date. Final eligibility and amounts are decided by the office you apply to. No location or personal data is saved."}, "lo": {"label": "ຂໍ້ມູນຜົນປະໂຫຍດການເກີດ ແລະ ການລ້ຽງລູກ (ລັດ · ທ້ອງຖິ່ນ)", "checked": "ວັນທີກວດຂໍ້ມູນ 2027-01-01 · ແຫຼ່ງ: ກະຊວງສາທາລະນະສຸກ ແລະ ສະຫວັດດີການສັງຄົມ «ບໍລິການສະຫວັດດີການ 2026» · Gov24 · Bokjiro · ປະກັນສຸຂະພາບແຫ່ງຊາດ", "disclaimer": "ຈຳນວນເງິນ ເງື່ອນໄຂ ແລະ ສະຖານະພາບການພັກເຊົາ ອາດແຕກຕ່າງຕາມປີ ແລະ ແຕ່ລະທ້ອງຖິ່ນ ກະລຸນາກວດສອບຢູ່ Bokjiro ຫຼື ຫ້ອງການປົກຄອງທ້ອງຖິ່ນກ່ອນຍື່ນຂໍ.", "newTitle": "📌 ແຜນປ່ຽນແປງປີ 2027 (ກວດຂໍ້ມູນ 2027-01-01)", "newLines": ["ສຳລັບເດັກເກີດຫຼັງວັນທີ 1 ມັງກອນ 2027 ເງິນອຸດໜູນເດັກ, ເງິນຊ່ວຍລ້ຽງລູກ ແລະ ສິດພົບຄັ້ງທຳອິດ ຈະລວມເປັນ ເງິນອຸດໜູນພື້ນຖານເດັກ ແລະ ເງິນຊ່ວຍຕ້ອນຮັບເດັກ. (ສະພາແຫ່ງຊາດອະນຸມັດງົບປະມານ 2 ທັນວາ 2026 · ຕັ້ງເປົ້າເລີ່ມ ກໍລະກົດາ 2027)", "ເງິນອຸດໜູນພື້ນຖານເດັກ: ອາຍຸຕ່ຳກວ່າ 13 ປີ, ເຂດພື້ນຖານ 200,000 ວອນ/ເດືອນ (ເງິນສົດ 100,000 + ບັດຂອງຂວັນທ້ອງຖິ່ນ 100,000), ເຂດບຸລິມະສິດ 300,000 ວອນ/ເດືອນ. ເດັກ 0-1 ປີທີ່ລ້ຽງຢູ່ເຮືອນ ໄດ້ເພີ່ມ 300,000 ວອນ/ເດືອນ.", "ເງິນຊ່ວຍຕ້ອນຮັບເດັກ: ເຂດພື້ນຖານ ລູກຄົນທຳອິດ 10 ລ້ານວອນ · ຄົນທີສອງ 12 ລ້ານວອນ · ຄົນທີ 3 ຂຶ້ນໄປ 15 ລ້ານວອນ. ເຂດບຸລິມະສິດເພີ່ມ 5 ລ້ານວອນ. ຈ່າຍເງິນສົດ 4 ຄັ້ງຕໍ່ປີ ໃນໄລຍະ 1 ປີຫຼັງເກີດ.", "ເດັກເກີດ ມັງກອນ-ມິຖຸນາ 2027: ໄດ້ຮັບເງິນອຸດໜູນເດັກ, ເງິນຊ່ວຍລ້ຽງລູກ ແລະ ສິດພົບຄັ້ງທຳອິດ ຕາມເດີມກ່ອນ ແລ້ວຈະຄິດໄລ່ສ່ວນຕ່າງໃຫ້ຫຼັງເດືອນກໍລະກົດາ.", "ກົດໝາຍຮອງຮັບ (ການແກ້ໄຂກົດໝາຍອຸດໜູນເດັກ) ຍັງຢູ່ລະຫວ່າງການພິຈາລະນາຂອງສະພາແຫ່ງຊາດ ໃນວັນທີ 2027-01-01. ລາຍລະອຽດອາດປ່ຽນແປງໄດ້."], "natTitle": "ຜົນປະໂຫຍດລວມຂອງລັດ (ປັດຈຸບັນ · ປີທີ່ກວດ)", "items": [{"ico": "💳", "name": "ຄ່າປິ່ນປົວຕັ້ງຄັນ ແລະ ເກີດລູກ (ບັດ National Happiness Card)", "amt": "1,000,000 ວອນ ຕໍ່ການຖືພາ 1 ຄັ້ງ", "amtNote": "ຖືພາລູກແຝດຂຶ້ນໄປ 1,000,000 ວອນຕໍ່ເດັກ (ແຝດ 2,000,000 ວອນ) · ຢູ່ເຂດຂາດແຄນສູຕິ ເພີ່ມ 200,000 ວອນ", "facts": ["ເງື່ອນໄຂ: ຜູ້ປະກັນສຸຂະພາບ ຫຼື ຜູ້ອີງໃສ່ ທີ່ມີການຢືນຢັນການຖືພາ ຫຼື ເກີດລູກ (ຄົນຕ່າງຊາດກໍຂໍໄດ້ ຖ້າເປັນຜູ້ປະກັນ ຫຼື ຜູ້ອີງໃສ່)", "ການໃຊ້: ຈາກວັນອອກສິດ ຈົນເຖິງ 2 ປີ ຫຼັງກຳນົດເກີດ ຫຼື ວັນເກີດ (ເງິນທີ່ຍັງເຫຼືອໝົດອາຍຸ)", "ການຍື່ນຂໍ: ໃຫ້ສູຕິ-ນາລີຢືນຢັນການຖືພາ ແລ້ວຂໍທີ່ ຫ້ອງການປະກັນສຸຂະພາບແຫ່ງຊາດ, ທະນາຄານ/ບໍລິສັດບັດ, ຫຼື Gov24 «ຖືພາສະບາຍໃຈ»"], "src": "ກວດ: ຄູ່ມືບໍລິການສະຫວັດດີການ 2026 · Gov24 (6 ພ.ຈ. 2026) · NHIS"}, {"ico": "👶", "name": "ສິດພົບຄັ້ງທຳອິດ (First Meeting Voucher)", "amt": "ລູກຄົນທຳອິດ 2,000,000 ວອນ · ຄົນທີສອງຂຶ້ນໄປ 3,000,000 ວອນ", "amtNote": "ບັດ National Happiness Card (ຄະແນນ) · ເດັກເກີດຫຼັງ 1 ມ.ກ. 2024 ຫາ 31 ທ.ຄ. 2026", "facts": ["ເງື່ອນໄຂ: ເດັກທີ່ໄດ້ຮັບເລກທະບຽນພົນລະເມືອງ ຫຼັງແຈ້ງເກີດ (ຖ້າເດັກມີສັນຊາດເກົາຫຼີ ກໍໄດ້ເຖິງພໍ່ແມ່ເປັນຄົນຕ່າງຊາດ)", "ການໃຊ້: ພາຍໃນ 2 ປີ ຈາກວັນເກີດ (ວັນທະບຽນພົນລະເມືອງ)", "ການຍື່ນຂໍ: ຫ້ອງການປົກຄອງທ້ອງຖິ່ນ, ຫຼືອອນລາຍ Bokjiro / Gov24"], "src": "ກວດ: ຄູ່ມືບໍລິການສະຫວັດດີການ 2026 · Gov24 (28 ພ.ຈ. 2025)"}, {"ico": "🍼", "name": "ເງິນຊ່ວຍລ້ຽງລູກ (Parental Benefit)", "amt": "ອາຍຸ 0 ປີ 1,000,000 ວອນ/ເດືອນ · ອາຍຸ 1 ປີ 500,000 ວອນ/ເດືອນ", "amtNote": "ລ້ຽງຢູ່ເຮືອນ ໄດ້ເງິນສົດ (ຈ່າຍວັນທີ 25) · ເຂົ້າສູນເດັກ ໄດ້ສ່ວນຕ່າງ", "facts": ["ເງື່ອນໄຂ: ເດັກ 0-1 ປີ (0-23 ເດືອນ) ທີ່ມີສັນຊາດເກົາຫຼີ ແລະ ມີເລກທະບຽນພົນລະເມືອງ", "ເຂົ້າສູນເດັກ (2026): ອາຍຸ 0 ປີ ຄ່າເຂົ້າສູນ 584,000 + ເງິນສົດ 416,000 ວອນ · ອາຍຸ 1 ປີ ຄ່າເຂົ້າສູນ 515,000 ວອນ ບໍ່ມີສ່ວນຕ່າງ", "ການຍື່ນຂໍ: ຍື່ນພາຍໃນ 60 ວັນຫຼັງເກີດ ໄດ້ຮັບຕັ້ງແຕ່ເດືອນເກີດ · ຫ້ອງການປົກຄອງ, Bokjiro, Gov24"], "src": "ກວດ: ຄູ່ມືບໍລິການສະຫວັດດີການ 2026 (ຂໍ້ມູນປີ 2026)"}, {"ico": "🧒", "name": "ເງິນອຸດໜູນເດັກ (Child Allowance)", "amt": "ປີ 2026 ອາຍຸຕ່ຳກວ່າ 9 ປີ · 100,000-130,000 ວອນ/ເດືອນ", "amtNote": "ຕັ້ງແຕ່ປີ 2027 ອາຍຸຕ່ຳກວ່າ 10 ປີ ແລ້ວເພີ່ມປີລະ 1 ປີ ຮອດອາຍຸຕ່ຳກວ່າ 13 ປີ ໃນປີ 2030", "facts": ["ຕາມເຂດ: ນະຄອນຫຼວງ 100,000 · ຕ່າງແຂວງ 105,000 · ເຂດປະຊາກອນຫຼຸດບຸລິມະສິດ 110,000 · ພິເສດ 120,000 ວອນ (ຮັບເປັນບັດຂອງຂວັນທ້ອງຖິ່ນ ເພີ່ມຢ່າງລະ 10,000 ວອນ)", "ການຈ່າຍ: ວັນທີ 25 ທຸກເດືອນ · ຍື່ນພາຍໃນ 60 ວັນຫຼັງເກີດ ໄດ້ຕັ້ງແຕ່ເດືອນເກີດ · ຢູ່ຕ່າງປະເທດ 90 ວັນຂຶ້ນໄປ ຢຸດຊົ່ວຄາວ", "ເງື່ອນໄຂ: ເດັກສັນຊາດເກົາຫຼີ (ພໍ່ແມ່ເປັນຄົນຕ່າງຊາດກໍໄດ້ ຖ້າເດັກມີສັນຊາດເກົາຫຼີ · ລວມສັນຊາດສອງ, ຜູ້ລີ້ໄພທີ່ໄດ້ຮັບການຮັບຮອງ, ຜູ້ສະໜັບສະໜູນພິເສດ)"], "src": "ກວດ: ກະຊວງສາທາລະນະສຸກ ແລະ ສະຫວັດດີການສັງຄົມ (31 ມີ.ນາ 2026) · ຄູ່ມືບໍລິການສະຫວັດດີການ 2026"}], "localTitle": "ວິທີຊອກຫາຜົນປະໂຫຍດຂອງແຕ່ລະທ້ອງຖິ່ນ (ເມືອງ/ອຳເພີ/ເຂດ)", "localIntro": "ເງິນຊ່ວຍສົ່ງເສີມການເກີດ ແລະ ເງິນຊ່ວຍສະຫຼອງການເກີດ ແຕກຕ່າງຕາມທ້ອງຖິ່ນ. ກວດສອບດ້ວຍຊື່ເຂດທີ່ທ່ານຢູ່ ຈາກລິ້ງຂ້າງລຸ່ມນີ້.", "localBullets": ["Gov24 ບໍລິການລວມ «ເກີດລູກມີຄວາມສຸກ»: ຕອນແຈ້ງເກີດ ຂໍສິດພົບຄັ້ງທຳອິດ, ເງິນຊ່ວຍລ້ຽງລູກ, ເງິນອຸດໜູນເດັກ ແລະ ບໍລິການທ້ອງຖິ່ນ ໃນຄັ້ງດຽວ (ບໍລິການທ້ອງຖິ່ນ ແຕກຕ່າງກັນ)", "Bokjiro: ຄົ້ນຫາບໍລິການສະຫວັດດີການ ການເກີດ ແລະ ລ້ຽງລູກ ໃນເຂດຂອງທ່ານ", "ຫ້ອງການປົກຄອງທ້ອງຖິ່ນ / ສູນອະນາໄມ: ຍື່ນຂໍ ແລະ ກວດສອບເງິນຊ່ວຍການເກີດຂອງທ້ອງຖິ່ນ", "I-sarang (ການລ້ຽງເດັກ): ສູນເດັກ, ຄ່າເຂົ້າສູນ, ເງິນຊ່ວຍລ້ຽງຢູ່ເຮືອນ (ໂທ 1566-3232)"], "multiTitle": "ບັນຊີກວດສອບສຳລັບຄອບຄົວຕ່າງຊາດ ແລະ ຫຼາຍວັດທະນະທຳ", "multiIntro": "ເກນຕັດສິນແມ່ນສັນຊາດ ແລະ ທະບຽນພົນລະເມືອງຂອງເດັກ ບໍ່ແມ່ນຂອງພໍ່ແມ່.", "multiBullets": ["ຖ້າເດັກມີສັນຊາດເກົາຫຼີ ແລະ ມີເລກທະບຽນພົນລະເມືອງ ເຖິງພໍ່ແມ່ເປັນຄົນຕ່າງຊາດ ກໍອາດໄດ້ຮັບ ເງິນອຸດໜູນເດັກ, ເງິນຊ່ວຍລ້ຽງລູກ, ສິດພົບຄັ້ງທຳອິດ. ລວມສັນຊາດສອງກໍໄດ້.", "ຖ້າເດັກສັນຊາດຕ່າງປະເທດ: ໂດຍຫຼັກ ບໍ່ໄດ້ຮັບເງິນອຸດໜູນເດັກ ແລະ ເງິນຊ່ວຍລ້ຽງລູກ. ຜູ້ລີ້ໄພທີ່ໄດ້ຮັບການຮັບຮອງ ແລະ ຜູ້ສະໜັບສະໜູນພິເສດ ລວມຢູ່. ສະຖານະພາບພັກເຊົາຂອງພໍ່ແມ່ຢ່າງດຽວ (F-5 ແລະ ອື່ນໆ) ບໍ່ພຽງພໍ.", "ຄ່າປິ່ນປົວຕັ້ງຄັນ ແລະ ເກີດລູກ: ຄົນຕ່າງຊາດ ຂໍໄດ້ຖ້າເປັນຜູ້ປະກັນສຸຂະພາບ ຫຼື ຜູ້ອີງໃສ່. ເງິນເພີ່ມເຂດຂາດແຄນ ຕ້ອງຍື່ນໃບຢັ້ງຢືນການຂຶ້ນທະບຽນຄົນຕ່າງຊາດ.", "ບໍລິການດູແລສຸຂະພາບແມ່ ແລະ ເດັກເກີດໃໝ່: ຄອບຄົວທີ່ມີທະບຽນພົນລະເມືອງ ຫຼື ທະບຽນຄົນຕ່າງຊາດ. ຖ້າພໍ່ແມ່ເປັນຄົນຕ່າງຊາດທັງສອງ ຕ້ອງເປັນ F-2 (ພັກເຊົາ), F-5 (ຖາວອນ), F-6 (ແຕ່ງງານກັບຄົນເກົາຫຼີ). ຍື່ນ 40 ວັນກ່ອນກຳນົດເກີດ ຫາ 60 ວັນຫຼັງເກີດ ທີ່ສູນອະນາໄມ ຫຼື Bokjiro.", "ເອກະສານ: ບັດຄົນຕ່າງຊາດ, ໃບຢັ້ງຢືນຄວາມສາມາດຄອບຄົວ ແລະ ອື່ນໆ ອາດຕ້ອງການເພີ່ມ ກະລຸນາຖາມຫ້ອງການປົກຄອງກ່ອນ.", "ຄຳປຶກສາ: ສາຍດ່ວນ Danuri 1577-1366 (15 ພາສາ · 24 ຊົ່ວໂມງ) · ສູນບໍລິການສະຫວັດດີການ 129 · ສູນຂໍ້ມູນຄົນຕ່າງຊາດ 1345"], "linksTitle": "ລິ້ງຍື່ນຂໍ / ກວດສອບ", "linkGov24": "Gov24 ເກີດລູກມີຄວາມສຸກ ↗", "linkBokjiro": "Bokjiro ↗", "linkChildcare": "I-sarang ການລ້ຽງເດັກ ↗", "link129": "📞 129 ສະຫວັດດີການ", "linkDanuri": "📞 1577-1366 Danuri", "linkNhis": "📞 1577-1000 ປະກັນສຸຂະພາບ", "foot": "ນີ້ແມ່ນຂໍ້ມູນອ້າງອີງທີ່ລວບລວມຈາກແຫຼ່ງທາງການ ໃນວັນທີກວດຂໍ້ມູນ. ສິດ ແລະ ຈຳນວນເງິນສຸດທ້າຍ ຂຶ້ນກັບການຕັດສິນຂອງຫ້ອງການທີ່ຮັບສະໝັກ. ບໍ່ໄດ້ບັນທຶກຕຳແໜ່ງ ຫຼື ຂໍ້ມູນສ່ວນຕົວ."}, "th": {"label": "ข้อมูลสิทธิประโยชน์การเกิดและการเลี้ยงดูบุตร (รัฐ · ท้องถิ่น)", "checked": "ตรวจสอบเมื่อ 2027-01-01 · แหล่ง: กระทรวงสาธารณสุขและสวัสดิการ «คู่มือบริการสวัสดิการ 2026» · Gov24 · Bokjiro · สำนักงานประกันสุขภาพแห่งชาติ", "disclaimer": "จำนวนเงิน คุณสมบัติ และเงื่อนไขสถานะการพำนักอาจแตกต่างกันตามปีและท้องที่ กรุณาตรวจสอบที่ Bokjiro หรือสำนักงานเขตก่อนยื่นขอ", "newTitle": "📌 แผนการเปลี่ยนแปลงปี 2027 (ตรวจสอบเมื่อ 2027-01-01)", "newLines": ["สำหรับเด็กเกิดตั้งแต่วันที่ 1 มกราคม 2027 เบี้ยเลี้ยงเด็ก เงินช่วยเลี้ยงดูบุตร และสิทธิพบครั้งแรก จะรวมเป็น เบี้ยพื้นฐานเด็ก และ เงินช่วยต้อนรับเด็ก (สภาอนุมัติงบประมาณ 2 ธ.ค. 2026 · เป้าเริ่ม ก.ค. 2027)", "เบี้ยพื้นฐานเด็ก: อายุต่ำกว่า 13 ปี พื้นที่ทั่วไป เดือนละ 200,000 วอน (เงินสด 100,000 + บัตรกำนัลท้องถิ่น 100,000) พื้นที่พิเศษ เดือนละ 300,000 วอน เด็ก 0-1 ปีที่เลี้ยงที่บ้านได้เพิ่มเดือนละ 300,000 วอน", "เงินช่วยต้อนรับเด็ก: พื้นที่ทั่วไป ลูกคนแรก 10 ล้านวอน · คนที่สอง 12 ล้านวอน · คนที่สามขึ้นไป 15 ล้านวอน พื้นที่พิเศษเพิ่ม 5 ล้านวอน จ่ายเป็นเงินสดปีละ 4 ครั้ง ในช่วง 1 ปีหลังเกิด", "เด็กเกิด ม.ค.-มิ.ย. 2027: ได้รับเบี้ยเลี้ยงเด็ก เงินช่วยเลี้ยงดูบุตร และสิทธิพบครั้งแรกตามเดิมก่อน แล้วจึงชำระส่วนต่างให้หลังเดือนกรกฎาคม", "กฎหมายรองรับ (ร่างแก้ไขกฎหมายเบี้ยเลี้ยงเด็ก) ยังอยู่ระหว่างการพิจารณาของสภาฯ ณ 2027-01-01 รายละเอียดอาจเปลี่ยนแปลงได้"], "natTitle": "สิทธิประโยชน์ส่วนกลาง (ปัจจุบัน · ปีที่ตรวจสอบ)", "items": [{"ico": "💳", "name": "ค่าใช้จ่ายการตั้งครรภ์และการคลอด (บัตร National Happiness Card)", "amt": "1,000,000 วอน ต่อการตั้งครรภ์ 1 ครั้ง", "amtNote": "ตั้งครรภ์แฝดขึ้นไป 1,000,000 วอนต่อทารก (แฝด 2,000,000 วอน) · อาศัยในพื้นที่ขาดแคลนสูติ เพิ่ม 200,000 วอน", "facts": ["คุณสมบัติ: ผู้ประกันตนประกันสุขภาพหรือผู้อยู่ในความอุปการะที่ได้รับการยืนยันการตั้งครรภ์หรือคลอด (ชาวต่างชาติขอยื่นได้หากเป็นผู้ประกันตนหรือผู้อยู่ในความอุปการะ)", "การใช้: ตั้งแต่วันออกสิทธิ ถึง 2 ปีหลังกำหนดคลอดหรือวันคลอด (ยอดที่เหลือหมดอายุ)", "การยื่นขอ: ให้สูตินรีแพทย์ยืนยันการตั้งครรภ์ แล้วยื่นที่สำนักงานประกันสุขภาพแห่งชาติ ธนาคาร/บริษัทบัตร หรือ Gov24 «ตั้งครรภ์สบายใจ»"], "src": "ตรวจสอบ: คู่มือบริการสวัสดิการ 2026 · Gov24 (6 พ.ย. 2026) · NHIS"}, {"ico": "👶", "name": "สิทธิพบครั้งแรก (First Meeting Voucher)", "amt": "ลูกคนแรก 2,000,000 วอน · คนที่สองขึ้นไป 3,000,000 วอน", "amtNote": "บัตร National Happiness Card (แต้ม) · เด็กเกิดหลัง 1 ม.ค. 2024 ถึง 31 ธ.ค. 2026", "facts": ["คุณสมบัติ: เด็กที่ได้รับเลขทะเบียนราษฎรหลังแจ้งเกิด (แม้พ่อแม่เป็นชาวต่างชาติ หากเด็กมีสัญชาติเกาหลีก็ได้)", "การใช้: ภายใน 2 ปีนับจากวันเกิด (วันทะเบียนราษฎร)", "การยื่นขอ: สำนักงานเขต หรือออนไลน์ผ่าน Bokjiro / Gov24"], "src": "ตรวจสอบ: คู่มือบริการสวัสดิการ 2026 · Gov24 (28 พ.ย. 2025)"}, {"ico": "🍼", "name": "เงินช่วยเลี้ยงดูบุตร (Parental Benefit)", "amt": "อายุ 0 ปี เดือนละ 1,000,000 วอน · อายุ 1 ปี เดือนละ 500,000 วอน", "amtNote": "เลี้ยงที่บ้านได้เงินสด (จ่ายวันที่ 25) · เข้าศูนย์เด็กเล็กได้ส่วนต่าง", "facts": ["คุณสมบัติ: เด็กอายุ 0-1 ปี (0-23 เดือน) สัญชาติเกาหลีและมีเลขทะเบียนราษฎร", "เข้าศูนย์เด็กเล็ก (2026): อายุ 0 ปี ค่าศูนย์ 584,000 + เงินสด 416,000 วอน · อายุ 1 ปี ค่าศูนย์ 515,000 วอน ไม่มีส่วนต่าง", "การยื่นขอ: ยื่นภายใน 60 วันหลังเกิด ได้ตั้งแต่เดือนที่เกิด · สำนักงานเขต, Bokjiro, Gov24"], "src": "ตรวจสอบ: คู่มือบริการสวัสดิการ 2026 (ข้อมูลปี 2026)"}, {"ico": "🧒", "name": "เบี้ยเลี้ยงเด็ก (Child Allowance)", "amt": "ปี 2026 อายุต่ำกว่า 9 ปี · เดือนละ 100,000-130,000 วอน", "amtNote": "ตั้งแต่ปี 2027 อายุต่ำกว่า 10 ปี เพิ่มปีละ 1 ปี จนถึงต่ำกว่า 13 ปีในปี 2030", "facts": ["ตามพื้นที่: เขตเมืองหลวง 100,000 · ต่างจังหวัด 105,000 · พื้นที่ประชากรลดลงพิเศษ 110,000 · พิเศษ 120,000 วอน (รับเป็นบัตรกำนัลท้องถิ่น เพิ่มครั้งละ 10,000 วอน)", "การจ่าย: วันที่ 25 ทุกเดือน · ยื่นภายใน 60 วันหลังเกิด ได้ตั้งแต่เดือนที่เกิด · อยู่ต่างประเทศตั้งแต่ 90 วันขึ้นไป ระงับชั่วคราว", "คุณสมบัติ: เด็กสัญชาติเกาหลี (พ่อแม่ต่างชาติก็ได้หากเด็กมีสัญชาติเกาหลี · รวมสัญชาติสอง, ผู้ลี้ภัยที่ได้รับการรับรอง, ผู้สนับสนุนพิเศษ)"], "src": "ตรวจสอบ: กระทรวงสาธารณสุขและสวัสดิการ (31 มี.ค. 2026) · คู่มือบริการสวัสดิการ 2026"}], "localTitle": "วิธีค้นหาสิทธิประโยชน์ของแต่ละท้องถิ่น (เมือง/อำเภอ/เขต)", "localIntro": "เงินช่วยส่งเสริมการเกิดและเงินช่วยฉลองการเกิดแตกต่างกันตามท้องถิ่น กรุณาตรวจสอบด้วยชื่อพื้นที่ของท่านจากลิงก์ด้านล่าง", "localBullets": ["Gov24 บริการรวม «เกิดลูกมีความสุข»: ตอนแจ้งเกิด ยื่นขอสิทธิพบครั้งแรก เงินช่วยเลี้ยงดูบุตร เบี้ยเลี้ยงเด็ก และบริการท้องถิ่นในครั้งเดียว (บริการท้องถิ่นแตกต่างกัน)", "Bokjiro: ค้นหาบริการสวัสดิการการเกิดและการเลี้ยงดูบุตรในพื้นที่ของท่าน", "สำนักงานเขต / ศูนย์อนามัย: ยื่นขอและตรวจสอบเงินช่วยการเกิดของท้องถิ่น", "I-sarang (การเลี้ยงดูเด็ก): ศูนย์เด็กเล็ก ค่าศูนย์เด็กเล็ก เงินช่วยเลี้ยงดูที่บ้าน (โทร 1566-3232)"], "multiTitle": "รายการตรวจสอบสำหรับครอบครัวต่างชาติและพหุวัฒนธรรม", "multiIntro": "เกณฑ์ตัดสินคือสัญชาติและทะเบียนราษฎรของเด็ก ไม่ใช่ของพ่อแม่", "multiBullets": ["หากเด็กมีสัญชาติเกาหลีและมีเลขทะเบียนราษฎร แม้พ่อแม่เป็นชาวต่างชาติ เด็กก็อาจได้เบี้ยเลี้ยงเด็ก เงินช่วยเลี้ยงดูบุตร และสิทธิพบครั้งแรก เด็กสัญชาติสองก็รวมอยู่", "หากเด็กสัญชาติต่างประเทศ: โดยหลักไม่ได้เบี้ยเลี้ยงเด็กและเงินช่วยเลี้ยงดูบุตร ผู้ลี้ภัยที่ได้รับการรับรองและผู้สนับสนุนพิเศษรวมอยู่ สถานะการพำนักของพ่อแม่เพียงอย่างเดียว (เช่น F-5) ไม่เพียงพอ", "ค่าใช้จ่ายการตั้งครรภ์และคลอด: ชาวต่างชาติยื่นได้หากเป็นผู้ประกันตนประกันสุขภาพหรือผู้อยู่ในความอุปการะ เงินเพิ่มพื้นที่ขาดแคลนต้องยื่นใบรับรองการขึ้นทะเบียนชาวต่างชาติ", "บริการดูแลสุขภาพมารดาและทารกแรกเกิด: ครอบครัวที่มีทะเบียนราษฎรหรือทะเบียนชาวต่างชาติในประเทศ หากพ่อแม่เป็นชาวต่างชาติทั้งคู่ ต้องถือ F-2 (พำนัก), F-5 (ถาวร), F-6 (สมรสกับคนเกาหลี) ยื่นได้ตั้งแต่ 40 วันก่อนกำหนดคลอดถึง 60 วันหลังคลอด ที่ศูนย์อนามัยหรือ Bokjiro", "เอกสาร: บัตรต่างด้าว ใบรับรองความสัมพันธ์ครอบครัว และอื่น ๆ อาจต้องเพิ่ม กรุณาสอบถามสำนักงานเขตล่วงหน้า", "ปรึกษา: สายด่วน Danuri 1577-1366 (15 ภาษา · 24 ชั่วโมง) · ศูนย์บริการสวัสดิการ 129 · ศูนย์ข้อมูลชาวต่างชาติ 1345"], "linksTitle": "ลิงก์ยื่นขอ / ตรวจสอบ", "linkGov24": "Gov24 เกิดลูกมีความสุข ↗", "linkBokjiro": "Bokjiro ↗", "linkChildcare": "I-sarang เลี้ยงดูเด็ก ↗", "link129": "📞 129 สวัสดิการ", "linkDanuri": "📞 1577-1366 Danuri", "linkNhis": "📞 1577-1000 ประกันสุขภาพ", "foot": "นี่คือข้อมูลอ้างอิงที่รวบรวมจากแหล่งทางการ ณ วันที่ตรวจสอบ สิทธิและจำนวนเงินสุดท้ายขึ้นอยู่กับการตัดสินของหน่วยงานที่รับคำขอ ไม่บันทึกตำแหน่งหรือข้อมูลส่วนตัว"}, "vi": {"label": "Thông tin quyền lợi sinh con và nuôi con (quốc gia · địa phương)", "checked": "Ngày kiểm tra 2027-01-01 · Nguồn: Bộ Y tế và Phúc lợi «Cẩm nang dịch vụ phúc lợi 2026» · Gov24 · Bokjiro · Bảo hiểm Y tế Quốc gia", "disclaimer": "Số tiền, đối tượng và điều kiện cư trú có thể khác nhau theo năm và theo địa phương. Trước khi đăng ký, hãy kiểm tra trên Bokjiro hoặc tại trung tâm hành chính nơi bạn ở.", "newTitle": "📌 Dự kiến thay đổi năm 2027 (kiểm tra ngày 2027-01-01)", "newLines": ["Với trẻ sinh từ ngày 1 tháng 1 năm 2027, trợ cấp trẻ em, trợ cấp nuôi con và phiếu gặp mặt đầu tiên sẽ được hợp nhất thành Trợ cấp cơ bản cho trẻ em và Khoản hỗ trợ chào đón trẻ. (Quốc hội thông qua ngân sách ngày 2/12/2026 · mục tiêu áp dụng từ tháng 7/2027)", "Trợ cấp cơ bản cho trẻ em: dưới 13 tuổi, khu vực cơ bản 200.000 won/tháng (100.000 won tiền mặt + 100.000 won phiếu mua hàng địa phương), khu vực ưu đãi 300.000 won/tháng. Trẻ 0-1 tuổi nuôi tại nhà được cộng thêm 300.000 won/tháng.", "Khoản hỗ trợ chào đón trẻ: khu vực cơ bản con thứ nhất 10 triệu won · con thứ hai 12 triệu won · con thứ ba trở lên 15 triệu won. Khu vực ưu đãi cộng thêm 5 triệu won. Trả tiền mặt 4 lần một năm trong năm đầu sau sinh.", "Trẻ sinh tháng 1-6/2027: trước hết nhận trợ cấp trẻ em, trợ cấp nuôi con và phiếu gặp mặt đầu tiên như hiện hành, sau tháng 7 sẽ quyết toán phần chênh lệch.", "Luật cơ sở (dự thảo sửa đổi Luật Trợ cấp trẻ em) đang chờ phiên họp toàn thể Quốc hội tính đến 2027-01-01. Chi tiết có thể thay đổi theo luật và nghị định."], "natTitle": "Quyền lợi chung của quốc gia (hiện hành · năm kiểm tra)", "items": [{"ico": "💳", "name": "Chi phí khám thai và sinh con (thẻ National Happiness Card)", "amt": "1.000.000 won mỗi lần mang thai", "amtNote": "Đa thai 1.000.000 won mỗi thai nhi (song thai 2.000.000 won) · sống ở vùng thiếu dịch vụ sản khoa cộng thêm 200.000 won", "facts": ["Đối tượng: người tham gia bảo hiểm y tế hoặc người phụ thuộc đã được xác nhận mang thai hoặc sinh con (người nước ngoài cũng đăng ký được nếu là người tham gia hoặc người phụ thuộc)", "Thời gian dùng: từ ngày cấp phiếu đến 2 năm sau ngày dự sinh hoặc ngày sinh (số dư còn lại sẽ hết hạn)", "Cách đăng ký: xác nhận thai tại khoa sản, sau đó nộp tại chi nhánh Bảo hiểm Y tế Quốc gia, ngân hàng/công ty phát hành thẻ, hoặc Gov24 «Mang thai an tâm»"], "src": "Kiểm tra: Cẩm nang dịch vụ phúc lợi 2026 · Gov24 (6/11/2026) · NHIS"}, {"ico": "👶", "name": "Phiếu gặp mặt đầu tiên (First Meeting Voucher)", "amt": "Con thứ nhất 2.000.000 won · con thứ hai trở lên 3.000.000 won", "amtNote": "Phiếu National Happiness Card (điểm thưởng) · trẻ sinh từ 1/1/2024 đến 31/12/2026", "facts": ["Đối tượng: trẻ được cấp số đăng ký cư trú sau khai sinh (cha mẹ là người nước ngoài vẫn được nếu trẻ có quốc tịch Hàn Quốc)", "Thời gian dùng: trong vòng 2 năm kể từ ngày sinh (ngày đăng ký cư trú)", "Cách đăng ký: trung tâm hành chính, hoặc trực tuyến qua Bokjiro / Gov24"], "src": "Kiểm tra: Cẩm nang dịch vụ phúc lợi 2026 · Gov24 (28/11/2025)"}, {"ico": "🍼", "name": "Trợ cấp nuôi con (Parental Benefit)", "amt": "0 tuổi 1.000.000 won/tháng · 1 tuổi 500.000 won/tháng", "amtNote": "Nuôi tại nhà nhận tiền mặt (trả ngày 25) · gửi nhà trẻ nhận phần chênh lệch", "facts": ["Đối tượng: trẻ 0-1 tuổi (0-23 tháng) có quốc tịch Hàn Quốc và số đăng ký cư trú", "Gửi nhà trẻ (2026): 0 tuổi phí nhà trẻ 584.000 + tiền mặt 416.000 won · 1 tuổi phí 515.000 won, không có phần chênh lệch", "Cách đăng ký: nộp trong 60 ngày sau sinh để nhận từ tháng sinh · trung tâm hành chính, Bokjiro, Gov24"], "src": "Kiểm tra: Cẩm nang dịch vụ phúc lợi 2026 (số liệu năm 2026)"}, {"ico": "🧒", "name": "Trợ cấp trẻ em (Child Allowance)", "amt": "Năm 2026 dưới 9 tuổi · 100.000-130.000 won/tháng", "amtNote": "Từ năm 2027 dưới 10 tuổi, mỗi năm tăng 1 tuổi đến dưới 13 tuổi vào năm 2030", "facts": ["Theo vùng: thủ đô 100.000 · ngoài thủ đô 105.000 · vùng dân số giảm ưu đãi 110.000 · đặc biệt 120.000 won (nhận bằng phiếu mua hàng địa phương cộng thêm 10.000 won)", "Chi trả: ngày 25 hằng tháng · nộp trong 60 ngày sau sinh nhận từ tháng sinh · ở nước ngoài từ 90 ngày trở lên thì tạm dừng", "Đối tượng: trẻ có quốc tịch Hàn Quốc (cha mẹ nước ngoài vẫn được nếu trẻ có quốc tịch Hàn Quốc · gồm hai quốc tịch, người tị nạn được công nhận, người đóng góp đặc biệt)"], "src": "Kiểm tra: Bộ Y tế và Phúc lợi (31/3/2026) · Cẩm nang dịch vụ phúc lợi 2026"}], "localTitle": "Cách tìm quyền lợi theo địa phương (thành phố / huyện / quận)", "localIntro": "Khoản hỗ trợ khuyến khích sinh và chúc mừng sinh con khác nhau theo từng địa phương. Hãy kiểm tra bằng tên khu vực của bạn ở các liên kết dưới đây.", "localBullets": ["Gov24 «Sinh con một cửa hạnh phúc»: khi khai sinh, đăng ký một lần phiếu gặp mặt đầu tiên, trợ cấp nuôi con, trợ cấp trẻ em và dịch vụ địa phương (dịch vụ địa phương khác nhau)", "Bokjiro: tìm dịch vụ phúc lợi sinh con và nuôi con tại thành phố/huyện/quận của bạn", "Trung tâm hành chính / trạm y tế: đăng ký và kiểm tra khoản hỗ trợ sinh con của địa phương", "I-sarang (nuôi dạy trẻ): nhà trẻ, phí nhà trẻ, trợ cấp nuôi tại nhà (đường dây 1566-3232)"], "multiTitle": "Danh sách kiểm tra cho gia đình đa văn hóa và người nước ngoài", "multiIntro": "Tiêu chí là quốc tịch và đăng ký cư trú của trẻ, không phải của cha mẹ.", "multiBullets": ["Nếu trẻ có quốc tịch Hàn Quốc và số đăng ký cư trú, cha mẹ là người nước ngoài vẫn có thể nhận trợ cấp trẻ em, trợ cấp nuôi con, phiếu gặp mặt đầu tiên. Trẻ hai quốc tịch cũng được tính.", "Nếu trẻ mang quốc tịch nước ngoài: về nguyên tắc không được trợ cấp trẻ em và trợ cấp nuôi con. Người tị nạn được công nhận và người đóng góp đặc biệt được tính. Chỉ dựa vào tư cách cư trú của cha mẹ (như F-5) thì không đủ.", "Chi phí khám thai và sinh con: người nước ngoài đăng ký được nếu là người tham gia bảo hiểm y tế hoặc người phụ thuộc. Khoản cộng thêm vùng thiếu dịch vụ cần nộp giấy chứng nhận đăng ký người nước ngoài.", "Dịch vụ chăm sóc sức khỏe mẹ và trẻ sơ sinh: gia đình sinh con có đăng ký cư trú hoặc đăng ký người nước ngoài. Nếu cả hai vợ chồng là người nước ngoài, phải có F-2 (lưu trú), F-5 (thường trú), F-6 (kết hôn với người Hàn Quốc). Đăng ký từ 40 ngày trước dự sinh đến 60 ngày sau sinh, tại trạm y tế hoặc Bokjiro.", "Giấy tờ: có thể cần thêm thẻ người nước ngoài, giấy chứng nhận quan hệ gia đình; hãy hỏi trước ở trung tâm hành chính.", "Tư vấn: đường dây Danuri 1577-1366 (15 ngôn ngữ · 24 giờ) · tổng đài phúc lợi 129 · trung tâm thông tin người nước ngoài 1345"], "linksTitle": "Liên kết đăng ký / kiểm tra", "linkGov24": "Gov24 Sinh con một cửa ↗", "linkBokjiro": "Bokjiro ↗", "linkChildcare": "I-sarang nuôi dạy trẻ ↗", "link129": "📞 129 Phúc lợi", "linkDanuri": "📞 1577-1366 Danuri", "linkNhis": "📞 1577-1000 Bảo hiểm Y tế", "foot": "Đây là thông tin tham khảo tổng hợp từ nguồn chính thức tại ngày kiểm tra. Đối tượng và số tiền cuối cùng do cơ quan tiếp nhận quyết định. Không lưu vị trí hay thông tin cá nhân."}};
 function $(s, r){ return (r||document).querySelector(s); }
 function t(k, vars){
   var d = I18N[state.lang] || I18N.ko;
@@ -445,6 +580,210 @@ function t(k, vars){
   return s;
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+/* ---------- Due date / current week calculator (JS memory only — no storage, no network) ---------- */
+
+/* ---------- Due date / current week calculator (JS memory only — no storage, no network) ---------- */
+var DAY_MS = 86400000;
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function parseISODate(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if(!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var ms = Date.UTC(y, mo - 1, d);
+  var dt = new Date(ms);
+  if(dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return ms;
+}
+function toISO(ms){ var d = new Date(ms); return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+function todayUTC(){ var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+function calcFromLmp(iso, todayMs){
+  var lmp = parseISODate(iso);
+  if(lmp === null) return {err:'calcErrEmpty'};
+  if(lmp > todayMs) return {err:'calcErrFuture'};
+  var days = Math.round((todayMs - lmp) / DAY_MS);
+  if(days > 315) return {err:'calcErrRange'};
+  var edd = lmp + 280 * DAY_MS;
+  return {ok:true, week:Math.max(1, Math.min(40, Math.floor(days / 7) + 1)), edd:toISO(edd), diff:Math.round((edd - todayMs) / DAY_MS)};
+}
+function calcFromEdd(iso, todayMs){
+  var edd = parseISODate(iso);
+  if(edd === null) return {err:'calcErrEmpty'};
+  var lmp = edd - 280 * DAY_MS;
+  var days = Math.round((todayMs - lmp) / DAY_MS);
+  if(days < 0) return {err:'calcErrRange'};
+  if(days > 315) return {err:'calcErrRange'};
+  return {ok:true, week:Math.max(1, Math.min(40, Math.floor(days / 7) + 1)), edd:toISO(edd), diff:Math.round((edd - todayMs) / DAY_MS)};
+}
+function ddayLabel(diff){ return diff > 0 ? ('D-' + diff) : (diff === 0 ? 'D-DAY' : ('D+' + (-diff))); }
+function fmtLongDate(lang, iso){
+  var ms = parseISODate(iso);
+  if(ms === null) return iso;
+  var d = new Date(ms), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  if(lang === 'ko') return y + '년 ' + m + '월 ' + day + '일';
+  if(lang === 'en'){
+    var MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return MN[m - 1] + ' ' + day + ', ' + y;
+  }
+  return pad2(day) + '/' + pad2(m) + '/' + y;
+}
+function calcResultValid(){ var r = state.calc.result; return !!(r && r.week && r.edd); }
+function mc09Text(c, lang){
+  if(c.id === 'MC-09' && calcResultValid()){
+    var r = state.calc.result;
+    var tpl = MC09_TEMPLATES[lang] || MC09_TEMPLATES.ko;
+    return tpl.split('{week}').join(String(r.week)).split('{date}').join(fmtLongDate(lang, r.edd));
+  }
+  return c[lang];
+}
+function cardKo(c){ return (c.id === 'MC-09') ? mc09Text(c, 'ko') : c.ko; }
+function calcSummaryHtml(){
+  var r = state.calc.result;
+  if(!r) return '';
+  var line = t('calcResult', {week:r.week, dday:ddayLabel(r.diff), edd:r.edd});
+  return '<span id="calcSummaryLine">' + esc(line) + '</span><small id="calcSummaryNote">🔒 ' + esc(t('calcNotSaved')) + '</small>';
+}
+function calcCardHtml(){
+  var c = state.calc, mode = c.mode;
+  var dateVal = mode === 'lmp' ? c.lmp : c.edd;
+  return '<section class="calc-card" id="calcCard" aria-label="' + esc(t('calcToggle')) + '">' +
+    '<button type="button" class="calc-toggle" id="calcToggle" aria-expanded="' + (c.open ? 'true' : 'false') + '" aria-controls="calcPanel">' +
+      '<span class="calc-ico" aria-hidden="true">📅</span>' +
+      '<span class="calc-label" id="calcToggleLabel">' + esc(t('calcToggle')) + '</span>' +
+      '<span class="calc-caret" aria-hidden="true">▾</span>' +
+    '</button>' +
+    '<div class="calc-panel" id="calcPanel"' + (c.open ? '' : ' hidden') + '>' +
+      '<p class="calc-hint" id="calcHint">' + esc(t('calcHint')) + '</p>' +
+      '<div class="calc-modes" role="group" aria-label="' + esc(t('calcModeGroup')) + '">' +
+        '<button type="button" class="calc-mode" id="calcModeLmp" data-calc-mode="lmp" aria-pressed="' + (mode === 'lmp' ? 'true' : 'false') + '">' + esc(t('calcModeLmp')) + '</button>' +
+        '<button type="button" class="calc-mode" id="calcModeEdd" data-calc-mode="edd" aria-pressed="' + (mode === 'edd' ? 'true' : 'false') + '">' + esc(t('calcModeEdd')) + '</button>' +
+      '</div>' +
+      '<label class="calc-date-label" id="calcDateLabel" for="calcDate">' + esc(t(mode === 'lmp' ? 'calcDateLmp' : 'calcDateEdd')) + '</label>' +
+      '<input type="date" id="calcDate" class="calc-date" value="' + esc(dateVal) + '" autocomplete="off">' +
+      '<div class="calc-actions">' +
+        '<button type="button" class="calc-run" id="calcRun">' + esc(t('calcRun')) + '</button>' +
+        '<button type="button" class="calc-clear" id="calcClear">' + esc(t('calcClear')) + '</button>' +
+      '</div>' +
+      '<p class="calc-err" id="calcErr" role="alert"' + (c.error ? '' : ' hidden') + '>' + (c.error ? esc(t(c.error)) : '') + '</p>' +
+      '<p class="calc-privacy" id="calcPrivacy">' + esc(t('calcPrivacy')) + '</p>' +
+    '</div>' +
+    '<div class="calc-summary" id="calcSummary"' + (c.result ? '' : ' hidden') + '>' + calcSummaryHtml() + '</div>' +
+  '</section>';
+}
+function paintCalc(){
+  var c = state.calc;
+  var panel = $('#calcPanel');
+  if(!panel) return;
+  var tog = $('#calcToggle');
+  if(tog) tog.setAttribute('aria-expanded', c.open ? 'true' : 'false');
+  panel.hidden = !c.open;
+  var lmp = $('#calcModeLmp'), edd = $('#calcModeEdd');
+  if(lmp) lmp.setAttribute('aria-pressed', c.mode === 'lmp' ? 'true' : 'false');
+  if(edd) edd.setAttribute('aria-pressed', c.mode === 'edd' ? 'true' : 'false');
+  var lab = $('#calcDateLabel');
+  if(lab) lab.textContent = t(c.mode === 'lmp' ? 'calcDateLmp' : 'calcDateEdd');
+  var inp = $('#calcDate');
+  if(inp && document.activeElement !== inp) inp.value = (c.mode === 'lmp' ? c.lmp : c.edd);
+  var err = $('#calcErr');
+  if(err){ if(c.error){ err.hidden = false; err.textContent = t(c.error); } else { err.hidden = true; err.textContent = ''; } }
+  var sum = $('#calcSummary');
+  if(sum){ if(c.result){ sum.hidden = false; sum.innerHTML = calcSummaryHtml(); } else { sum.hidden = true; sum.innerHTML = ''; } }
+}
+function toggleCalc(){
+  state.calc.open = !state.calc.open;
+  paintCalc();
+  var tg = $('#calcToggle'); if(tg) tg.focus();
+}
+function setCalcMode(m){
+  if(m !== 'lmp' && m !== 'edd') return;
+  state.calc.mode = m;
+  state.calc.error = '';
+  paintCalc();
+  var mb = $('#calcMode' + (m === 'lmp' ? 'Lmp' : 'Edd')); if(mb) mb.focus();
+}
+function runCalc(){
+  var c = state.calc;
+  var iso = c.mode === 'lmp' ? c.lmp : c.edd;
+  var today = todayUTC();
+  var res = c.mode === 'lmp' ? calcFromLmp(iso, today) : calcFromEdd(iso, today);
+  if(res.err){ c.error = res.err; c.result = null; paintCalc(); return; }
+  c.error = '';
+  c.result = {week:res.week, edd:res.edd, diff:res.diff};
+  state.week = res.week;
+  state.weekSource = 'calc';
+  syncWeek();
+  paintCalc();
+  toast(t('calcJumpToast', {week:res.week}));
+  var btn = $('#calcRun'); if(btn) btn.focus();
+}
+function clearCalc(){
+  state.calc.open = true;
+  state.calc.mode = 'lmp';
+  state.calc.lmp = '';
+  state.calc.edd = '';
+  state.calc.result = null;
+  state.calc.error = '';
+  state.week = 20;
+  state.weekSource = 'example';
+  renderWeek();
+  var inp = $('#calcDate'); if(inp) inp.focus();
+}
+
+/* ---------- Birth & childcare benefits (Tab 1 collapsible; static info, RAM state only, no storage) ---------- */
+function benData(){ return BEN[state.lang] || BEN.ko; }
+var BEN_LINKS = [
+  {key:'linkGov24', href:'https://www.gov.kr/portal/service/serviceInfo/174000000029', tel:false},
+  {key:'linkBokjiro', href:'https://www.bokjiro.go.kr', tel:false},
+  {key:'linkChildcare', href:'https://www.childcare.go.kr', tel:false},
+  {key:'linkNhis', href:'tel:15771000', tel:true},
+  {key:'link129', href:'tel:129', tel:true},
+  {key:'linkDanuri', href:'tel:1577-1366', tel:true}
+];
+function benefitsCardHtml(){
+  var b = benData(), open = state.benefits.open;
+  function ul(items, cls){ return '<ul class="'+cls+'">' + (items || []).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('') + '</ul>'; }
+  var itemsHtml = (b.items || []).map(function(it){
+    return '<div class="ben-item">' +
+      '<h4 class="ben-name"><span aria-hidden="true">'+esc(it.ico)+'</span> '+esc(it.name)+'</h4>' +
+      '<p class="ben-amt">'+esc(it.amt)+'<span class="ben-amt-note">'+esc(it.amtNote)+'</span></p>' +
+      ul(it.facts, 'ben-facts') +
+      '<p class="ben-src">'+esc(it.src)+'</p>' +
+    '</div>';
+  }).join('');
+  var linksHtml = BEN_LINKS.map(function(l){
+    var ext = l.tel ? '' : ' target="_blank" rel="noopener noreferrer"';
+    return '<a class="ben-link'+(l.tel ? ' tel' : '')+'" data-ben-link="'+l.key+'" href="'+l.href+'"'+ext+'>'+esc(b[l.key])+'</a>';
+  }).join('');
+  return '<section class="ben-card" id="benefitsCard" aria-label="'+esc(b.label)+'">' +
+    '<button type="button" class="ben-toggle" id="benefitsToggle" aria-expanded="'+(open?'true':'false')+'" aria-controls="benefitsPanel">' +
+      '<span class="ben-ico" aria-hidden="true">🎁</span>' +
+      '<span class="ben-label" id="benefitsToggleLabel">'+esc(b.label)+'</span>' +
+      '<span class="ben-caret" aria-hidden="true">▾</span>' +
+    '</button>' +
+    '<div class="ben-panel" id="benefitsPanel"'+(open?'':' hidden')+'>' +
+      '<p class="ben-meta" id="benefitsChecked">'+esc(b.checked)+'</p>' +
+      '<p class="ben-disc" id="benefitsDisc" role="note">'+esc(b.disclaimer)+'</p>' +
+      '<div class="ben-new" id="benefits2027">' +
+        '<div class="ben-new-title">'+esc(b.newTitle)+'</div>' + ul(b.newLines, 'ben-new-list') +
+      '</div>' +
+      '<h3 class="ben-sec-title">'+esc(b.natTitle)+'</h3>' + itemsHtml +
+      '<h3 class="ben-sec-title">'+esc(b.localTitle)+'</h3>' +
+      '<p class="ben-intro">'+esc(b.localIntro)+'</p>' + ul(b.localBullets, 'ben-list') +
+      '<h3 class="ben-sec-title">'+esc(b.multiTitle)+'</h3>' +
+      '<p class="ben-intro">'+esc(b.multiIntro)+'</p>' + ul(b.multiBullets, 'ben-list') +
+      '<h3 class="ben-sec-title">'+esc(b.linksTitle)+'</h3>' +
+      '<div class="ben-links" id="benefitsLinks">' + linksHtml + '</div>' +
+      '<p class="ben-foot" id="benefitsFoot">'+esc(b.foot)+'</p>' +
+    '</div>' +
+  '</section>';
+}
+function toggleBenefits(){
+  state.benefits.open = !state.benefits.open;
+  var pan = $('#benefitsPanel'), tg = $('#benefitsToggle');
+  if(pan) pan.hidden = !state.benefits.open;
+  if(tg) tg.setAttribute('aria-expanded', state.benefits.open ? 'true' : 'false');
+  if(tg) tg.focus();
+}
 
 /* ---------- Pastel SVG art fallbacks (swap with real PNGs in assets/) ---------- */
 function face(cx, cy, s){
@@ -569,6 +908,7 @@ function applyStatic(){
   $('#tabCard').textContent = t('tabCard');
   $('#brandIco').innerHTML = artFor('momcare_icon.png');
   $('#langSelect').value = state.lang;
+  var h119 = $('#hdr119'); if(h119) h119.setAttribute('aria-label', t('hdr119Aria'));
 }
 
 /* ---------- Tab 1: week ---------- */
@@ -582,6 +922,7 @@ function renderWeek(){
   var ms = WEEKS.milestones[String(n)];
   var panel = $('#panel-week');
   panel.innerHTML =
+    calcCardHtml() +
     '<section class="card week-ctl">' +
       '<div class="week-row">' +
         '<button class="nav-btn" id="prevWeek" aria-label="'+esc(t('prevWeek'))+'"'+(n<=1?' disabled':'')+'>‹</button>' +
@@ -614,6 +955,7 @@ function renderWeek(){
       '<div class="red-top"><span class="red-ico">🚨</span><div><div class="red-label">'+esc(t('redLabel'))+'</div><div class="red-desc">'+esc(t('redDesc'))+'</div></div></div>' +
       '<a class="btn-red" href="tel:119">📞 '+esc(t('emergencyBtn'))+'</a>' +
     '</section>' +
+    benefitsCardHtml() +
     '<section class="sources">' +
       '<h3>'+esc(t('sourcesHeading'))+'</h3>' +
       '<div class="src-links">' +
@@ -646,8 +988,13 @@ function paintWeek(){
   });
   $('#heroArt').innerHTML = artFor(ms ? ms.file : 'momcare_icon.png');
   var pill = $('#sizePill');
-  pill.className = 'size-pill' + (ms ? '' : ' muted-pill');
-  pill.textContent = ms ? ms.label[lang] : t('weekHeading',{n:n});
+  if(state.weekSource === 'example'){
+    pill.className = 'size-pill example-pill';
+    pill.textContent = t('examplePill');
+  } else {
+    pill.className = 'size-pill' + (ms ? '' : ' muted-pill');
+    pill.textContent = ms ? ms.label[lang] : t('weekHeading',{n:n});
+  }
   $('#weekFocus').textContent = WEEKS.weeks[String(n)][lang];
   $('#stageTitle').textContent = stage.title[lang];
   $('#stageBullets').innerHTML = stage.bullets[lang].map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('');
@@ -700,6 +1047,7 @@ function renderCards(){
   panel.innerHTML =
     '<h2 class="panel-title">'+esc(t('cardHeading'))+'</h2>' +
     '<p class="panel-sub">'+esc(t('cardSub'))+'</p>' +
+    (lang==='lo' ? '<div class="tts-notice" id="loTtsNotice" role="note">'+esc(t('loTtsNotice'))+'</div>' : '') +
     '<div class="filters" role="group">' +
       FILTERS.map(function(f){ return '<button class="pill'+(state.filter===f.key?' active':'')+'" data-filter="'+f.key+'">'+esc(t(f.label))+'</button>'; }).join('') +
     '</div>' +
@@ -709,8 +1057,8 @@ function renderCards(){
         var badge = (c.id==='MC-25') ? '<span class="mc-badge">⚠ '+esc(t('mc25Badge'))+'</span>' : '';
         return '<button class="card-item" data-id="'+c.id+'">' +
           '<div class="ci-top"><span class="ci-id">'+c.id+'</span><span class="ci-cat '+c.category+'">'+esc(t(CAT_KEY[c.category]))+'</span>'+badge+'</div>' +
-          '<div class="ci-ko">'+esc(c.ko)+'</div>' +
-          (lang!=='ko' ? '<div class="ci-tr" lang="'+lang+'">'+esc(c[lang])+'</div>' : '') +
+          '<div class="ci-ko">'+esc(cardKo(c))+'</div>' +
+          (lang!=='ko' ? '<div class="ci-tr" lang="'+lang+'">'+esc(mc09Text(c,lang))+'</div>' : '') +
           '<span class="ci-arrow" aria-hidden="true">›</span>' +
         '</button>';
       }).join('') +
@@ -726,18 +1074,23 @@ function renderModal(){
   if(!c){ state.card = null; renderModal(); return; }
   var lang = state.lang;
   var showTr = (lang !== 'ko');
+  var koText = cardKo(c);
   m.innerHTML =
-    '<div class="modal-card" role="dialog" aria-modal="true" aria-label="'+esc(t('modalTop'))+'">' +
+    '<div class="modal-card" role="dialog" aria-modal="true" tabindex="-1" aria-label="'+esc(t('modalTop'))+'">' +
       '<div class="modal-head">' +
         '<div><div class="modal-top">'+esc(t('modalTop'))+'</div><div class="modal-hint">'+esc(t('modalHint'))+'</div></div>' +
         '<button class="modal-x" id="modalCloseX" aria-label="'+esc(t('modalClose'))+'">✕</button>' +
       '</div>' +
+      '<div class="modal-langs" role="group" aria-label="'+esc(t('modalLangLabel'))+'">' +
+        LANGS.map(function(l){ return '<button type="button" class="m-lang" data-modal-lang="'+l+'" lang="'+l+'" aria-pressed="'+(l===lang?'true':'false')+'">'+esc(LANG_NAMES[l])+'</button>'; }).join('') +
+      '</div>' +
       '<div class="modal-body" id="modalBody">' +
         '<div class="m-ko-label">'+esc(t('modalKoLabel'))+' · '+c.id+'</div>' +
-        '<div class="m-ko" id="modalKo">'+esc(c.ko)+'</div>' +
+        '<div class="m-ko" id="modalKo">'+esc(koText)+'</div>' +
         '<button class="btn-listen" id="btnListenKo" data-speech-lang="ko">'+esc(t('modalListenKo'))+'</button>' +
-        (showTr ? '<div class="m-divider"></div><div class="m-tr" id="modalTr" lang="'+lang+'">'+esc(c[lang])+'</div>' +
-          '<button class="btn-listen-sub" id="btnListenNative" data-speech-lang="'+lang+'">'+esc(t('modalListenNative'))+'</button>' : '') +
+        (showTr ? '<div class="m-divider"></div><div class="m-tr" id="modalTr" lang="'+lang+'">'+esc(mc09Text(c,lang))+'</div>' +
+          '<button class="btn-listen-sub" id="btnListenNative" data-speech-lang="'+lang+'">'+esc(t('modalListenNative'))+'</button>' +
+          (lang==='lo' ? '<div class="tts-notice" id="loTtsNoticeModal" role="note">'+esc(t('loTtsNotice'))+'</div>' : '') : '') +
         ((lang==='ko' && c.note_ko) ? '<div class="m-note">'+esc(t('modalNote'))+': '+esc(c.note_ko)+'</div>' : '') +
         (c.id==='MC-25' ? '<div class="modal-mc25">⚠ '+esc(t('mc25Badge'))+'</div>' : '') +
         (c.urgency==='emergency' ? '<a class="btn-mini119" href="tel:119">🚑 '+esc(t('emergencyBtn'))+'</a>' : '') +
@@ -749,11 +1102,42 @@ function renderModal(){
   document.body.classList.add('modal-open');
   $('#modalCloseX').onclick = closeModal;
   $('#modalClose').onclick = closeModal;
-  $('#btnListenKo').onclick = function(){ speakText(c.ko, 'ko'); };
+  $('#btnListenKo').onclick = function(){ speakText(koText, 'ko'); };
   var nativeBtn = $('#btnListenNative');
-  if(nativeBtn){ nativeBtn.onclick = function(){ speakText(c[lang] || c.ko, lang); }; }
+  if(nativeBtn){ nativeBtn.onclick = function(){ speakText(mc09Text(c, lang) || koText, lang); }; }
+  Array.prototype.forEach.call(m.querySelectorAll('[data-modal-lang]'), function(b){
+    b.onclick = function(){ switchModalLang(b.getAttribute('data-modal-lang')); };
+  });
 }
-function closeModal(){ state.card = null; renderModal(); }
+function openCard(id){
+  state.card = id;
+  state.openerId = id;
+  renderModal();
+  var dlg = document.querySelector('.modal-card');
+  if(dlg){ try{ dlg.focus(); }catch(err){} }
+}
+function switchModalLang(l){
+  if(LANGS.indexOf(l) === -1 || l === state.lang) return;
+  var body = $('#modalBody');
+  var sc = body ? body.scrollTop : 0;
+  state.lang = l;
+  rerenderAll();
+  var nb = document.querySelector('.m-lang[data-modal-lang="'+l+'"]');
+  if(nb) nb.focus();
+  var b2 = $('#modalBody');
+  if(b2) b2.scrollTop = sc;
+}
+function closeModal(){
+  var opener = state.openerId;
+  state.card = null;
+  state.openerId = null;
+  renderModal();
+  if(opener){
+    var btn = document.querySelector('.card-item[data-id="'+opener+'"]');
+    if(btn && btn.getClientRects().length > 0){ btn.focus(); }
+    else { var tb = $('#tabCard'); if(tb) tb.focus(); }
+  }
+}
 
 /* ---------- Speech ---------- */
 var toastTimer = null;
@@ -825,24 +1209,46 @@ function rerenderAll(){
 document.addEventListener('click', function(e){
   var tabBtn = e.target.closest('.tab');
   if(tabBtn){ setTab(tabBtn.getAttribute('data-tab')); return; }
+  if(e.target.closest('#calcToggle')){ toggleCalc(); return; }
+  if(e.target.closest('#benefitsToggle')){ toggleBenefits(); return; }
+  var cm = e.target.closest('[data-calc-mode]');
+  if(cm){ setCalcMode(cm.getAttribute('data-calc-mode')); return; }
+  if(e.target.closest('#calcRun')){ runCalc(); return; }
+  if(e.target.closest('#calcClear')){ clearCalc(); return; }
   var ms = e.target.closest('[data-week]');
-  if(ms){ state.week = +ms.getAttribute('data-week'); syncWeek(); return; }
-  if(e.target.closest('#prevWeek')){ if(state.week > 1){ state.week--; syncWeek(); } return; }
-  if(e.target.closest('#nextWeek')){ if(state.week < 40){ state.week++; syncWeek(); } return; }
+  if(ms){ state.week = +ms.getAttribute('data-week'); state.weekSource = 'manual'; syncWeek(); return; }
+  if(e.target.closest('#prevWeek')){ if(state.week > 1){ state.week--; state.weekSource = 'manual'; syncWeek(); } return; }
+  if(e.target.closest('#nextWeek')){ if(state.week < 40){ state.week++; state.weekSource = 'manual'; syncWeek(); } return; }
   var pill = e.target.closest('[data-filter]');
   if(pill){ state.filter = pill.getAttribute('data-filter'); renderCards(); return; }
   var item = e.target.closest('.card-item');
-  if(item){ state.card = item.getAttribute('data-id'); renderModal(); return; }
+  if(item){ openCard(item.getAttribute('data-id')); return; }
   if(e.target && e.target.id === 'modal'){ closeModal(); return; }
 });
 document.addEventListener('input', function(e){
   if(e.target && e.target.id === 'weekSlider'){
     var v = parseInt(e.target.value, 10);
-    if(v >= 1 && v <= 40){ state.week = v; paintWeek(); }
+    if(v >= 1 && v <= 40){ state.week = v; state.weekSource = 'manual'; paintWeek(); }
+  }
+  if(e.target && e.target.id === 'calcDate'){
+    state.calc[state.calc.mode] = e.target.value;
+    if(state.calc.error){ state.calc.error = ''; paintCalc(); }
   }
 });
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape' && state.card){ closeModal(); }
+  if(e.key === 'Escape' && state.card){ closeModal(); return; }
+  if(e.key === 'Tab' && state.card){
+    var dlg = document.querySelector('.modal-card');
+    if(!dlg) return;
+    var list = Array.prototype.filter.call(dlg.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'), function(el){
+      return !el.disabled && el.getClientRects().length > 0;
+    });
+    if(!list.length){ e.preventDefault(); return; }
+    var first = list[0], last = list[list.length - 1], active = document.activeElement;
+    if(!dlg.contains(active)){ e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+    if(e.shiftKey && (active === first || active === dlg)){ e.preventDefault(); last.focus(); return; }
+    if(!e.shiftKey && active === last){ e.preventDefault(); first.focus(); return; }
+  }
 });
 $('#langSelect').addEventListener('change', function(e){
   var v = e.target.value;
@@ -862,6 +1268,11 @@ if('speechSynthesis' in window){
 }
 applyStatic();
 renderWeek();
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')){
+  window.addEventListener('load', function(){
+    try{ navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(err){}
+  });
+}
 })();
 </script>
 </body>
