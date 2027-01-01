@@ -2,8 +2,9 @@
    No external hosts are cached or contacted. All URLs are relative to this app's folder.
    v2 (2027-01-01): cache version bumped for the 5-language birth & childcare benefits card.
    v3 (2027-01-01): cache version bumped for the 4 growing-up childcare benefit cards (ages 0-12).
-   v4 (2027-01-01): cache version bumped for the compact benefits summary + 17-region selector. */
-const CACHE_NAME = 'momcare-offline-v4';
+   v4 (2027-01-01): cache version bumped for the compact benefits summary + 17-region selector.
+   v5 (2027-01-01): cache version bumped for the 5-tab bottom-nav layout (가이드·병원·카드·혜택·준비) with phone directory + prep timeline/visa/checklist. */
+const CACHE_NAME = 'momcare-offline-v5';
 const PRECACHE = [
   './',
   './index.html',
