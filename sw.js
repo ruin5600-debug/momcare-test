@@ -1,7 +1,8 @@
 /* MomCare Korea prototype — offline service worker (app shell + local PNG assets only).
    No external hosts are cached or contacted. All URLs are relative to this app's folder.
-   v2 (2027-01-01): cache version bumped for the 5-language birth & childcare benefits card. */
-const CACHE_NAME = 'momcare-offline-v2';
+   v2 (2027-01-01): cache version bumped for the 5-language birth & childcare benefits card.
+   v3 (2027-01-01): cache version bumped for the 4 growing-up childcare benefit cards (ages 0-12). */
+const CACHE_NAME = 'momcare-offline-v3';
 const PRECACHE = [
   './',
   './index.html',
