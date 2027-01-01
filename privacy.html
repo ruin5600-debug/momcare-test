@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFDF8">
+<meta name="description" content="한누리맘 (HanNuri Mom) 개인정보처리방침 — 개인정보 수집·저장·전송 없음 (한국어 / English / ລາວ / ไทย / Tiếng Việt)">
+<title>개인정보처리방침 · 한누리맘 (HanNuri Mom)</title>
+<!--
+  한누리맘 (HanNuri Mom) — 개인정보처리방침 (v1.0 · 2027-01-01 시행)
+  · 5개 언어: 한국어 / English / ລາວ / ไทย / Tiếng Việt — 상단 언어 버튼으로 전환 (?lang=ko|en|lo|th|vi 지원)
+  · 앱 v6(momcare-mvp, 커밋 fb15d60) 소스 기준 사실만 기재:
+      localStorage/sessionStorage/indexedDB/cookie/fetch/XHR/geolocation 0건,
+      외부 링크: tel: 7개 번호 · 카카오맵/네이버지도 고정 검색 · 네이버 검색/지도(선택 시·도 포함) · 정부24/복지로/아이사랑 · KDCA/NHS/WHO/CDC,
+      음성 안내: 기기 내장 speechSynthesis(TTS)만 사용.
+  · 연락처: ruin5600@gmail.com (개인 주소·전화·생년월일 등은 기재하지 않음)
+  · 광고(AdMob 등)·계정·저장 기능이 추가되면 이 방침을 반드시 갱신하세요.
+-->
+<style>
+  :root{
+    --bg:#FFFDF8; --bg2:#FBF3E9; --surface:#FFFFFF; --line:#EADFD2;
+    --ink:#3B342E; --muted:#5A5148;
+    --terra:#B8433B; --terra-deep:#9C3630; --terra-soft:#FBE9E4; --terra-tint:#F6E7E1;
+    --sage:#2F5D4E; --sage-deep:#23473B; --sage-soft:#E6F0EA; --sage-tint:#E6EAE4;
+    --gold-soft:#FDF3DC; --gold-ink:#6B4A1F;
+    --radius:20px; --shadow:0 8px 24px rgba(120,80,50,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);
+    font-family:"Noto Sans KR","Noto Sans Lao","Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+  a{color:var(--terra-deep);text-underline-offset:3px}
+  code{background:#F4EDE4;border-radius:6px;padding:1px 6px;font-size:.94em;color:var(--ink)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+  header.hero{padding:28px 0 8px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:60px;height:60px;border-radius:16px;border:2px solid #fff;box-shadow:var(--shadow);background:#fff;flex:none}
+  .kicker{font-size:13px;font-weight:700;color:var(--terra-deep);letter-spacing:.02em;margin:0}
+  h1{font-size:24px;line-height:1.3;margin:2px 0 0;color:var(--ink);letter-spacing:-.01em}
+  .appname{font-size:15px;font-weight:700;color:var(--sage);margin:4px 0 0}
+  .metarow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .chip b{color:var(--terra-deep);font-weight:800}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .langs button{font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;border:2px solid var(--line);
+    background:#fff;color:var(--ink);padding:9px 15px;border-radius:999px;min-height:44px}
+  .langs button[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+  .langs button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+  .summary{margin:18px 0 0;background:var(--sage-soft);border:1.5px solid #CFE0D6;border-radius:var(--radius);padding:16px 18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(6,1fr)}}
+  .stat{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;border:1px solid #D9E6DE}
+  .stat b{display:block;font-size:19px;color:var(--sage-deep);line-height:1.25}
+  .stat span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .summary p{margin:12px 0 0;font-size:14px;color:var(--sage-deep);font-weight:600}
+  main section[lang]{display:block}
+  .card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;margin:14px 0;box-shadow:var(--shadow)}
+  .card h2{display:flex;gap:10px;align-items:flex-start;font-size:18px;line-height:1.4;margin:0 0 10px;color:var(--terra-deep);letter-spacing:-.01em}
+  .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+    background:var(--terra-tint);color:var(--terra-deep);font-size:14px;font-weight:800;margin-top:1px}
+  .lead{margin:0 0 8px;font-size:15.5px}
+  .card ul{margin:8px 0 0;padding:0;list-style:none}
+  .card li{position:relative;padding-left:16px;margin:8px 0;font-size:15px}
+  .card li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--terra)}
+  .grid2{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+  @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+  .mini{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+  .mini b{display:block;font-size:14.5px;color:var(--sage-deep);margin-bottom:3px}
+  .mini span{display:block;font-size:14px;color:var(--ink)}
+  footer{margin-top:22px;padding:18px 4px 0;border-top:1.5px solid var(--line);font-size:13.5px;color:var(--muted);text-align:center}
+  footer .dot{margin:0 6px;color:var(--muted)}
+  .skip{position:absolute;left:-9999px}
+  @media print{.langs{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="" width="60" height="60">
+      <div>
+        <p class="kicker" id="kicker">앱 개인정보 안내</p>
+        <h1 id="h1">개인정보처리방침</h1>
+        <p class="appname" id="appname">한누리맘 (HanNuri Mom)</p>
+      </div>
+    </div>
+    <div class="metarow">
+      <span class="chip">📅 <span id="effLabel">시행일</span> <b>2027-01-01</b></span>
+      <span class="chip">✉️ <span id="contactLabel">문의</span> <b>ruin5600@gmail.com</b></span>
+      <span class="chip">🌐 한국어 · English · ລາວ · ไทย · Tiếng Việt</span>
+    </div>
+    <nav class="langs" id="langNav" aria-label="언어 선택">
+      <button type="button" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
+      <button type="button" data-lang="lo" aria-pressed="false" lang="lo">ລາວ</button>
+      <button type="button" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
+      <button type="button" data-lang="vi" aria-pressed="false" lang="vi">Tiếng Việt</button>
+    </nav>
+  </header>
+  <main>
+  <div id="lang-ko" lang="ko">
+    <div class="summary" role="group">
+      <div class="stats"><div class="stat"><b>0건</b><span>수집</span></div><div class="stat"><b>0건</b><span>저장</span></div><div class="stat"><b>0건</b><span>전송</span></div><div class="stat"><b>0건</b><span>광고</span></div><div class="stat"><b>없음</b><span>로그인</span></div><div class="stat"><b>없음</b><span>결제</span></div></div>
+      <p>한누리맘은 회원가입도, 광고도, 개인정보 수집도 없습니다. 이 방침은 앱에서 실제로 동작하는 기능을 기준으로 작성했습니다.</p>
+    </div>
+    <section class="card" aria-labelledby="h-ko-1">
+      <h2 id="h-ko-1"><span class="num" aria-hidden="true">1</span><span>수집·저장·전송하는 개인정보 — 없음</span></h2>
+<p class="lead">한누리맘은 <b>어떤 개인정보도 수집·저장·전송하지 않습니다.</b></p>
+      <ul>
+        <li><b>계정·로그인·회원가입 없음</b> — 이름, 전화번호, 이메일, 생년월일 등을 입력받지 않습니다.</li>
+        <li><b>광고 SDK·분석 SDK·트래킹 없음</b> — 광고를 싣지 않고, 사용 통계를 수집하거나 이용자를 추적하지 않습니다.</li>
+        <li><b>쿠키·저장소 사용 없음</b> — 쿠키, <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>를 사용하지 않습니다.</li>
+        <li><b>위치정보 없음</b> — 기기 위치 권한을 요청하지 않고, 위치를 수집하거나 저장하지 않습니다.</li>
+        <li><b>기기 권한 없음</b> — 주소록, 사진, 카메라, 마이크, 파일, 캘린더에 접근하지 않습니다.</li>
+        <li><b>앱 서버 없음</b> — 주차 가이드·진료 카드·혜택·준비 정보는 모두 앱 안에 들어 있으며, 앱이 스스로 외부 서버에 요청을 보내지 않습니다.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-ko-2">
+      <h2 id="h-ko-2"><span class="num" aria-hidden="true">2</span><span>기기 메모리(RAM)에서만 처리하는 정보</span></h2>
+<p class="lead">아래 기능은 화면에 결과를 보여 주기 위해서만 기기 메모리를 사용하며, 기기에 저장되지 않습니다. 앱을 닫거나 새로고침하면 즉시 사라집니다.</p>
+      <div class="grid2">
+        <div class="mini"><b>📅 출산예정일·주차 계산기</b><span>마지막 생리 시작일 또는 출산예정일을 넣으면 오늘 주차와 D-day, 예정일을 계산해 화면에만 표시합니다. 입력한 날짜는 어디에도 저장되지 않습니다.</span></div>
+        <div class="mini"><b>🗺️ 17개 시·도 선택 (혜택 탭)</b><span>선택한 시·도 이름은 메모리에만 머물며, 검색 링크를 눌렀을 때만 검색어에 포함되어 외부 서비스로 전달됩니다.</span></div>
+        <div class="mini"><b>✅ 준비물 체크리스트 (준비 탭 · 24개)</b><span>체크 표시는 메모리에만 유지되며, 새로고침하면 초기화됩니다.</span></div>
+        <div class="mini"><b>🔢 주차 선택(1~40주) · 화면 언어</b><span>선택한 값은 기기에 저장되지 않습니다.</span></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-ko-3">
+      <h2 id="h-ko-3"><span class="num" aria-hidden="true">3</span><span>외부 서비스 연결 고지</span></h2>
+<p class="lead">앱은 직접 외부로 정보를 보내지 않지만, 아래 버튼을 누르면 기기의 전화 앱이나 브라우저가 열리며 해당 외부 서비스의 개인정보처리방침이 적용됩니다.</p>
+      <ul>
+        <li><b>전화 연결(<code>tel:</code>)</b> — 119, 129, 1577-1366(다누리콜), 1345, 1339, 1577-1000, 1566-3232. 버튼을 누르면 기기 전화 앱으로 연결되며, 앱은 통화 내용에 접근할 수 없습니다.</li>
+        <li><b>지도 검색</b> — 카카오맵·네이버지도를 고정 검색어(산부인과, 야간 소아과, 야간 산부인과, 응급실)로 엽니다. 앱은 위치를 수집·전송하지 않지만, 외부 지도 서비스가 자체적으로 브라우저 위치 권한을 요청할 수 있습니다.</li>
+        <li><b>지역 혜택 검색</b> — 혜택 탭에서 시·도를 선택한 뒤 검색·지도 링크를 누르면 선택한 시·도 이름(예: 서울특별시)이 검색어에 포함되어 네이버 검색·네이버지도로 전달됩니다. 정부24 행복출산 원스톱, 복지로, 아이사랑 링크는 해당 공식 사이트로 이동합니다.</li>
+        <li><b>공식 출처 링크</b> — 가이드 탭의 질병관리청 국가건강정보포털, NHS, WHO, CDC 링크를 누르면 해당 사이트가 열립니다.</li>
+        <li>각 외부 서비스에서의 정보 처리에는 그 서비스의 개인정보처리방침이 적용됩니다.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-ko-4">
+      <h2 id="h-ko-4"><span class="num" aria-hidden="true">4</span><span>음성 안내(TTS)</span></h2>
+<p class="lead">진료 카드의 🔊 듣기 기능은 기기(운영체제·브라우저)에 내장된 음성 합성(TTS) 엔진을 사용해 화면의 문장을 읽어 줍니다.</p>
+      <ul>
+        <li>별도의 음성 녹음이나 오디오 파일 저장을 하지 않습니다.</li>
+        <li>음성·문장을 서버로 전송하지 않으며, 마이크 권한을 사용하지 않습니다.</li>
+        <li>기기에 해당 언어의 음성 엔진이 없으면(특히 라오어) 재생되지 않고 안내 문구가 표시되며, 화면의 문장을 그대로 보여 줄 수 있습니다.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-ko-5">
+      <h2 id="h-ko-5"><span class="num" aria-hidden="true">5</span><span>오프라인 저장(웹 버전)</span></h2>
+<p class="lead">웹 버전은 오프라인에서도 열리도록 앱 화면과 그림 파일을 브라우저 캐시(서비스 워커)에 보관할 수 있습니다. 이는 앱 자체 파일이며 개인정보가 아니고, 어디로도 전송되지 않습니다.</p>
+    </section>
+    <section class="card" aria-labelledby="h-ko-6">
+      <h2 id="h-ko-6"><span class="num" aria-hidden="true">6</span><span>아동·청소년</span></h2>
+<p class="lead">한누리맘은 누구의 개인정보도 수집하지 않으므로, 만 14세 미만 아동의 개인정보도 수집하지 않습니다.</p>
+    </section>
+    <section class="card" aria-labelledby="h-ko-7">
+      <h2 id="h-ko-7"><span class="num" aria-hidden="true">7</span><span>의료·정보 이용 시 주의 (비진단)</span></h2>
+<p class="lead">한누리맘은 일반 참고 정보를 제공하는 도구이며, 의료기기나 진단·처방·치료·응급 서비스를 대신하지 않습니다.</p>
+      <ul>
+        <li>출혈, 심한 복통, 양수 파수, 태동 급감 등 응급 증상이 있으면 지체 없이 119에 전화하거나 응급실을 방문하세요.</li>
+        <li>진료 가능 여부와 운영 시간은 방문 전에 병원에 전화로 확인하세요.</li>
+        <li>진료 카드의 외국어 문장은 AI 번역 초안이므로 원어민·의료통역 검수가 필요하며, 중요한 의사소통은 의료진·통역의 확인을 받으세요.</li>
+        <li>혜택 금액·대상·체류자격 조건은 연도와 지자체별로 달라질 수 있으니 신청 전 복지로·관할 주민센터에서 확인하세요.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-ko-8">
+      <h2 id="h-ko-8"><span class="num" aria-hidden="true">8</span><span>보관·삭제</span></h2>
+<p class="lead">보관하는 개인정보가 없습니다. 기기에 남은 화면 상태를 지우려면 앱을 새로고침하거나 닫고, 웹 브라우저의 캐시·사이트 데이터를 삭제하면 됩니다.</p>
+    </section>
+    <section class="card" aria-labelledby="h-ko-9">
+      <h2 id="h-ko-9"><span class="num" aria-hidden="true">9</span><span>문의 및 변경 고지</span></h2>
+<p class="lead">개인정보 관련 문의는 <a href="mailto:ruin5600@gmail.com">ruin5600@gmail.com</a>으로 연락 주세요.</p>
+      <ul>
+        <li>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 게시합니다.</li>
+        <li>광고·계정·저장 기능처럼 이용자에게 중요한 변경이 생기면 앱 또는 스토어 등록정보를 통해 알립니다.</li>
+      </ul>
+    </section>
+  </div>
+  <div id="lang-en" lang="en" hidden>
+    <div class="summary" role="group">
+      <div class="stats"><div class="stat"><b>0</b><span>Collected</span></div><div class="stat"><b>0</b><span>Stored</span></div><div class="stat"><b>0</b><span>Sent</span></div><div class="stat"><b>0</b><span>Ads</span></div><div class="stat"><b>None</b><span>Login</span></div><div class="stat"><b>None</b><span>Payments</span></div></div>
+      <p>HanNuri Mom has no sign-up, no ads and no personal data collection. This policy is written from the features that actually run in the app.</p>
+    </div>
+    <section class="card" aria-labelledby="h-en-1">
+      <h2 id="h-en-1"><span class="num" aria-hidden="true">1</span><span>Personal data we collect, store or transmit — None</span></h2>
+<p class="lead">HanNuri Mom <b>does not collect, store or transmit any personal data.</b></p>
+      <ul>
+        <li><b>No account, login or sign-up</b> — we never ask for your name, phone number, email or date of birth.</li>
+        <li><b>No advertising SDK, analytics SDK or tracking</b> — the app shows no ads, gathers no usage statistics and does not track users.</li>
+        <li><b>No cookies or browser storage</b> — no cookies, <code>localStorage</code>, <code>sessionStorage</code> or <code>IndexedDB</code>.</li>
+        <li><b>No location</b> — the app does not request location permission and never collects or stores your location.</li>
+        <li><b>No device permissions</b> — no access to contacts, photos, camera, microphone, files or calendar.</li>
+        <li><b>No app server</b> — the week guide, doctor cards, benefits and prep content are all bundled inside the app, and the app sends no requests of its own to any server.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-en-2">
+      <h2 id="h-en-2"><span class="num" aria-hidden="true">2</span><span>Information processed only in your device's memory (RAM)</span></h2>
+<p class="lead">The features below use device memory only to show a result on screen. Nothing is saved on the device, and it disappears as soon as you close or refresh the app.</p>
+      <div class="grid2">
+        <div class="mini"><b>📅 Due date &amp; week calculator</b><span>The first day of your last period or your due date is used only to calculate today's week, D-day and due date on screen. The date you enter is not saved anywhere.</span></div>
+        <div class="mini"><b>🗺️ 17 regions/cities selector (Benefits tab)</b><span>The region you pick stays in memory only. It is included in a search query only when you tap a search link, which opens an external service.</span></div>
+        <div class="mini"><b>✅ Prep checklist (Prep tab · 24 items)</b><span>Checkmarks stay in memory only and reset when you refresh.</span></div>
+        <div class="mini"><b>🔢 Week selection (1–40) · screen language</b><span>Your choice is not saved on the device.</span></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-en-3">
+      <h2 id="h-en-3"><span class="num" aria-hidden="true">3</span><span>Notice about external services</span></h2>
+<p class="lead">The app does not send information anywhere by itself. When you tap the buttons below, your phone's dialer or browser opens, and that external service's own privacy policy applies.</p>
+      <ul>
+        <li><b>Phone calls (<code>tel:</code>)</b> — 119, 129, 1577-1366 (Danuri Call), 1345, 1339, 1577-1000, 1566-3232 open your phone's dialer. The app cannot access call content.</li>
+        <li><b>Map search</b> — KakaoMap and Naver Map open with fixed search terms (OB/GYN, night pediatrics, night OB/GYN, emergency room). The app does not collect or send your location, but the map service may ask your browser for location permission under its own policy.</li>
+        <li><b>Regional benefit search</b> — after you choose a region in the Benefits tab, tapping the search/map links includes the region name (e.g., Seoul) in the query sent to Naver Search / Naver Map. Government24, Bokjiro and I-sarang links open those official sites.</li>
+        <li><b>Official source links</b> — in the Guide tab, KDCA National Health Portal, NHS, WHO and CDC links open those sites.</li>
+        <li>Information handled by each external service is governed by that service's privacy policy.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-en-4">
+      <h2 id="h-en-4"><span class="num" aria-hidden="true">4</span><span>Voice guide (TTS)</span></h2>
+<p class="lead">The 🔊 listen button on doctor cards uses the speech synthesis (TTS) engine built into your device (operating system / browser) to read the sentence on screen aloud.</p>
+      <ul>
+        <li>No audio is recorded and no audio file is saved.</li>
+        <li>Your voice or text is not sent to a server, and the microphone is never used.</li>
+        <li>If your device has no voice for a language (especially Lao), playback does not start and a notice appears; you can show the sentence on screen instead.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-en-5">
+      <h2 id="h-en-5"><span class="num" aria-hidden="true">5</span><span>Offline cache (web version)</span></h2>
+<p class="lead">So that it opens offline, the web version may keep the app's own screens and image files in your browser cache (service worker). These are app files, not personal data, and are never sent anywhere.</p>
+    </section>
+    <section class="card" aria-labelledby="h-en-6">
+      <h2 id="h-en-6"><span class="num" aria-hidden="true">6</span><span>Children and youth</span></h2>
+<p class="lead">HanNuri Mom collects no one's personal data, and therefore collects no personal data from children under 14.</p>
+    </section>
+    <section class="card" aria-labelledby="h-en-7">
+      <h2 id="h-en-7"><span class="num" aria-hidden="true">7</span><span>Medical &amp; information notice (non-diagnostic)</span></h2>
+<p class="lead">HanNuri Mom is a general reference tool and is not a medical device; it does not replace diagnosis, prescription, treatment or emergency services.</p>
+      <ul>
+        <li>For bleeding, severe belly pain, water breaking, or a sharp drop in fetal movement, call 119 or go to an emergency room without delay.</li>
+        <li>Call the hospital before you visit to confirm whether they can see you and their opening hours.</li>
+        <li>Foreign-language sentences on the doctor cards are AI draft translations and need native-speaker / medical-interpreter review; for important communication, confirm with medical staff or an interpreter.</li>
+        <li>Benefit amounts, eligibility and residency conditions vary by year and local government; check Bokjiro or your local community center before applying.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-en-8">
+      <h2 id="h-en-8"><span class="num" aria-hidden="true">8</span><span>Retention &amp; deletion</span></h2>
+<p class="lead">We keep no personal data. To clear the screen state left on your device, refresh or close the app, or clear your browser's cache and site data.</p>
+    </section>
+    <section class="card" aria-labelledby="h-en-9">
+      <h2 id="h-en-9"><span class="num" aria-hidden="true">9</span><span>Contact &amp; changes</span></h2>
+<p class="lead">For privacy questions, email <a href="mailto:ruin5600@gmail.com">ruin5600@gmail.com</a>.</p>
+      <ul>
+        <li>If this policy changes, the new version will be posted on this page with a new effective date.</li>
+        <li>Important changes for users (such as ads, accounts or storage features) will be announced in the app or on the store listing.</li>
+      </ul>
+    </section>
+  </div>
+  <div id="lang-lo" lang="lo" hidden>
+    <div class="summary" role="group">
+      <div class="stats"><div class="stat"><b>0</b><span>ເກັບຂໍ້ມູນ</span></div><div class="stat"><b>0</b><span>ບັນທຶກ</span></div><div class="stat"><b>0</b><span>ສົ່ງຂໍ້ມູນ</span></div><div class="stat"><b>0</b><span>ໂຄສະນາ</span></div><div class="stat"><b>ບໍ່ມີ</b><span>ເຂົ້າສູ່ລະບົບ</span></div><div class="stat"><b>ບໍ່ມີ</b><span>ຈ່າຍເງິນ</span></div></div>
+      <p>HanNuri Mom ບໍ່ມີການສະໝັກສະມາຊິກ, ບໍ່ມີໂຄສະນາ ແລະ ບໍ່ເກັບຂໍ້ມູນສ່ວນຕົວ. ນະໂຍບາຍນີ້ຂຽນຕາມຟັງຊັນທີ່ໃຊ້ໄດ້ຈິງໃນແອັບ.</p>
+    </div>
+    <section class="card" aria-labelledby="h-lo-1">
+      <h2 id="h-lo-1"><span class="num" aria-hidden="true">1</span><span>ຂໍ້ມູນສ່ວນຕົວທີ່ເກັບ, ບັນທຶກ ຫຼື ສົ່ງ — ບໍ່ມີ</span></h2>
+<p class="lead">HanNuri Mom <b>ບໍ່ເກັບ, ບໍ່ບັນທຶກ ແລະ ບໍ່ສົ່ງຂໍ້ມູນສ່ວນຕົວໃດໆ.</b></p>
+      <ul>
+        <li><b>ບໍ່ມີບັນຊີ · ບໍ່ມີການເຂົ້າສູ່ລະບົບ · ບໍ່ມີການສະໝັກສະມາຊິກ</b> — ບໍ່ຂໍຊື່, ເບີໂທ, ອີເມວ ຫຼື ວັນເກີດ.</li>
+        <li><b>ບໍ່ມີ SDK ໂຄສະນາ · SDK ວິເຄາະ · ການຕິດຕາມ</b> — ບໍ່ມີໂຄສະນາ, ບໍ່ເກັບສະຖິຕິການໃຊ້ ແລະ ບໍ່ຕິດຕາມຜູ້ໃຊ້.</li>
+        <li><b>ບໍ່ໃຊ້ຄຸກກີ້ ຫຼື ບ່ອນບັນທຶກ</b> — ບໍ່ໃຊ້ cookie, <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>.</li>
+        <li><b>ບໍ່ມີຕຳແໜ່ງ</b> — ບໍ່ຂໍສິດຕຳແໜ່ງ ແລະ ບໍ່ເກັບ ຫຼື ສົ່ງຕຳແໜ່ງ.</li>
+        <li><b>ບໍ່ຂໍສິດອຸປະກອນ</b> — ບໍ່ເຂົ້າເຖິງສະບັບຕິດຕໍ່, ຮູບພາບ, ກ້ອງ, ໄມໂຄຣໂຟນ, ໄຟລ໌ ຫຼື ປະຕິທິນ.</li>
+        <li><b>ບໍ່ມີເຊີເວີຂອງແອັບ</b> — ຄູ່ມືອາທິດ, ບັດແປພາສາ, ສິດປະໂຫຍດ ແລະ ການກະກຽມ ຢູ່ໃນແອັບທັງໝົດ, ແອັບບໍ່ສົ່ງຄຳຂໍໄປຫາເຊີເວີພາຍນອກເອງ.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-lo-2">
+      <h2 id="h-lo-2"><span class="num" aria-hidden="true">2</span><span>ຂໍ້ມູນທີ່ປະມວນຜົນຢູ່ໃນໜ່ວຍຄວາມຈຳ (RAM) ຂອງອຸປະກອນເທົ່ານັ້ນ</span></h2>
+<p class="lead">ຟັງຊັນລຸ່ມນີ້ໃຊ້ໜ່ວຍຄວາມຈຳພຽງເພື່ອສະແດງຜົນຢູ່ໜ້າຈໍ ແລະ ບໍ່ບັນທຶກໃນອຸປະກອນ. ປິດ ຫຼື ໂຫຼດໃໝ່ແອັບແລ້ວຈະຫາຍໄປທັນທີ.</p>
+      <div class="grid2">
+        <div class="mini"><b>📅 ເຄື່ອງຄິດເລກກຳນົດຄອດ ແລະ ອາທິດ</b><span>ມື້ທຳອິດຂອງປະຈຳເດືອນ ຫຼື ກຳນົດຄອດ ໃຊ້ພຽງເພື່ອຄິດໄລ່ອາທິດມື້ນີ້, D-day ແລະ ກຳນົດຄອດ ສະແດງເທິງໜ້າຈໍເທົ່ານັ້ນ. ບໍ່ບັນທຶກວັນທີທີ່ໃສ່ໄວ້ບ່ອນໃດ.</span></div>
+        <div class="mini"><b>🗺️ ເລືອກ 17 ແຂວງ/ນະຄອນ (ແຖບສິດປະໂຫຍດ)</b><span>ຊື່ແຂວງທີ່ເລືອກຢູ່ໃນໜ່ວຍຄວາມຈຳເທົ່ານັ້ນ ແລະ ຈະຖືກສົ່ງໄປພາຍນອກພຽງເມື່ອກົດລິ້ງຄົ້ນຫາ.</span></div>
+        <div class="mini"><b>✅ ລາຍການກະກຽມ (ແຖບກະກຽມ · 24 ລາຍການ)</b><span>ເຄື່ອງໝາຍຕິກຢູ່ໃນໜ່ວຍຄວາມຈຳເທົ່ານັ້ນ ແລະ ຈະຣີເຊັດເມື່ອໂຫຼດໃໝ່.</span></div>
+        <div class="mini"><b>🔢 ເລືອກອາທິດ (1–40) · ພາສາໜ້າຈໍ</b><span>ຄ່າທີ່ເລືອກບໍ່ຖືກບັນທຶກໃນອຸປະກອນ.</span></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-lo-3">
+      <h2 id="h-lo-3"><span class="num" aria-hidden="true">3</span><span>ແຈ້ງເຕືອນການເຊື່ອມຕໍ່ບໍລິການພາຍນອກ</span></h2>
+<p class="lead">ແອັບບໍ່ສົ່ງຂໍ້ມູນອອກໄປພາຍນອກເອງ, ແຕ່ເມື່ອກົດປຸ່ມລຸ່ມນີ້ ແອັບໂທລະສັບ ຫຼື ບຣາວເຊີຈະເປີດຂຶ້ນ ແລະ ໃຊ້ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງບໍລິການນັ້ນ.</p>
+      <ul>
+        <li><b>ໂທລະສັບ (<code>tel:</code>)</b> — 119, 129, 1577-1366 (ດານຸຣີໂຄລ), 1345, 1339, 1577-1000, 1566-3232. ເມື່ອກົດຈະເປີດແອັບໂທລະສັບ, ແອັບບໍ່ສາມາດເຂົ້າເຖິງເນື້ອຫາການໂທໄດ້.</li>
+        <li><b>ຄົ້ນຫາແຜນທີ່</b> — KakaoMap ແລະ Naver Map ເປີດດ້ວຍຄຳຄົ້ນຫາຄົງທີ່ (ສູຕິ-ນາລີ, ກາງຄືນ: ເດັກ, ກາງຄືນ: ສູຕິ-ນາລີ, ຫ້ອງສຸກເສີນ). ແອັບບໍ່ເກັບ ຫຼື ສົ່ງຕຳແໜ່ງ, ແຕ່ບໍລິການແຜນທີ່ອາດຂໍສິດຕຳແໜ່ງຈາກບຣາວເຊີເອງ.</li>
+        <li><b>ຄົ້ນຫາສິດປະໂຫຍດຕາມແຂວງ</b> — ຫຼັງເລືອກແຂວງໃນແຖບສິດປະໂຫຍດ ແລ້ວກົດລິ້ງຄົ້ນຫາ/ແຜນທີ່, ຊື່ແຂວງ (ເຊັ່ນ ໂຊອຸນ) ຈະຢູ່ໃນຄຳຄົ້ນຫາທີ່ສົ່ງໄປ Naver Search / Naver Map. ລິ້ງ Government24, ບົກຈີໂຣ, ອາຍຊາຣັງ ຈະເປີດເວັບທາງການ.</li>
+        <li><b>ລິ້ງແຫຼ່ງຂໍ້ມູນທາງການ</b> — ໃນແຖບຄູ່ມື, ລິ້ງ KDCA, NHS, WHO, CDC ຈະເປີດເວັບນັ້ນ.</li>
+        <li>ການຈັດການຂໍ້ມູນໃນແຕ່ລະບໍລິການພາຍນອກ ເປັນໄປຕາມນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງບໍລິການນັ້ນ.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-lo-4">
+      <h2 id="h-lo-4"><span class="num" aria-hidden="true">4</span><span>ການອ່ານສຽງ (TTS)</span></h2>
+<p class="lead">ປຸ່ມ 🔊 ຟັງ ໃນບັດແປພາສາ ໃຊ້ເຄື່ອງອ່ານສຽງ (TTS) ທີ່ມີໃນອຸປະກອນ (ລະບົບປະຕິບັດການ/ບຣາວເຊີ) ເພື່ອອ່ານປະໂຫຍກເທິງໜ້າຈໍ.</p>
+      <ul>
+        <li>ບໍ່ມີການອັດສຽງ ແລະ ບໍ່ບັນທຶກໄຟລ໌ສຽງ.</li>
+        <li>ບໍ່ສົ່ງສຽງ ຫຼື ຂໍ້ຄວາມໄປຫາເຊີເວີ ແລະ ບໍ່ໃຊ້ໄມໂຄຣໂຟນ.</li>
+        <li>ຖ້າອຸປະກອນບໍ່ມີສຽງພາສານັ້ນ (ໂດຍສະເພາະພາສາລາວ) ຈະບໍ່ມີສຽງ ແລະ ມີຂໍ້ຄວາມແຈ້ງເຕືອນ; ສາມາດສະແດງປະໂຫຍກເທິງໜ້າຈໍໄດ້.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-lo-5">
+      <h2 id="h-lo-5"><span class="num" aria-hidden="true">5</span><span>ການເກັບໄວ້ໃຊ້ແບບອອບລາຍ (ເວັບ)</span></h2>
+<p class="lead">ເວີຊັນເວັບອາດເກັບໜ້າຈໍ ແລະ ຮູບພາບຂອງແອັບໄວ້ໃນ cache ຂອງບຣາວເຊີ (service worker) ເພື່ອໃຫ້ເປີດໄດ້ແບບອອບລາຍ. ນີ້ແມ່ນໄຟລ໌ຂອງແອັບເອງ, ບໍ່ແມ່ນຂໍ້ມູນສ່ວນຕົວ ແລະ ບໍ່ຖືກສົ່ງໄປບ່ອນໃດ.</p>
+    </section>
+    <section class="card" aria-labelledby="h-lo-6">
+      <h2 id="h-lo-6"><span class="num" aria-hidden="true">6</span><span>ເດັກນ້ອຍ ແລະ ໄວໜຸ່ມ</span></h2>
+<p class="lead">HanNuri Mom ບໍ່ເກັບຂໍ້ມູນສ່ວນຕົວຂອງໃຜເລີຍ ຈຶ່ງບໍ່ເກັບຂໍ້ມູນຂອງເດັກອາຍຸຕ່ຳກວ່າ 14 ປີເຊັ່ນກັນ.</p>
+    </section>
+    <section class="card" aria-labelledby="h-lo-7">
+      <h2 id="h-lo-7"><span class="num" aria-hidden="true">7</span><span>ຂໍ້ຄວນລະວັງດ້ານການແພດ (ບໍ່ແມ່ນການວິນິດໄສ)</span></h2>
+<p class="lead">HanNuri Mom ເປັນເຄື່ອງມືຂໍ້ມູນອ້າງອີງທົ່ວໄປ, ບໍ່ແມ່ນອຸປະກອນການແພດ ແລະ ບໍ່ສາມາດແທນການວິນິດໄສ, ໃບສັ່ງຢາ, ການປິ່ນປົວ ຫຼື ບໍລິການສຸກເສີນ.</p>
+      <ul>
+        <li>ຖ້າມີເລືອດອອກ, ເຈັບທ້ອງໜັກ, ນ້ຳຄ່ຳແຕກ ຫຼື ລູກດິ້ນໜ້ອຍລົງຫຼາຍ, ໃຫ້ໂທ 119 ຫຼື ໄປຫ້ອງສຸກເສີນທັນທີ.</li>
+        <li>ກະລຸນາໂທຖາມໂຮງໝໍກ່ອນໄປ ເພື່ອຢືນຢັນການຮັບຕົວ ແລະ ເວລາເປີດບໍລິການ.</li>
+        <li>ປະໂຫຍກພາສາຕ່າງປະເທດໃນບັດແປພາສາ ເປັນສະບັບແປ AI ຈຶ່ງຕ້ອງມີການກວດຈາກເຈົ້າພາສາ/ລ່າມການແພດ; ການສື່ສານທີ່ສຳຄັນ ຄວນຢືນຢັນກັບທີມແພດ ຫຼື ລ່າມ.</li>
+        <li>ຈຳນວນເງິນ, ເງື່ອນໄຂ ແລະ ສິດທິພັກອາໄສ ຂອງສິດປະໂຫຍດ ອາດແຕກຕ່າງຕາມປີ ແລະ ທ້ອງຖິ່ນ; ກະລຸນາກວດບົກຈີໂຣ ຫຼື ຫ້ອງການເຂດປົກຄອງກ່ອນສະໝັກ.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-lo-8">
+      <h2 id="h-lo-8"><span class="num" aria-hidden="true">8</span><span>ການເກັບຮັກສາ ແລະ ການລຶບ</span></h2>
+<p class="lead">ບໍ່ມີຂໍ້ມູນສ່ວນຕົວທີ່ເກັບຮັກສາໄວ້. ເພື່ອລຶບສະພາບໜ້າຈໍທີ່ຍັງຢູ່ໃນອຸປະກອນ, ໃຫ້ໂຫຼດໃໝ່ ຫຼື ປິດແອັບ, ຫຼື ລຶບ cache ແລະ ຂໍ້ມູນເວັບໃນບຣາວເຊີ.</p>
+    </section>
+    <section class="card" aria-labelledby="h-lo-9">
+      <h2 id="h-lo-9"><span class="num" aria-hidden="true">9</span><span>ການຕິດຕໍ່ ແລະ ການປ່ຽນແປງ</span></h2>
+<p class="lead">ສອບຖາມເລື່ອງຄວາມເປັນສ່ວນຕົວ ຕິດຕໍ່ <a href="mailto:ruin5600@gmail.com">ruin5600@gmail.com</a>.</p>
+      <ul>
+        <li>ຖ້ານະໂຍບາຍນີ້ປ່ຽນແປງ ຈະປະກາດໃນໜ້ານີ້ພ້ອມມື້ມີຜົນໃໝ່.</li>
+        <li>ການປ່ຽນແປງທີ່ສຳຄັນ (ເຊັ່ນ ໂຄສະນາ, ບັນຊີ, ການບັນທຶກ) ຈະແຈ້ງໃນແອັບ ຫຼື ໜ້າແອັບໃນສະຕອນ.</li>
+      </ul>
+    </section>
+  </div>
+  <div id="lang-th" lang="th" hidden>
+    <div class="summary" role="group">
+      <div class="stats"><div class="stat"><b>0</b><span>เก็บข้อมูล</span></div><div class="stat"><b>0</b><span>บันทึก</span></div><div class="stat"><b>0</b><span>ส่งข้อมูล</span></div><div class="stat"><b>0</b><span>โฆษณา</span></div><div class="stat"><b>ไม่มี</b><span>เข้าสู่ระบบ</span></div><div class="stat"><b>ไม่มี</b><span>ชำระเงิน</span></div></div>
+      <p>HanNuri Mom ไม่มีการสมัครสมาชิก ไม่มีโฆษณา และไม่เก็บข้อมูลส่วนบุคคล นโยบายนี้อ้างอิงจากฟังก์ชันที่ใช้งานได้จริงในแอป</p>
+    </div>
+    <section class="card" aria-labelledby="h-th-1">
+      <h2 id="h-th-1"><span class="num" aria-hidden="true">1</span><span>ข้อมูลส่วนบุคคลที่เก็บ เก็บรักษา หรือส่ง — ไม่มี</span></h2>
+<p class="lead">HanNuri Mom <b>ไม่เก็บ ไม่บันทึก และไม่ส่งข้อมูลส่วนบุคคลใด ๆ</b></p>
+      <ul>
+        <li><b>ไม่มีบัญชี · ไม่มีการเข้าสู่ระบบ · ไม่มีการสมัครสมาชิก</b> — ไม่ขอชื่อ หมายเลขโทรศัพท์ อีเมล หรือวันเกิด</li>
+        <li><b>ไม่มี SDK โฆษณา · SDK วิเคราะห์ · การติดตาม</b> — ไม่มีโฆษณา ไม่เก็บสถิติการใช้งาน และไม่ติดตามผู้ใช้</li>
+        <li><b>ไม่ใช้คุกกี้หรือที่จัดเก็บข้อมูล</b> — ไม่ใช้ cookie, <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code></li>
+        <li><b>ไม่มีตำแหน่งที่ตั้ง</b> — ไม่ขอสิทธิ์ตำแหน่ง และไม่เก็บหรือส่งตำแหน่ง</li>
+        <li><b>ไม่ขอสิทธิ์อุปกรณ์</b> — ไม่เข้าถึงรายชื่อผู้ติดต่อ รูปภาพ กล้อง ไมโครโฟน ไฟล์ หรือปฏิทิน</li>
+        <li><b>ไม่มีเซิร์ฟเวอร์ของแอป</b> — คู่มือรายสัปดาห์ การ์ดแปลภาษา สิทธิประโยชน์ และการเตรียมตัวอยู่ในแอปทั้งหมด แอปไม่ส่งคำขอไปยังเซิร์ฟเวอร์ภายนอกเอง</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-th-2">
+      <h2 id="h-th-2"><span class="num" aria-hidden="true">2</span><span>ข้อมูลที่ประมวลผลในหน่วยความจำ (RAM) ของอุปกรณ์เท่านั้น</span></h2>
+<p class="lead">ฟังก์ชันด้านล่างใช้หน่วยความจำเพียงเพื่อแสดงผลบนหน้าจอ ไม่บันทึกในอุปกรณ์ และจะหายไปทันทีเมื่อปิดหรือรีเฟรชแอป</p>
+      <div class="grid2">
+        <div class="mini"><b>📅 เครื่องคำนวณกำหนดคลอดและสัปดาห์</b><span>วันแรกของประจำเดือนครั้งสุดท้ายหรือกำหนดคลอด ใช้เพียงคำนวณสัปดาห์วันนี้ D-day และกำหนดคลอดบนหน้าจอ วันวันที่กรอกไม่ถูกบันทึกที่ใด</span></div>
+        <div class="mini"><b>🗺️ เลือก 17 จังหวัด/เมือง (แท็บสิทธิประโยชน์)</b><span>ชื่อจังหวัดที่เลือกอยู่ในหน่วยความจำเท่านั้น และจะถูกส่งออกไปเมื่อกดลิงก์ค้นหาเท่านั้น</span></div>
+        <div class="mini"><b>✅ รายการเตรียมของ (แท็บเตรียม · 24 รายการ)</b><span>เครื่องหมายถูกอยู่ในหน่วยความจำเท่านั้น และจะรีเซ็ตเมื่อรีเฟรช</span></div>
+        <div class="mini"><b>🔢 เลือกสัปดาห์ (1–40) · ภาษาของหน้าจอ</b><span>ค่าที่เลือกไม่ถูกบันทึกในอุปกรณ์</span></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-th-3">
+      <h2 id="h-th-3"><span class="num" aria-hidden="true">3</span><span>ประกาศเกี่ยวกับบริการภายนอก</span></h2>
+<p class="lead">แอปไม่ส่งข้อมูลออกไปเอง แต่เมื่อกดปุ่มด้านล่าง แอปโทรศัพท์หรือเบราว์เซอร์จะเปิดขึ้น และนโยบายความเป็นส่วนตัวของบริการภายนอกนั้นจะมีผล</p>
+      <ul>
+        <li><b>โทรออก (<code>tel:</code>)</b> — 119, 129, 1577-1366 (ดานูรีคอล), 1345, 1339, 1577-1000, 1566-3232 เมื่อกดจะเปิดแอปโทรศัพท์ แอปไม่สามารถเข้าถึงเนื้อหาการสนทนาได้</li>
+        <li><b>ค้นหาแผนที่</b> — KakaoMap และ Naver Map เปิดด้วยคำค้นคงที่ (สูติ-นรีเวช, กลางคืน: กุมารเวช, กลางคืน: สูติ-นรีเวช, ห้องฉุกเฉิน) แอปไม่เก็บหรือส่งตำแหน่ง แต่บริการแผนที่อาจขอสิทธิ์ตำแหน่งจากเบราว์เซอร์เอง</li>
+        <li><b>ค้นหาสิทธิประโยชน์ตามจังหวัด</b> — หลังเลือกจังหวัดในแท็บสิทธิประโยชน์ แล้วกดลิงก์ค้นหา/แผนที่ ชื่อจังหวัด (เช่น โซล) จะอยู่ในคำค้นที่ส่งไปยัง Naver Search / Naver Map ลิงก์ Government24, Bokjiro และ I-sarang จะเปิดเว็บทางการ</li>
+        <li><b>ลิงก์แหล่งข้อมูลทางการ</b> — ในแท็บคู่มือ ลิงก์ KDCA, NHS, WHO, CDC จะเปิดเว็บนั้น</li>
+        <li>การจัดการข้อมูลในบริการภายนอกแต่ละแห่งเป็นไปตามนโยบายความเป็นส่วนตัวของบริการนั้น</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-th-4">
+      <h2 id="h-th-4"><span class="num" aria-hidden="true">4</span><span>การอ่านออกเสียง (TTS)</span></h2>
+<p class="lead">ปุ่ม 🔊 ฟัง ในการ์ดแปลภาษาใช้เครื่องอ่านออกเสียง (TTS) ที่มีในอุปกรณ์ (ระบบปฏิบัติการ/เบราว์เซอร์) เพื่ออ่านประโยคบนหน้าจอ</p>
+      <ul>
+        <li>ไม่มีการบันทึกเสียงและไม่บันทึกไฟล์เสียง</li>
+        <li>ไม่ส่งเสียงหรือข้อความไปยังเซิร์ฟเวอร์ และไม่ใช้ไมโครโฟน</li>
+        <li>หากอุปกรณ์ไม่มีเสียงของภาษานั้น (โดยเฉพาะภาษาลาว) จะไม่มีการเล่นเสียงและมีข้อความแจ้งเตือน สามารถแสดงประโยคบนหน้าจอได้</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-th-5">
+      <h2 id="h-th-5"><span class="num" aria-hidden="true">5</span><span>แคชออฟไลน์ (เวอร์ชันเว็บ)</span></h2>
+<p class="lead">เวอร์ชันเว็บอาจเก็บหน้าจอและไฟล์ภาพของแอปไว้ในแคชของเบราว์เซอร์ (service worker) เพื่อให้เปิดได้แบบออฟไลน์ ไฟล์เหล่านี้เป็นไฟล์ของแอปเอง ไม่ใช่ข้อมูลส่วนบุคคล และไม่ถูกส่งไปที่ใด</p>
+    </section>
+    <section class="card" aria-labelledby="h-th-6">
+      <h2 id="h-th-6"><span class="num" aria-hidden="true">6</span><span>เด็กและเยาวชน</span></h2>
+<p class="lead">HanNuri Mom ไม่เก็บข้อมูลส่วนบุคคลของผู้ใด จึงไม่เก็บข้อมูลส่วนบุคคลของเด็กอายุต่ำกว่า 14 ปีเช่นกัน</p>
+    </section>
+    <section class="card" aria-labelledby="h-th-7">
+      <h2 id="h-th-7"><span class="num" aria-hidden="true">7</span><span>ข้อควรระวังทางการแพทย์ (ไม่ใช่การวินิจฉัย)</span></h2>
+<p class="lead">HanNuri Mom เป็นเครื่องมือข้อมูลอ้างอิงทั่วไป ไม่ใช่อุปกรณ์การแพทย์ และไม่สามารถแทนการวินิจฉัย ใบสั่งยา การรักษา หรือบริการฉุกเฉินได้</p>
+      <ul>
+        <li>หากมีเลือดออก ปวดท้องรุนแรง น้ำเดิน หรือลูกดิ้นน้อยลงมาก ให้โทร 119 หรือไปห้องฉุกเฉินทันที</li>
+        <li>โปรดโทรถามโรงพยาบาลก่อนไป เพื่อยืนยันการรับรักษาและเวลาเปิดบริการ</li>
+        <li>ประโยคภาษาต่างประเทศในการ์ดแปลภาษาเป็นฉบับแปล AI จึงต้องมีการตรวจจากเจ้าของภาษา/ล่ามการแพทย์ การสื่อสารสำคัญควรยืนยันกับทีมแพทย์หรือล่าม</li>
+        <li>จำนวนเงิน เงื่อนไข และสิทธิการพำนักของสิทธิประโยชน์อาจแตกต่างตามปีและท้องถิ่น โปรดตรวจสอบที่ Bokjiro หรือสำนักงานเขตก่อนสมัคร</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-th-8">
+      <h2 id="h-th-8"><span class="num" aria-hidden="true">8</span><span>การเก็บรักษาและการลบ</span></h2>
+<p class="lead">ไม่มีข้อมูลส่วนบุคคลที่เก็บรักษาไว้ หากต้องการล้างสถานะหน้าจอที่เหลือในอุปกรณ์ ให้รีเฟรชหรือปิดแอป หรือล้างแคชและข้อมูลเว็บในเบราว์เซอร์</p>
+    </section>
+    <section class="card" aria-labelledby="h-th-9">
+      <h2 id="h-th-9"><span class="num" aria-hidden="true">9</span><span>การติดต่อและการเปลี่ยนแปลง</span></h2>
+<p class="lead">สอบถามเรื่องความเป็นส่วนตัวได้ที่ <a href="mailto:ruin5600@gmail.com">ruin5600@gmail.com</a></p>
+      <ul>
+        <li>หากนโยบายนี้เปลี่ยนแปลง จะประกาศในหน้านี้พร้อมวันที่มีผลใหม่</li>
+        <li>การเปลี่ยนแปลงที่สำคัญต่อผู้ใช้ (เช่น โฆษณา บัญชี หรือการบันทึกข้อมูล) จะแจ้งในแอปหรือหน้าแอปในสโตร์</li>
+      </ul>
+    </section>
+  </div>
+  <div id="lang-vi" lang="vi" hidden>
+    <div class="summary" role="group">
+      <div class="stats"><div class="stat"><b>0</b><span>Thu thập</span></div><div class="stat"><b>0</b><span>Lưu trữ</span></div><div class="stat"><b>0</b><span>Truyền đi</span></div><div class="stat"><b>0</b><span>Quảng cáo</span></div><div class="stat"><b>Không</b><span>Đăng nhập</span></div><div class="stat"><b>Không</b><span>Thanh toán</span></div></div>
+      <p>HanNuri Mom không có đăng ký thành viên, không quảng cáo và không thu thập dữ liệu cá nhân. Chính sách này dựa trên các tính năng thực sự hoạt động trong ứng dụng.</p>
+    </div>
+    <section class="card" aria-labelledby="h-vi-1">
+      <h2 id="h-vi-1"><span class="num" aria-hidden="true">1</span><span>Thông tin cá nhân được thu thập, lưu trữ hoặc truyền — Không có</span></h2>
+<p class="lead">HanNuri Mom <b>không thu thập, không lưu trữ và không truyền bất kỳ dữ liệu cá nhân nào.</b></p>
+      <ul>
+        <li><b>Không có tài khoản, không đăng nhập, không đăng ký</b> — không hỏi tên, số điện thoại, email hay ngày sinh.</li>
+        <li><b>Không có SDK quảng cáo, SDK phân tích hay theo dõi</b> — không hiển thị quảng cáo, không thu thập thống kê sử dụng và không theo dõi người dùng.</li>
+        <li><b>Không dùng cookie hay bộ nhớ trình duyệt</b> — không dùng cookie, <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>.</li>
+        <li><b>Không có vị trí</b> — không xin quyền vị trí và không thu thập hay lưu vị trí.</li>
+        <li><b>Không xin quyền thiết bị</b> — không truy cập danh bạ, ảnh, camera, micro, tệp hay lịch.</li>
+        <li><b>Không có máy chủ của ứng dụng</b> — nội dung hướng dẫn theo tuần, thẻ dịch, phúc lợi và chuẩn bị đều nằm sẵn trong ứng dụng; ứng dụng không tự gửi yêu cầu tới máy chủ bên ngoài.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-vi-2">
+      <h2 id="h-vi-2"><span class="num" aria-hidden="true">2</span><span>Thông tin chỉ được xử lý trong bộ nhớ (RAM) của thiết bị</span></h2>
+<p class="lead">Các tính năng dưới đây chỉ dùng bộ nhớ của thiết bị để hiển thị kết quả trên màn hình. Không có gì được lưu trên thiết bị, và sẽ biến mất ngay khi đóng hoặc tải lại ứng dụng.</p>
+      <div class="grid2">
+        <div class="mini"><b>📅 Máy tính tuần thai &amp; ngày dự sinh</b><span>Ngày đầu kỳ kinh cuối hoặc ngày dự sinh chỉ dùng để tính tuần hiện tại, D-day và ngày dự sinh trên màn hình. Ngày bạn nhập không được lưu ở đâu cả.</span></div>
+        <div class="mini"><b>🗺️ Chọn 17 tỉnh/thành (tab Phúc lợi)</b><span>Tên tỉnh/thành được chọn chỉ nằm trong bộ nhớ, và chỉ được đưa vào từ khóa tìm kiếm khi bạn bấm vào liên kết tìm kiếm.</span></div>
+        <div class="mini"><b>✅ Danh sách đồ cần chuẩn bị (tab Chuẩn bị · 24 mục)</b><span>Dấu tích chỉ được giữ trong bộ nhớ và sẽ đặt lại khi tải lại.</span></div>
+        <div class="mini"><b>🔢 Chọn tuần (1–40) · ngôn ngữ màn hình</b><span>Giá trị đã chọn không được lưu trên thiết bị.</span></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-vi-3">
+      <h2 id="h-vi-3"><span class="num" aria-hidden="true">3</span><span>Thông báo về các dịch vụ bên ngoài</span></h2>
+<p class="lead">Ứng dụng không tự gửi thông tin ra ngoài. Khi bạn bấm các nút dưới đây, ứng dụng điện thoại hoặc trình duyệt sẽ mở ra và chính sách quyền riêng tư của dịch vụ bên ngoài đó sẽ được áp dụng.</p>
+      <ul>
+        <li><b>Gọi điện (<code>tel:</code>)</b> — 119, 129, 1577-1366 (Danuri Call), 1345, 1339, 1577-1000, 1566-3232 mở ứng dụng điện thoại của bạn. Ứng dụng không thể truy cập nội dung cuộc gọi.</li>
+        <li><b>Tìm kiếm bản đồ</b> — KakaoMap và Naver Map mở với từ khóa cố định (sản-phụ khoa, cấp cứu ban đêm: nhi khoa, cấp cứu ban đêm: sản-phụ khoa, phòng cấp cứu). Ứng dụng không thu thập hay gửi vị trí, nhưng dịch vụ bản đồ có thể tự xin quyền vị trí từ trình duyệt.</li>
+        <li><b>Tìm phúc lợi theo khu vực</b> — sau khi chọn tỉnh/thành ở tab Phúc lợi, khi bấm liên kết tìm kiếm/bản đồ, tên tỉnh/thành (ví dụ Seoul) sẽ nằm trong từ khóa gửi tới Naver Search / Naver Map. Các liên kết Government24, Bokjiro và I-sarang mở trang chính thức tương ứng.</li>
+        <li><b>Liên kết nguồn chính thức</b> — ở tab Hướng dẫn, các liên kết KDCA, NHS, WHO, CDC mở trang tương ứng.</li>
+        <li>Việc xử lý thông tin tại mỗi dịch vụ bên ngoài tuân theo chính sách quyền riêng tư của dịch vụ đó.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-vi-4">
+      <h2 id="h-vi-4"><span class="num" aria-hidden="true">4</span><span>Hướng dẫn bằng giọng nói (TTS)</span></h2>
+<p class="lead">Nút 🔊 nghe trên thẻ dịch dùng công cụ chuyển văn bản thành giọng nói (TTS) có sẵn trong thiết bị (hệ điều hành/trình duyệt) để đọc câu trên màn hình.</p>
+      <ul>
+        <li>Không ghi âm và không lưu tệp âm thanh.</li>
+        <li>Không gửi giọng nói hay văn bản tới máy chủ và không dùng micro.</li>
+        <li>Nếu thiết bị không có giọng của ngôn ngữ đó (đặc biệt tiếng Lào), ứng dụng sẽ không phát được và hiện thông báo; bạn có thể cho xem câu trên màn hình.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-vi-5">
+      <h2 id="h-vi-5"><span class="num" aria-hidden="true">5</span><span>Lưu ngoại tuyến (phiên bản web)</span></h2>
+<p class="lead">Để mở được khi ngoại tuyến, phiên bản web có thể lưu màn hình và tệp hình ảnh của ứng dụng vào bộ nhớ đệm trình duyệt (service worker). Đây là tệp của chính ứng dụng, không phải dữ liệu cá nhân và không được gửi đi đâu.</p>
+    </section>
+    <section class="card" aria-labelledby="h-vi-6">
+      <h2 id="h-vi-6"><span class="num" aria-hidden="true">6</span><span>Trẻ em và thanh thiếu niên</span></h2>
+<p class="lead">HanNuri Mom không thu thập dữ liệu cá nhân của bất kỳ ai, vì vậy cũng không thu thập dữ liệu cá nhân của trẻ dưới 14 tuổi.</p>
+    </section>
+    <section class="card" aria-labelledby="h-vi-7">
+      <h2 id="h-vi-7"><span class="num" aria-hidden="true">7</span><span>Lưu ý y tế (không chẩn đoán)</span></h2>
+<p class="lead">HanNuri Mom là công cụ thông tin tham khảo chung, không phải thiết bị y tế và không thay thế chẩn đoán, đơn thuốc, điều trị hay dịch vụ cấp cứu.</p>
+      <ul>
+        <li>Nếu ra máu, đau bụng dữ dội, vỡ ối hoặc thai cử động giảm nhiều, hãy gọi 119 hoặc đến phòng cấp cứu ngay.</li>
+        <li>Hãy gọi điện cho bệnh viện trước khi đến để xác nhận khả năng tiếp nhận và giờ làm việc.</li>
+        <li>Câu tiếng nước ngoài trên thẻ dịch là bản dịch nháp của AI, cần người bản ngữ/phiên dịch y tế kiểm tra; với nội dung quan trọng, hãy xác nhận với nhân viên y tế hoặc phiên dịch.</li>
+        <li>Số tiền, đối tượng và điều kiện cư trú của phúc lợi có thể khác theo năm và địa phương; hãy kiểm tra Bokjiro hoặc trung tâm hành chính địa phương trước khi đăng ký.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-vi-8">
+      <h2 id="h-vi-8"><span class="num" aria-hidden="true">8</span><span>Lưu trữ và xóa</span></h2>
+<p class="lead">Chúng tôi không lưu giữ dữ liệu cá nhân nào. Để xóa trạng thái màn hình còn lại trên thiết bị, hãy tải lại hoặc đóng ứng dụng, hoặc xóa bộ nhớ đệm và dữ liệu trang web trong trình duyệt.</p>
+    </section>
+    <section class="card" aria-labelledby="h-vi-9">
+      <h2 id="h-vi-9"><span class="num" aria-hidden="true">9</span><span>Liên hệ và thay đổi</span></h2>
+<p class="lead">Mọi câu hỏi về quyền riêng tư, vui lòng gửi tới <a href="mailto:ruin5600@gmail.com">ruin5600@gmail.com</a>.</p>
+      <ul>
+        <li>Nếu chính sách này thay đổi, phiên bản mới sẽ được đăng trên trang này kèm ngày hiệu lực mới.</li>
+        <li>Các thay đổi quan trọng với người dùng (như quảng cáo, tài khoản hoặc tính năng lưu trữ) sẽ được thông báo trong ứng dụng hoặc trên trang ứng dụng ở cửa hàng.</li>
+      </ul>
+    </section>
+  </div>
+  </main>
+  <footer>
+    <span id="footerText">이 방침은 한누리맘 (HanNuri Mom) 앱과 웹 버전에 적용됩니다.</span><br>
+    <span>한누리맘 (HanNuri Mom)</span><span class="dot">·</span><span>2027-01-01</span><span class="dot">·</span><span>v1.0</span><span class="dot">·</span><span><a href="mailto:ruin5600@gmail.com">ruin5600@gmail.com</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+  var LANGS = ['ko','en','lo','th','vi'];
+  var META = {"ko": {"doc_title": "개인정보처리방침 · 한누리맘 (HanNuri Mom)", "kicker": "앱 개인정보 안내", "h1": "개인정보처리방침", "app": "한누리맘 (HanNuri Mom)", "effective_l": "시행일", "contact_l": "문의", "footer": "이 방침은 한누리맘 (HanNuri Mom) 앱과 웹 버전에 적용됩니다.", "lang_label": "언어 선택"}, "en": {"doc_title": "Privacy Policy · HanNuri Mom", "kicker": "App privacy notice", "h1": "Privacy Policy", "app": "HanNuri Mom", "effective_l": "Effective date", "contact_l": "Contact", "footer": "This policy applies to the HanNuri Mom app and web version.", "lang_label": "Choose language"}, "lo": {"doc_title": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ · HanNuri Mom", "kicker": "ແຈ້ງການຄວາມເປັນສ່ວນຕົວຂອງແອັບ", "h1": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ", "app": "HanNuri Mom", "effective_l": "ມື້ມີຜົນ", "contact_l": "ຕິດຕໍ່", "footer": "ນະໂຍບາຍນີ້ໃຊ້ກັບແອັບ ແລະ ເວີຊັນເວັບ ຂອງ HanNuri Mom.", "lang_label": "ເລືອກພາສາ"}, "th": {"doc_title": "นโยบายความเป็นส่วนตัว · HanNuri Mom", "kicker": "ประกาศความเป็นส่วนตัวของแอป", "h1": "นโยบายความเป็นส่วนตัว", "app": "HanNuri Mom", "effective_l": "วันที่มีผล", "contact_l": "ติดต่อ", "footer": "นโยบายนี้ใช้กับแอปและเวอร์ชันเว็บของ HanNuri Mom", "lang_label": "เลือกภาษา"}, "vi": {"doc_title": "Chính sách quyền riêng tư · HanNuri Mom", "kicker": "Thông báo quyền riêng tư của ứng dụng", "h1": "Chính sách quyền riêng tư", "app": "HanNuri Mom", "effective_l": "Ngày hiệu lực", "contact_l": "Liên hệ", "footer": "Chính sách này áp dụng cho ứng dụng và phiên bản web của HanNuri Mom.", "lang_label": "Chọn ngôn ngữ"}};
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.langs button'));
+  function setText(id, v){ var el = document.getElementById(id); if(el && v) el.textContent = v; }
+  function show(l){
+    if(LANGS.indexOf(l) === -1) l = 'ko';
+    LANGS.forEach(function(k){
+      var sec = document.getElementById('lang-'+k);
+      if(sec){ sec.hidden = (k !== l); }
+    });
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+    var m = META[l] || META.ko;
+    document.documentElement.lang = l;
+    document.title = m.doc_title;
+    setText('kicker', m.kicker); setText('h1', m.h1); setText('appname', m.app);
+    setText('effLabel', m.effective_l); setText('contactLabel', m.contact_l);
+    setText('footerText', m.footer);
+    var nav = document.getElementById('langNav'); if(nav && m.lang_label) nav.setAttribute('aria-label', m.lang_label);
+    try{ history.replaceState(null, '', '?lang=' + l); }catch(e){}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-lang')); }); });
+  var m = /[?&]lang=(ko|en|lo|th|vi)/.exec(location.search);
+  var h = (location.hash || '').replace('#','');
+  show(m ? m[1] : (LANGS.indexOf(h) !== -1 ? h : (document.documentElement.lang && LANGS.indexOf(document.documentElement.lang) !== -1 ? document.documentElement.lang : 'ko')));
+})();
+</script>
+</body>
+</html>

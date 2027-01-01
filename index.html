@@ -366,7 +366,7 @@ body.modal-open{overflow:hidden}
       </div>
       <div class="brand">
         <span class="brand-ico" id="brandIco"></span>
-        <h1 class="brand-title" id="brandTitle">한누리맘 <small>(베타)</small></h1>
+        <h1 class="brand-title" id="brandTitle">한누리맘</h1>
       </div>
       <a class="hdr-119" id="hdr119" href="tel:119" aria-label="119">📞 119</a>
     </header>
@@ -411,6 +411,9 @@ body.modal-open{overflow:hidden}
 <script>
 (function(){
 'use strict';
+/* Affiliate/ad placeholder (Tab 1 bottom only). Disabled for the clean 1.0.0 release
+   so the "무료 · 광고 없음" promise holds during Play Store review. Set to true to enable. */
+const ENABLE_PARTNER_SLOT = false;
 var CARDS = JSON.parse(document.getElementById('cardsJson').textContent);
 var WEEKS = JSON.parse(document.getElementById('weekJson').textContent);
 var PREP_DATA = JSON.parse(document.getElementById('prepJson').textContent);
@@ -458,7 +461,7 @@ var state = {lang:'ko', tab:'week', week:20, weekSource:'example', filter:'all',
 
 var I18N = {
 ko: {
-  title:'한누리맘', titleSub:'(베타)',
+  title:'한누리맘',
   disclaimer:'일반 참고 정보 · 진단/처방 대체 불가 · 응급 시 119',
   tablistAria:'주요 화면', tabWeek:'가이드', tabHospital:'병원', tabCard:'카드', tabBenefit:'혜택', tabPrep:'준비',
   weekHeading:'{n}주차', weekSliderAria:'주차 선택 (1~40주)', prevWeek:'이전 주차', nextWeek:'다음 주차',
@@ -480,9 +483,6 @@ ko: {
   q1:'산부인과', q2:'야간 소아과', q3:'야간 산부인과', q4:'응급실',
   mapKakao:'카카오맵', mapNaver:'네이버지도',
   caution:'진료 가능 여부·운영 시간은 방문 전 병원에 전화로 확인하세요.',
-  apiTitle:'향후 연동 자리 (프로토타입)',
-  apiHiraName:'심평원 병원정보', apiHiraDesc:'상업용 키·이용약관 승인 후 연결',
-  apiFoot:'지금은 외부 지도 검색만 사용합니다.',
   privacyNote:'광고 없음 · 위치 저장 없음 · 로그인 없음',
   cardHeading:'의사 선생님께 보여 주는 카드', cardSub:'한국어를 크게 보여 주고, 선택한 언어로 함께 읽을 수 있어요.',
   filterAll:'전체 (30)', filterEmergency:'🚨 응급·이상 (8)', filterBasic:'📋 기본·검진 (8)', filterPain:'💊 통증·약 (7)', filterLabor:'🏥 분만·입원 (7)',
@@ -505,7 +505,7 @@ ko: {
   loTtsNotice:'⚠ 라오어 음성 안내: 많은 기기에 라오어(lo-LA) 음성 엔진이 없어 🔊 듣기가 재생되지 않을 수 있어요. 그때는 화면의 라오어 문장을 그대로 보여 주세요.'
 },
 en: {
-  title:'HanNuri Mom', titleSub:'(Beta)',
+  title:'HanNuri Mom',
   disclaimer:'General info only · Not a substitute for diagnosis or prescription · Emergency: 119',
   tablistAria:'Main sections', tabWeek:'Guide', tabHospital:'Hospital', tabCard:'Cards', tabBenefit:'Benefits', tabPrep:'Prep',
   weekHeading:'Week {n}', weekSliderAria:'Choose a week (1–40)', prevWeek:'Previous week', nextWeek:'Next week',
@@ -527,9 +527,6 @@ en: {
   q1:'OB/GYN', q2:'Night pediatrics', q3:'Night OB/GYN', q4:'Emergency room',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'Please call the hospital before you visit to confirm whether they can see you and their opening hours.',
-  apiTitle:'Planned integration (prototype)',
-  apiHiraName:'HIRA hospital info', apiHiraDesc:'Connected after commercial key & terms approval',
-  apiFoot:'This prototype uses map search links only.',
   privacyNote:'No ads · No location stored · No login',
   cardHeading:'Cards to show your doctor', cardSub:'Show the Korean text in large letters, with your language underneath.',
   filterAll:'All (30)', filterEmergency:'🚨 Emergency (8)', filterBasic:'📋 Basics & checkups (8)', filterPain:'💊 Pain & medicine (7)', filterLabor:'🏥 Delivery & stay (7)',
@@ -552,7 +549,7 @@ en: {
   loTtsNotice:'⚠ Lao voice notice: many devices do not have a Lao (lo-LA) voice, so 🔊 playback may not work. In that case, show the Lao sentence on screen as it is.'
 },
 lo: {
-  title:'HanNuri Mom', titleSub:'(ເບຕ້າ)',
+  title:'HanNuri Mom',
   disclaimer:'ຂໍ້ມູນອ້າງອີງທົ່ວໄປ · ບໍ່ສາມາດແທນການກວດຫຼືໃບສັ່ງຢາ · ສຸກເສີນໂທ 119',
   tablistAria:'ເມນູຫຼັກ', tabWeek:'ຄູ່ມື', tabHospital:'ໂຮງໝໍ', tabCard:'ບັດ', tabBenefit:'ສິດປະໂຫຍດ', tabPrep:'ກະກຽມ',
   weekHeading:'ອາທິດທີ {n}', weekSliderAria:'ເລືອກອາທິດ (1–40)', prevWeek:'ອາທິດກ່ອນ', nextWeek:'ອາທິດຕໍ່ໄປ',
@@ -574,9 +571,6 @@ lo: {
   q1:'ສູຕິ-ນາລີ', q2:'ກາງຄືນ: ເດັກ', q3:'ກາງຄືນ: ສູຕິ-ນາລີ', q4:'ຫ້ອງສຸກເສີນ',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'ກະລຸນາໂທຖາມໂຮງໝໍກ່ອນໄປ ເພື່ອຢືນຢັນວ່າສາມາດຮັບຕົວ ແລະ ເວລາເປີດບໍລິການ.',
-  apiTitle:'ຈຸດເຊື່ອມຕໍ່ໃນອະນາຄົດ (ຕົວຢ່າງ)',
-  apiHiraName:'ຂໍ້ມູນໂຮງໝໍ HIRA (ສຳນັກປະເມີນ)', apiHiraDesc:'ເຊື່ອມຕໍ່ຫຼັງອະນຸມັດກະແຈແລະເງື່ອນໄຂ',
-  apiFoot:'ໃນຕົວຢ່າງນີ້ໃຊ້ພຽງການຄົ້ນຫາໃນແຜນທີ່ເທົ່ານັ້ນ.',
   privacyNote:'ບໍ່ມີໂຄສະນາ · ບໍ່ບັນທຶກຕຳແໜ່ງ · ບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ',
   cardHeading:'ບັດສຳລັບສະແດງໃຫ້ໝໍເບິ່ງ', cardSub:'ສະແດງຂໍ້ຄວາມພາສາເກົາຫຼີຕົວໃຫຍ່ ພ້ອມພາສາທີ່ເລືອກຢູ່ທາງລຸ່ມ.',
   filterAll:'ທັງໝົດ (30)', filterEmergency:'🚨 ສຸກເສີນ (8)', filterBasic:'📋 ພື້ນຖານ·ກວດ (8)', filterPain:'💊 ເຈັບ·ຢາ (7)', filterLabor:'🏥 ຄອດ·ນອນໂຮງໝໍ (7)',
@@ -599,7 +593,7 @@ lo: {
   loTtsNotice:'⚠ ໝາຍເຫດ: ອຸປະກອນຫຼາຍຊະນິດບໍ່ມີສຽງອ່ານພາສາລາວ (lo-LA). ຖ້າກົດປຸ່ມຟັງແລ້ວບໍ່ມີສຽງ, ກະລຸນາສະແດງຂໍ້ຄວາມພາສາລາວໃນໜ້າຈໍນີ້ໃຫ້ໝໍເບິ່ງ.'
 },
 th: {
-  title:'HanNuri Mom', titleSub:'(เบต้า)',
+  title:'HanNuri Mom',
   disclaimer:'ข้อมูลอ้างอิงทั่วไป · ใช้แทนการวินิจฉัยหรือใบสั่งยาไม่ได้ · ฉุกเฉินโทร 119',
   tablistAria:'เมนูหลัก', tabWeek:'คู่มือ', tabHospital:'รพ.', tabCard:'การ์ด', tabBenefit:'สิทธิประโยชน์', tabPrep:'เตรียม',
   weekHeading:'สัปดาห์ที่ {n}', weekSliderAria:'เลือกสัปดาห์ (1–40)', prevWeek:'สัปดาห์ก่อน', nextWeek:'สัปดาห์ถัดไป',
@@ -621,9 +615,6 @@ th: {
   q1:'สูติ-นรีเวช', q2:'กลางคืน: กุมารเวช', q3:'กลางคืน: สูติ-นรีเวช', q4:'ห้องฉุกเฉิน',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'โปรดโทรสอบถามโรงพยาบาลก่อนไป เพื่อยืนยันว่าสามารถเข้ารับบริการได้และเวลาเปิดทำการ',
-  apiTitle:'จุดเชื่อมต่อในอนาคต (ต้นแบบ)',
-  apiHiraName:'ข้อมูลโรงพยาบาล HIRA (สมส.)', apiHiraDesc:'เชื่อมต่อหลังอนุมัติคีย์และเงื่อนไขเชิงพาณิชย์',
-  apiFoot:'ต้นแบบนี้ใช้เพียงลิงก์ค้นหาในแผนที่เท่านั้น',
   privacyNote:'ไม่มีโฆษณา · ไม่บันทึกตำแหน่ง · ไม่ต้องเข้าสู่ระบบ',
   cardHeading:'การ์ดสำหรับให้แพทย์ดู', cardSub:'แสดงข้อความภาษาเกาหลีตัวใหญ่ พร้อมภาษาที่เลือกด้านล่าง',
   filterAll:'ทั้งหมด (30)', filterEmergency:'🚨 ฉุกเฉิน (8)', filterBasic:'📋 พื้นฐาน·ตรวจ (8)', filterPain:'💊 ปวด·ยา (7)', filterLabor:'🏥 คลอด·นอน รพ. (7)',
@@ -646,7 +637,7 @@ th: {
   loTtsNotice:'⚠ หมายเหตุเสียงภาษาลาว: อุปกรณ์หลายรุ่นไม่มีเสียงภาษาลาว (lo-LA) จึงอาจเล่น 🔊 ไม่ได้ ในกรณีนั้นให้แสดงข้อความภาษาลาวบนหน้าจอแทน'
 },
 vi: {
-  title:'HanNuri Mom', titleSub:'(Beta)',
+  title:'HanNuri Mom',
   disclaimer:'Thông tin tham khảo chung · Không thay thế chẩn đoán/đơn thuốc · Cấp cứu: 119',
   tablistAria:'Mục chính', tabWeek:'Cẩm nang', tabHospital:'Bệnh viện', tabCard:'Thẻ', tabBenefit:'Quyền lợi', tabPrep:'Chuẩn bị',
   weekHeading:'Tuần {n}', weekSliderAria:'Chọn tuần (1–40)', prevWeek:'Tuần trước', nextWeek:'Tuần sau',
@@ -668,9 +659,6 @@ vi: {
   q1:'Sản phụ khoa', q2:'Ban đêm: Nhi', q3:'Ban đêm: Sản phụ khoa', q4:'Phòng cấp cứu',
   mapKakao:'KakaoMap', mapNaver:'Naver Map',
   caution:'Vui lòng gọi điện cho bệnh viện trước khi đến để xác nhận có thể tiếp nhận khám và giờ mở cửa.',
-  apiTitle:'Vị trí tích hợp sau này (bản thử nghiệm)',
-  apiHiraName:'Thông tin bệnh viện HIRA', apiHiraDesc:'Kết nối sau khi được duyệt khóa và điều khoản thương mại',
-  apiFoot:'Bản thử nghiệm chỉ dùng liên kết tìm kiếm bản đồ.',
   privacyNote:'Không quảng cáo · Không lưu vị trí · Không cần đăng nhập',
   cardHeading:'Thẻ để đưa bác sĩ xem', cardSub:'Hiển thị chữ Hàn thật lớn, kèm ngôn ngữ bạn chọn ở bên dưới.',
   filterAll:'Tất cả (30)', filterEmergency:'🚨 Cấp cứu (8)', filterBasic:'📋 Cơ bản·khám (8)', filterPain:'💊 Đau·thuốc (7)', filterLabor:'🏥 Sinh·nằm viện (7)',
@@ -1288,7 +1276,7 @@ function artFor(file){
 /* ---------- Static shell ---------- */
 function applyStatic(){
   document.documentElement.lang = state.lang;
-  $('#brandTitle').innerHTML = esc(t('title')) + ' <small>' + esc(t('titleSub')) + '</small>';
+  $('#brandTitle').textContent = t('title');
   $('#disclaimerStrip').textContent = t('disclaimer');
   $('#tabWeekLbl').textContent = t('tabWeek');
   $('#tabHospitalLbl').textContent = t('tabHospital');
@@ -1352,11 +1340,12 @@ function renderWeek(){
       '</div>' +
     '</section>' +
     '<p class="foot-note">'+esc(t('weekFoot'))+'</p>' +
-    '<section class="partner-slot" id="partnerSlot" role="complementary" aria-label="'+esc(t('partnerBadge'))+'">' +
-      '<span class="partner-badge" id="partnerBadge">'+esc(t('partnerBadge'))+'</span>' +
-      '<div class="partner-topic" id="partnerTopic"></div>' +
-      '<p class="partner-note" id="partnerNote">'+esc(t('partnerNote'))+'</p>' +
-    '</section>';
+    (ENABLE_PARTNER_SLOT ?
+      '<section class="partner-slot" id="partnerSlot" role="complementary" aria-label="'+esc(t('partnerBadge'))+'">' +
+        '<span class="partner-badge" id="partnerBadge">'+esc(t('partnerBadge'))+'</span>' +
+        '<div class="partner-topic" id="partnerTopic"></div>' +
+        '<p class="partner-note" id="partnerNote">'+esc(t('partnerNote'))+'</p>' +
+      '</section>' : '');
   paintWeek();
 }
 /* Reserved affiliate/ad slot (Tab 1 bottom only): week-matched topic, no links or scripts */
@@ -1425,11 +1414,6 @@ function renderHospital(){
     '</section>' +
     '<div class="caution-banner" role="note">⚠️ '+esc(t('caution'))+'</div>' +
     phoneDirectoryHtml() +
-    '<section class="card api-card">' +
-      '<div class="api-title">🔌 '+esc(t('apiTitle'))+'</div>' +
-      '<div class="api-row"><span class="api-dot"></span><div><b>'+esc(t('apiHiraName'))+'</b><span>'+esc(t('apiHiraDesc'))+'</span></div></div>' +
-      '<p class="api-foot">'+esc(t('apiFoot'))+'</p>' +
-    '</section>' +
     '<p class="privacy-note">🔒 '+esc(t('privacyNote'))+'</p>';
 }
 
@@ -1547,6 +1531,12 @@ function normLang(l){ return String(l||'').toLowerCase().replace('_','-'); }
 function speakText(text, lang){
   var code = SPEECH[lang];
   if(!code){ return; }
+  /* Android WebView native TTS bridge (window.AndroidTTS is injected by the app wrapper).
+     Returns true when the native TextToSpeech engine accepted the request; otherwise
+     (plain browser/PWA, or native engine unavailable) falls back to speechSynthesis. */
+  if(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function'){
+    try{ if(window.AndroidTTS.speak(text, code) !== false){ return; } }catch(err){}
+  }
   var uiLang = state.lang;
   var voiceName = ((LANG_LABEL[lang] || {})[uiLang]) || LANG_NAMES[lang] || lang;
   if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){

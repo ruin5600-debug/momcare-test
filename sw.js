@@ -5,14 +5,17 @@
    v4 (2027-01-01): cache version bumped for the compact benefits summary + 17-region selector.
    v5 (2027-01-01): cache version bumped for the 5-tab bottom-nav layout (가이드·병원·카드·혜택·준비) with phone directory + prep timeline/visa/checklist.
    v6 (2027-01-01): brand rename 한누리맘 + plain-language cards + clinical week math.
-     - activate deletes ONLY this app's old caches ('momcare-*'); other apps on the same origin (e.g. kiip-study-*) are never touched.
+   v1.0.0 (2027-01-01): clean production release — cache name moved to 'hannurimom-offline-v1'.
+     - cache isolation: activate deletes ONLY this app's old caches (prefixes 'momcare-' / 'hannurimom-');
+       other apps on the same origin (e.g. kiip-study-*) are never touched.
      - fetch returns the HTML offline fallback ONLY for navigate / HTML requests; images, JSON, CSS and JS never get HTML back. */
-const CACHE_PREFIX = 'momcare-';
-const CACHE_NAME = 'momcare-offline-v6';
+const CACHE_PREFIXES = ['momcare-', 'hannurimom-'];
+const CACHE_NAME = 'hannurimom-offline-v1';
 const PRECACHE = [
   './',
   './index.html',
   './manifest.json',
+  './privacy.html',
   './assets/momcare_icon.png',
   './assets/week04_seed.png',
   './assets/week06_blueberry.png',
@@ -41,7 +44,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((k) => k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME)
+          .filter((k) => CACHE_PREFIXES.some((p) => k.indexOf(p) === 0) && k !== CACHE_NAME)
           .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
